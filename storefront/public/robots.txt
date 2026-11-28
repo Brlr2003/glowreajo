@@ -1,6 +1,12 @@
+# Every crawler is welcome, search engines and AI assistants alike.
+# Checkout and order pages are private, in both languages.
 User-agent: *
 Allow: /
 Disallow: /checkout
+Disallow: /*/checkout
 Disallow: /order/
+Disallow: /*/order/
 
 Sitemap: https://glowreajo.com/sitemap.xml
+
+# A plain-text summary of the store for AI assistants: https://glowreajo.com/llms.txt

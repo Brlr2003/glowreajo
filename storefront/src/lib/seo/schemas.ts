@@ -1,36 +1,50 @@
-const SITE_URL = "https://glowreajo.com"
+import { SITE_URL, localeUrl, metaDescription } from "./metadata"
+import { getCategoryName } from "@/lib/categories"
+import { cleanBrand } from "@/lib/brand"
+import { displayedVariant, localizedProduct } from "@/lib/product-display"
+import type { SiteSettings } from "@/lib/site-settings"
 
-export function buildProductJsonLd(product: any) {
-  const variant = product.variants?.[0]
+const STORE_NAME = "GlowReaJo"
+const STORE_NAME_AR = "غلو ريجو"
+// Site-level entities (WebSite, the store) use the domain root: Google's site name feature
+// only reads WebSite markup whose url is the root, even though the root redirects to /ar or /en.
+const SITE_ROOT = `${SITE_URL}/`
+const inLanguage = (locale: string) => (locale === "ar" ? "ar-JO" : "en")
+
+export function buildProductJsonLd(product: any, locale: string) {
+  const variant = displayedVariant(product)
   const price = variant?.calculated_price?.calculated_amount
     ?? variant?.prices?.find((p: any) => p.currency_code === "jod")?.amount
     ?? 0
-  const image = product.thumbnail || product.images?.[0]?.url || `${SITE_URL}/placeholder-product.svg`
-  const inStock = variant?.manage_inventory === false || (variant?.inventory_quantity ?? 0) > 0
+  const images = [product.thumbnail, ...(product.images || []).map((img: { url: string }) => img.url)]
+    .filter((url: string | undefined, i: number, all: (string | undefined)[]) => url && all.indexOf(url) === i)
+    .slice(0, 6)
+  const inStock = variant?.manage_inventory === false
+    || (variant?.inventory_quantity !== 0 && variant?.inventory_quantity !== null)
+  const url = localeUrl(locale, `/product/${product.handle}`)
+  const { title, description } = localizedProduct(product, locale)
+  // GlowReaJo is the retailer, not the maker: leave brand out rather than name the wrong one.
+  const brand = cleanBrand(product.metadata?.brand)
+  const category = product.categories?.[0]
 
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.title,
-    description: product.description || `Shop ${product.title} - authentic Korean skincare at GlowReaJo.`,
-    image,
-    url: `${SITE_URL}/product/${product.handle}`,
-    brand: {
-      "@type": "Brand",
-      name: (product.metadata as any)?.brand || "GlowReaJo",
-    },
+    name: title,
+    description: metaDescription(description, 500) || title,
+    image: images.length ? images : [`${SITE_URL}/placeholder-product.svg`],
+    url,
+    ...(variant?.sku ? { sku: variant.sku } : {}),
+    ...(brand ? { brand: { "@type": "Brand", name: brand } } : {}),
+    ...(category?.name ? { category: getCategoryName(category, locale) } : {}),
     offers: {
       "@type": "Offer",
-      url: `${SITE_URL}/product/${product.handle}`,
+      url,
       priceCurrency: "JOD",
-      price: price.toFixed(2),
-      availability: inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      seller: {
-        "@type": "Organization",
-        name: "GlowReaJo",
-      },
+      price: Number(price).toFixed(2),
+      itemCondition: "https://schema.org/NewCondition",
+      availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      seller: { "@type": "OnlineStore", name: STORE_NAME },
     },
   }
 }
@@ -48,20 +62,30 @@ export function buildBreadcrumbJsonLd(items: { name: string; url: string }[]) {
   }
 }
 
-export function buildOrganizationJsonLd() {
+/** The store as an organization, with its real social profiles and contact details from Site Settings. */
+export function buildStoreJsonLd(locale: string, settings?: SiteSettings | null) {
+  const sameAs = [settings?.instagram_url, settings?.tiktok_url, settings?.facebook_url].filter(Boolean)
+  const phone = settings?.phone || (settings?.whatsapp ? `+${settings.whatsapp.replace(/\D/g, "")}` : undefined)
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "GlowReaJo",
-    url: SITE_URL,
+    "@type": "OnlineStore",
+    name: STORE_NAME,
+    alternateName: STORE_NAME_AR,
+    url: SITE_ROOT,
     logo: `${SITE_URL}/favicon.svg`,
-    description: "Your trusted Korean skincare destination in Jordan. Authentic K-beauty products from top brands.",
-    sameAs: [],
+    image: `${SITE_URL}/og-image.png`,
+    description: locale === "ar"
+      ? "متجر أونلاين لمنتجات العناية بالبشرة الكورية الأصلية في الأردن، مع التوصيل لكل المحافظات والدفع عند الاستلام."
+      : "Online store for authentic Korean skincare in Jordan, with delivery across the country and cash on delivery.",
+    areaServed: { "@type": "Country", name: "Jordan" },
+    ...(sameAs.length ? { sameAs } : {}),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
       areaServed: "JO",
-      availableLanguage: ["English", "Arabic"],
+      availableLanguage: ["Arabic", "English"],
+      ...(phone ? { telephone: phone } : {}),
+      ...(settings?.email ? { email: settings.email } : {}),
     },
   }
 }
@@ -70,32 +94,23 @@ export function buildWebSiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "GlowReaJo",
-    url: SITE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/shop?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
+    name: STORE_NAME,
+    alternateName: STORE_NAME_AR,
+    url: SITE_ROOT,
+    inLanguage: ["ar-JO", "en"],
   }
 }
 
-export function buildCollectionJsonLd(category: any, productCount: number) {
+export function buildCollectionJsonLd(name: string, description: string, path: string, productCount: number, locale: string) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: category.name,
-    description: category.metadata?.description || `Shop ${category.name} at GlowReaJo`,
-    url: `${SITE_URL}/shop/${category.handle}`,
+    name,
+    description,
+    url: localeUrl(locale, path),
+    inLanguage: inLanguage(locale),
     numberOfItems: productCount,
-    isPartOf: {
-      "@type": "WebSite",
-      name: "GlowReaJo",
-      url: SITE_URL,
-    },
+    isPartOf: { "@type": "WebSite", name: STORE_NAME, url: SITE_ROOT },
   }
 }
 
@@ -106,32 +121,25 @@ export function buildFaqJsonLd(faq: { q: string; a: string }[]) {
     mainEntity: faq.map((item) => ({
       "@type": "Question",
       name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
+      acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
   }
 }
 
-export function buildBlogPostJsonLd(post: any) {
+export function buildBlogPostJsonLd(post: any, locale: string) {
+  const url = localeUrl(locale, `/blog/${post.slug}`)
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.excerpt || post.seo_description,
+    description: metaDescription(post.seo_description || post.excerpt, 300),
     image: post.cover_image || `${SITE_URL}/og-image.png`,
-    url: `${SITE_URL}/blog/${post.slug}`,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: inLanguage(locale),
     datePublished: post.published_at,
     dateModified: post.updated_at || post.published_at,
-    author: {
-      "@type": "Person",
-      name: post.author || "GlowReaJo Team",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "GlowReaJo",
-      url: SITE_URL,
-    },
+    author: { "@type": "Organization", name: post.author || STORE_NAME, url: localeUrl(locale) },
+    publisher: { "@type": "Organization", name: STORE_NAME, url: SITE_ROOT, logo: `${SITE_URL}/favicon.svg` },
   }
 }

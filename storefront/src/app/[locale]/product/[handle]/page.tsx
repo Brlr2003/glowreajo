@@ -1,89 +1,71 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { medusaFetch } from "@/lib/medusa-fetch"
+import { getTranslations } from "next-intl/server"
 import { ProductPageClient } from "@/components/product/ProductPageClient"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildProductJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/schemas"
-
-const SITE_URL = "https://glowreajo.com"
+import { localizedProduct } from "@/lib/product-display"
+import { localeUrl, metaDescription, pageMetadata } from "@/lib/seo/metadata"
+import { getStoreProducts } from "@/lib/store-products"
+import { getCategoryName } from "@/lib/categories"
 
 async function getProduct(handle: string, locale?: string) {
-  try {
-    const regionData = await medusaFetch<{ regions: any[] }>("/store/regions")
-    const region = regionData.regions.find((r: any) => r.currency_code === "jod") || regionData.regions[0]
-    const regionId = region?.id || ""
-
-    const data = await medusaFetch<{ products: any[] }>(
-      `/store/products?handle=${handle}&region_id=${regionId}&fields=*categories,*images,*tags,+metadata,+variants.inventory_quantity,*variants.options,*variants.options.option`,
-      { locale }
-    )
-    return data.products[0] || null
-  } catch {
-    return null
-  }
+  const products = await getStoreProducts(`handle=${encodeURIComponent(handle)}`, locale)
+  return products[0] || null
 }
 
 export async function generateMetadata(
   { params }: { params: Promise<{ handle: string; locale: string }> }
 ): Promise<Metadata> {
   const { handle, locale } = await params
-  const product = await getProduct(handle, locale)
+  const [product, t] = await Promise.all([
+    getProduct(handle, locale),
+    getTranslations({ locale, namespace: "metadata" }),
+  ])
 
   if (!product) {
     return { title: "Product Not Found" }
   }
 
-  const title = product.title
-  const description = product.description || `Shop ${product.title} - authentic Korean skincare at GlowReaJo, Jordan.`
-  const image = product.thumbnail || product.images?.[0]?.url || `${SITE_URL}/og-image.png`
-  const brand = (product.metadata as any)?.brand
-  const url = `${SITE_URL}/product/${product.handle}`
+  const { title, description } = localizedProduct(product, locale)
+  const suffix = t("productSuffix")
+  const summary = metaDescription(description, 155 - suffix.length - 1)
+  const image = product.thumbnail || product.images?.[0]?.url
 
-  return {
+  return pageMetadata({
+    locale,
+    path: `/product/${product.handle}`,
     title,
-    description: `${description.slice(0, 150)}${brand ? ` | ${brand}` : ""} — Buy online in Jordan.`,
-    alternates: {
-      canonical: url,
-      languages: { en: `${SITE_URL}/en/product/${product.handle}`, ar: `${SITE_URL}/ar/product/${product.handle}` },
-    },
-    openGraph: {
-      title: `${product.title} | GlowReaJo`,
-      description: description.slice(0, 200),
-      type: "website",
-      url,
-      siteName: "GlowReaJo",
-      images: [{ url: image, width: 800, height: 800, alt: product.title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${product.title} | GlowReaJo`,
-      description: description.slice(0, 200),
-      images: [image],
-    },
-  }
+    description: summary ? `${summary} ${suffix}` : suffix,
+    siteName: t("siteName"),
+    image: image ? { url: image, width: 800, height: 800, alt: title } : undefined,
+  })
 }
 
 export default async function ProductPage(
   { params }: { params: Promise<{ handle: string; locale: string }> }
 ) {
   const { handle, locale } = await params
-  const product = await getProduct(handle, locale)
+  const [product, tc] = await Promise.all([
+    getProduct(handle, locale),
+    getTranslations({ locale, namespace: "common" }),
+  ])
 
   if (!product) {
     notFound()
   }
 
-  const categoryName = product.categories?.[0]?.name
+  const category = product.categories?.[0]
   const breadcrumbItems = [
-    { name: "Home", url: SITE_URL },
-    { name: "Shop", url: `${SITE_URL}/shop` },
-    ...(categoryName ? [{ name: categoryName, url: `${SITE_URL}/shop/${product.categories[0]?.handle || categoryName.toLowerCase()}` }] : []),
-    { name: product.title, url: `${SITE_URL}/product/${product.handle}` },
+    { name: tc("home"), url: localeUrl(locale) },
+    { name: tc("shop"), url: localeUrl(locale, "/shop") },
+    ...(category?.handle ? [{ name: getCategoryName(category, locale), url: localeUrl(locale, `/shop/${category.handle}`) }] : []),
+    { name: localizedProduct(product, locale).title, url: localeUrl(locale, `/product/${product.handle}`) },
   ]
 
   return (
     <>
-      <JsonLd data={[buildProductJsonLd(product), buildBreadcrumbJsonLd(breadcrumbItems)]} />
+      <JsonLd data={[buildProductJsonLd(product, locale), buildBreadcrumbJsonLd(breadcrumbItems)]} />
       <ProductPageClient product={product} />
     </>
   )

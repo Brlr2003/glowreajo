@@ -1,11 +1,12 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ShoppingBag, Check, Minus, Plus, MessageCircle } from "lucide-react"
 import { useTranslations, useLocale } from "next-intl"
 import { Link } from "@/i18n/routing"
 import { useCart } from "@/context/CartContext"
+import { useSiteSettings } from "@/context/SiteSettingsContext"
 import { useToast } from "@/context/ToastContext"
 import { Button } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
@@ -15,9 +16,6 @@ import { getProductImage } from "@/lib/demo-images"
 import { extractVariantSize } from "@/lib/variantSize"
 import { RichText } from "@/components/product/RichText"
 import { VariantSelector } from "@/components/product/VariantSelector"
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000"
-const API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || ""
 
 interface ProductInfoProps {
   product: any
@@ -35,7 +33,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
   const variant = variants.find((v: any) => v.id === selectedVariantId) || variants[0]
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
-  const [whatsapp, setWhatsapp] = useState<string | null>(null)
+  const whatsapp = useSiteSettings()?.whatsapp || null
   const t = useTranslations("product")
   const locale = useLocale()
   const { addItem, setDrawerOpen } = useCart()
@@ -59,17 +57,6 @@ export function ProductInfo({ product }: ProductInfoProps) {
   const managesInventory = variant?.manage_inventory !== false
   const isOutOfStock = managesInventory && (inventoryQty === 0 || inventoryQty === null)
   const maxQuantity = managesInventory && typeof inventoryQty === "number" ? inventoryQty : 99
-
-  useEffect(() => {
-    fetch(`${BACKEND_URL}/store/site-settings`, {
-      headers: { "x-publishable-api-key": API_KEY },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.site_setting?.whatsapp) setWhatsapp(data.site_setting.whatsapp)
-      })
-      .catch(() => {})
-  }, [])
 
   const handleAdd = () => {
     if (isOutOfStock) return

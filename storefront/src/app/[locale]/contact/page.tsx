@@ -1,16 +1,14 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { motion } from "framer-motion"
 import { Phone, Mail, MessageCircle, Instagram, Send, CheckCircle } from "lucide-react"
 import { Input } from "@/components/ui/Input"
 import { Button } from "@/components/ui/Button"
 import { AnimatedSection } from "@/components/ui/AnimatedSection"
 import { stagger, fadeInUp } from "@/lib/animations"
-import { useTranslations, useLocale } from "next-intl"
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000"
-const API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || ""
+import { useTranslations } from "next-intl"
+import { useSiteSettings } from "@/context/SiteSettingsContext"
 
 function formatPhoneDisplay(raw: string): string {
   const digits = raw.replace(/\D/g, "")
@@ -55,39 +53,23 @@ function buildContacts(
   return items
 }
 
-const DEFAULT_PHONE = "962777261248"
+const DEFAULT_PHONE = "962782045415"
 const DEFAULT_EMAIL = "info@glowreajo.com"
 const DEFAULT_WHATSAPP = "962782045415"
 
 export default function ContactPage() {
   const t = useTranslations("contact")
-  const locale = useLocale()
   const [submitted, setSubmitted] = useState(false)
   const [form, setForm] = useState({ name: "", email: "", message: "" })
-  const [contacts, setContacts] = useState<ContactItem[]>(() =>
-    buildContacts(t, DEFAULT_PHONE, DEFAULT_EMAIL, DEFAULT_WHATSAPP)
+  // Contact details come from Site Settings, read once on the server (context/SiteSettingsContext.tsx).
+  const site = useSiteSettings()
+  const contacts = buildContacts(
+    t,
+    site?.phone || DEFAULT_PHONE,
+    site?.email || DEFAULT_EMAIL,
+    site?.whatsapp || DEFAULT_WHATSAPP,
+    site?.instagram_handle ? { handle: site.instagram_handle, url: site.instagram_url || undefined } : undefined
   )
-
-  useEffect(() => {
-    fetch(`${BACKEND_URL}/store/site-settings?locale=${locale}`, {
-      headers: { "x-publishable-api-key": API_KEY },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        const s = data.site_setting
-        if (!s) return
-        setContacts(
-          buildContacts(
-            t,
-            s.phone || DEFAULT_PHONE,
-            s.email || DEFAULT_EMAIL,
-            s.whatsapp || DEFAULT_WHATSAPP,
-            s.instagram_handle ? { handle: s.instagram_handle, url: s.instagram_url } : undefined
-          )
-        )
-      })
-      .catch(() => {})
-  }, [locale, t])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()

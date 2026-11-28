@@ -7,6 +7,8 @@ import { routing } from "@/i18n/routing"
 import { localeDirections } from "@/i18n/config"
 import "@/styles/globals.css"
 import { Providers } from "./providers"
+import { SITE_URL, ogLocale } from "@/lib/seo/metadata"
+import { getSiteSettings, toPublicSiteSettings } from "@/lib/site-settings"
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -26,8 +28,8 @@ const cairo = Cairo({
   display: "swap",
 })
 
-const siteUrl = "https://glowreajo.com"
-
+// Each page sets its own canonical and hreflang (lib/seo/metadata.ts), so nothing here
+// may declare a canonical: a page without one would inherit the home page's.
 export async function generateMetadata({
   params,
 }: {
@@ -37,7 +39,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "metadata" })
 
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: t("title"),
       template: `%s | ${t("siteName")}`,
@@ -50,8 +52,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       type: "website",
-      locale: locale === "ar" ? "ar_JO" : "en_US",
-      url: siteUrl,
+      locale: ogLocale(locale),
       siteName: t("siteName"),
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "GlowReaJo" }],
     },
@@ -65,10 +66,6 @@ export async function generateMetadata({
     robots: {
       index: true, follow: true,
       googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
-    },
-    alternates: {
-      canonical: siteUrl,
-      languages: { en: `${siteUrl}/en`, ar: `${siteUrl}/ar` },
     },
   }
 }
@@ -86,14 +83,16 @@ export default async function LocaleLayout({
     notFound()
   }
 
-  const messages = await getMessages()
+  // Site Settings are read here once so the footer, contact page, WhatsApp links and announcement
+  // render with the real values on the server (see context/SiteSettingsContext.tsx).
+  const [messages, settings] = await Promise.all([getMessages(), getSiteSettings(locale)])
   const dir = localeDirections[locale as keyof typeof localeDirections] || "ltr"
 
   return (
     <html lang={locale} dir={dir} className={`${plusJakarta.variable} ${outfit.variable} ${cairo.variable}`}>
       <body className="min-h-screen bg-background antialiased">
         <NextIntlClientProvider messages={messages}>
-          <Providers>{children}</Providers>
+          <Providers settings={toPublicSiteSettings(settings)}>{children}</Providers>
         </NextIntlClientProvider>
       </body>
     </html>

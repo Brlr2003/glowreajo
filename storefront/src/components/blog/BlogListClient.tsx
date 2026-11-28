@@ -53,10 +53,7 @@ export function BlogListClient({ posts }: BlogListClientProps) {
   }, [posts, activeTag])
 
   const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE)
-  const paginatedPosts = filtered.slice(
-    (currentPage - 1) * POSTS_PER_PAGE,
-    currentPage * POSTS_PER_PAGE
-  )
+  const pageStart = (currentPage - 1) * POSTS_PER_PAGE
 
   const handleTagChange = (tag: string) => {
     setActiveTag(tag)
@@ -105,8 +102,11 @@ export function BlogListClient({ posts }: BlogListClientProps) {
         <p className="text-center text-text-muted py-12">{t("noPosts")}</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {paginatedPosts.map((post: any) => (
-            <BlogCard key={post.id} post={post} />
+          {/* Every post stays in the HTML so crawlers can follow all of them; paging only hides the rest. */}
+          {filtered.map((post: any, i: number) => (
+            <div key={post.id} className="contents" hidden={i < pageStart || i >= pageStart + POSTS_PER_PAGE}>
+              <BlogCard post={post} />
+            </div>
           ))}
         </div>
       )}

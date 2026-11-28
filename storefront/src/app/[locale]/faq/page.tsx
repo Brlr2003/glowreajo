@@ -6,8 +6,8 @@ import { buildFaqJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/schemas"
 import { Breadcrumb } from "@/components/shared/Breadcrumb"
 import { FaqPageClient } from "@/components/faq/FaqPageClient"
 import { getTranslations } from "next-intl/server"
+import { localeUrl } from "@/lib/seo/metadata"
 
-const SITE_URL = "https://glowreajo.com"
 
 interface FaqGroup {
   label: string
@@ -75,8 +75,8 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   return (
     <>
       <JsonLd data={[buildFaqJsonLd(allFaqItems), buildBreadcrumbJsonLd([
-        { name: "Home", url: SITE_URL },
-        { name: "FAQ", url: `${SITE_URL}/${locale}/faq` },
+        { name: tc("home"), url: localeUrl(locale) },
+        { name: tc("faq"), url: localeUrl(locale, "/faq") },
       ])]} />
       <div className="container-app py-10">
         <Breadcrumb items={[{ label: tc("home"), href: "/" }, { label: tc("faq") }]} />

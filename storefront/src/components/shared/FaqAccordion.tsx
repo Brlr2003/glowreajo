@@ -1,8 +1,9 @@
 "use client"
 
-import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useId, useState } from "react"
 import { ChevronDown } from "lucide-react"
+import { cn } from "@/lib/cn"
+import { Collapsible } from "@/components/ui/Collapsible"
 
 export interface FaqItem {
   q: string
@@ -15,44 +16,35 @@ interface FaqAccordionProps {
 
 export function FaqAccordion({ items }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const baseId = useId()
 
   if (items.length === 0) return null
 
   return (
     <div className="space-y-3">
-      {items.map((item, i) => (
-        <div
-          key={i}
-          className="rounded-2xl bg-surface shadow-soft overflow-hidden"
-        >
-          <button
-            onClick={() => setOpenIndex(openIndex === i ? null : i)}
-            className="flex w-full items-center justify-between px-6 py-4 text-left"
-          >
-            <span className="font-medium text-text-primary pe-4">{item.q}</span>
-            <motion.span
-              animate={{ rotate: openIndex === i ? 180 : 0 }}
-              transition={{ duration: 0.2 }}
+      {items.map((item, i) => {
+        const isOpen = openIndex === i
+        const panelId = `${baseId}-${i}`
+        return (
+          <div key={i} className="rounded-2xl bg-surface shadow-soft overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setOpenIndex(isOpen ? null : i)}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              className="flex w-full items-center justify-between px-6 py-4 text-start"
             >
-              <ChevronDown className="h-5 w-5 text-text-muted shrink-0" />
-            </motion.span>
-          </button>
-          <AnimatePresence>
-            {openIndex === i && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                <div className="px-6 pb-4 text-sm text-text-secondary leading-relaxed">
-                  {item.a}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      ))}
+              <span className="font-medium text-text-primary pe-4">{item.q}</span>
+              <ChevronDown
+                className={cn("h-5 w-5 shrink-0 text-text-muted transition-transform duration-200", isOpen && "rotate-180")}
+              />
+            </button>
+            <Collapsible open={isOpen} id={panelId} className="px-6 pb-4 text-sm text-text-secondary leading-relaxed">
+              {item.a}
+            </Collapsible>
+          </div>
+        )
+      })}
     </div>
   )
 }
