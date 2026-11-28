@@ -3,7 +3,6 @@
 import { memo, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Link } from "@/i18n/routing"
-import Image from "next/image"
 import { ShoppingBag, Check, ZoomIn } from "lucide-react"
 import { useTranslations, useLocale } from "next-intl"
 import { useCart } from "@/context/CartContext"
@@ -12,10 +11,10 @@ import { Badge } from "@/components/ui/Badge"
 import { formatPrice } from "@/lib/formatPrice"
 import { getCompareAtPrice } from "@/lib/compareAtPrice"
 import { getProductImage } from "@/lib/demo-images"
+import { getProductImages, isLocalImage } from "@/lib/productImages"
 import { ImageZoomModal } from "./ImageZoomModal"
+import { CardImageCarousel } from "./CardImageCarousel"
 import { extractVariantSize } from "@/lib/variantSize"
-
-const BLUR_PLACEHOLDER = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZjVmMGViIi8+PC9zdmc+"
 
 interface ProductCardProps {
   product: any
@@ -24,7 +23,7 @@ interface ProductCardProps {
 export const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
   const [added, setAdded] = useState(false)
   const [zoomOpen, setZoomOpen] = useState(false)
-  const [imgError, setImgError] = useState(false)
+  const [activeImage, setActiveImage] = useState(0)
   const tc = useTranslations("common")
   const t = useTranslations("product")
   const locale = useLocale()
@@ -46,9 +45,9 @@ export const ProductCard = memo(function ProductCard({ product }: ProductCardPro
   const title = locale === "ar" && (product.metadata as any)?.title_ar ? (product.metadata as any).title_ar : product.title
   const brand = (product.metadata as any)?.brand || ""
   const size = extractVariantSize(product, variant)
-  const rawImgSrc = product.thumbnail || product.images?.[0]?.url || getProductImage(product.handle)
-  const imgSrc = imgError ? getProductImage(product.handle) : rawImgSrc
-  const unoptimized = imgSrc.startsWith("http://localhost")
+  const images = getProductImages(product)
+  const imgSrc = images[0]
+  const zoomSrc = images[activeImage] || imgSrc
   const allOutOfStock = variants.length > 0 && variants.every((v: any) => {
     const managed = v?.manage_inventory !== false
     const qty = v?.inventory_quantity
@@ -96,32 +95,31 @@ export const ProductCard = memo(function ProductCard({ product }: ProductCardPro
         className="group flex flex-col h-full rounded-2xl bg-surface shadow-soft overflow-hidden transition-shadow hover:shadow-card"
         whileHover={{ y: -4 }}
       >
-        <Link href={productHref} className="block relative aspect-square bg-gradient-to-br from-primary/5 to-secondary/5 overflow-hidden">
-          <Image
-            src={imgSrc}
-            alt={product.title}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-110"
+        <div className="relative aspect-square bg-gradient-to-br from-primary/5 to-secondary/5 overflow-hidden">
+          <CardImageCarousel
+            images={images}
+            alt={title}
+            href={productHref}
+            fallbackSrc={getProductImage(product.handle)}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            unoptimized={unoptimized}
-            placeholder="blur"
-            blurDataURL={BLUR_PLACEHOLDER}
-            onError={() => setImgError(true)}
+            onIndexChange={setActiveImage}
           />
-          <div className="absolute top-3 start-3 flex flex-wrap gap-1.5">
+          <div className="pointer-events-none absolute top-3 start-3 flex flex-wrap gap-1.5">
             {isOutOfStock && <Badge variant="sale">{tc("outOfStock")}</Badge>}
             {product.tags?.map((tag: any) => (
               <Badge key={tag.id} variant="bestseller">{tag.value}</Badge>
             ))}
           </div>
+          {/* Mouse and trackpad only: on touch screens a tap on the photo opens the product page. */}
           <button
             type="button"
-            onClick={(e) => { e.preventDefault(); e.stopPropagation(); setZoomOpen(true) }}
-            className="absolute top-3 end-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-text-primary opacity-0 group-hover:opacity-100 transition-opacity shadow-soft hover:bg-white"
+            onClick={() => setZoomOpen(true)}
+            aria-label={t("zoomImage")}
+            className="absolute top-3 end-3 z-10 hidden h-8 w-8 items-center justify-center rounded-full bg-white/80 text-text-primary opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity shadow-soft hover:bg-white pointer-fine:flex"
           >
             <ZoomIn className="h-4 w-4" />
           </button>
-        </Link>
+        </div>
 
         <div className="flex flex-col flex-1 p-4">
           {brand && (
@@ -188,11 +186,11 @@ export const ProductCard = memo(function ProductCard({ product }: ProductCardPro
         </div>
       </motion.div>
       <ImageZoomModal
-        src={imgSrc}
-        alt={product.title}
+        src={zoomSrc}
+        alt={title}
         open={zoomOpen}
         onClose={() => setZoomOpen(false)}
-        unoptimized={unoptimized}
+        unoptimized={isLocalImage(zoomSrc)}
       />
     </>
   )

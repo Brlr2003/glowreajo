@@ -76,6 +76,14 @@ html[dir="rtl"] h6 {
   }
 }
 
+/* Hides the scrollbar but keeps the element scrollable (swipe rails, card carousels) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

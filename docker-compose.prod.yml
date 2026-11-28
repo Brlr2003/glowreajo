@@ -57,6 +57,7 @@ services:
       S3_PREFIX: ${S3_PREFIX:-products/}
       RESEND_API_KEY: ${RESEND_API_KEY}
       RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-info@glowreajo.com}
+      ORDER_NOTIFICATION_EMAILS: ${ORDER_NOTIFICATION_EMAILS:-}
       NODE_ENV: production
     volumes:
       - backend-static:/app/static

@@ -181,49 +181,16 @@ export async function placeOrder(
     throw new Error("Order creation failed")
   }
 
-  // Calculate totals for both success page and email
+  // Total shown on the success page. Order emails are sent by the backend's order.placed subscriber.
   const subtotal = items.reduce((sum: number, i: CartItem) => sum + i.price * i.quantity, 0)
-  const discount = promoDiscount || 0
-  const subtotalAfterDiscount = subtotal - discount
-  const cityForEmail = personalInfo.city.toLowerCase().trim()
-  const isAmman = cityForEmail === "amman" || cityForEmail === "عمان"
+  const subtotalAfterDiscount = subtotal - (promoDiscount || 0)
+  const city = personalInfo.city.toLowerCase().trim()
+  const isAmman = city === "amman" || city === "عمان"
   const shipping = subtotalAfterDiscount >= 50 ? 0 : isAmman ? 2 : 3
 
-  const result: PlaceOrderResult = {
+  return {
     id: order.id,
     displayId: order.display_id?.toString() || order.id,
     total: subtotalAfterDiscount + shipping,
   }
-
-  // Fire-and-forget order confirmation email
-  const backendUrl = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000"
-  const apiKey = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || ""
-  fetch(`${backendUrl}/store/order/confirm-email`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-publishable-api-key": apiKey,
-    },
-    body: JSON.stringify({
-      email: personalInfo.email,
-      name: `${personalInfo.firstName} ${personalInfo.lastName}`,
-      orderId: result.displayId,
-      items: items.map((item: CartItem) => ({
-        title: item.title,
-        quantity: item.quantity,
-        price: item.price,
-      })),
-      subtotal,
-      shipping,
-      discount,
-      total: subtotalAfterDiscount + shipping,
-      address: personalInfo.address,
-      city: personalInfo.city,
-      phone: personalInfo.phone || "",
-      promoCode: promoCode || "",
-      notes: personalInfo.notes?.trim() || "",
-    }),
-  }).catch((err: any) => console.error("[OrderEmail] Failed:", err?.message))
-
-  return result
 }

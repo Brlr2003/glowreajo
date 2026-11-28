@@ -194,6 +194,9 @@ glowreajo/
 15. **Blog images** are uploaded via Medusa's `/admin/uploads` endpoint (uses configured S3/file provider). The admin blog form has an upload button next to the cover image URL field.
 16. **Category icons/colors** are stored in `metadata.icon` and `metadata.color` — configured via the "Category Settings" admin page (`/app/category-settings`). Available icons: `droplets`, `flask`, `pipette`, `layers`, `sun`, `leaf`, `package`, `sparkles`.
 17. **Async Server Components** cannot be rendered inside Client Component boundaries (like `<Providers>`). Footer and other layout components inside `providers.tsx` must be client components — use `useEffect` for data fetching.
+18. **Order emails** are sent by `backend/src/subscribers/order-placed.ts` (Medusa `order.placed` event), never from the storefront. Store alerts go to `ORDER_NOTIFICATION_EMAILS` (comma separated), else the contact email in Site Settings, else info@glowreajo.com. Check a server's email setup with `npx medusa exec ./src/scripts/send-test-order-email.ts`.
+19. **Medusa v2 order `subtotal` includes shipping.** Use `item_subtotal` for the items-only subtotal. Totals from `query.graph` can be BigNumber objects, so read `.numeric`.
+20. **`new Resend()` throws when `RESEND_API_KEY` is missing.** Send through `sendEmail()` in `backend/src/lib/resend.ts`, which creates the client lazily and retries when rate limited.
 
 ---
 
