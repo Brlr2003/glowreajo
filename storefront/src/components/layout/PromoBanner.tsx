@@ -1,13 +1,10 @@
 "use client"
 
 import { useState, useEffect, useRef, useCallback } from "react"
-import { useLocale } from "next-intl"
+import { useSiteSettings } from "@/context/SiteSettingsContext"
 import { X } from "lucide-react"
 
 const STORAGE_KEY = "glowreajo-promo-dismissed"
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000"
-const API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || ""
 
 function hashContent(str: string): string {
   let hash = 0
@@ -18,9 +15,10 @@ function hashContent(str: string): string {
 }
 
 export function PromoBanner() {
-  const locale = useLocale()
+  // The announcement comes from Site Settings, read once on the server (context/SiteSettingsContext.tsx).
+  const content = useSiteSettings()?.announcement || ""
+  // Hidden until we know this visitor hasn't dismissed this exact announcement (localStorage).
   const [dismissed, setDismissed] = useState(true)
-  const [content, setContent] = useState("")
   const bannerRef = useRef<HTMLDivElement>(null)
 
   const updateHeight = useCallback(() => {
@@ -29,22 +27,8 @@ export function PromoBanner() {
   }, [dismissed, content])
 
   useEffect(() => {
-    fetch(`${BACKEND_URL}/store/site-settings?locale=${locale}`, {
-      headers: { "x-publishable-api-key": API_KEY },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        const s = data.site_setting
-        if (!s?.announcement_enabled || !s.announcement_content) return
-        setContent(s.announcement_content)
-        const contentHash = hashContent(s.announcement_content)
-        const stored = localStorage.getItem(STORAGE_KEY)
-        if (stored !== contentHash) {
-          setDismissed(false)
-        }
-      })
-      .catch(() => {})
-  }, [locale])
+    if (content && localStorage.getItem(STORAGE_KEY) !== hashContent(content)) setDismissed(false)
+  }, [content])
 
   useEffect(() => {
     updateHeight()

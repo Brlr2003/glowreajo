@@ -1,32 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000";
-const API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || "";
 const DEFAULT_WHATSAPP = "962782045415";
 
 export function WhatsAppButton() {
-  const locale = useLocale();
   const t = useTranslations("common");
-  const [whatsapp, setWhatsapp] = useState(DEFAULT_WHATSAPP);
-
-  useEffect(() => {
-    fetch(`${BACKEND_URL}/store/site-settings`, {
-      headers: { "x-publishable-api-key": API_KEY },
-    })
-      .then((res: Response) => res.json())
-      .then((data: any) => {
-        if (data.site_setting?.whatsapp) {
-          setWhatsapp(data.site_setting.whatsapp);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const whatsapp = useSiteSettings()?.whatsapp || DEFAULT_WHATSAPP;
 
   return (
     <motion.a

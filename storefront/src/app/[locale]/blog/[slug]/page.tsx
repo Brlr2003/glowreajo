@@ -6,8 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBlogPostJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/schemas"
 import { Breadcrumb } from "@/components/shared/Breadcrumb"
 import { getTranslations } from "next-intl/server"
-
-const SITE_URL = "https://glowreajo.com"
+import { localeUrl, metaDescription, pageMetadata } from "@/lib/seo/metadata"
 
 async function getPost(slug: string, locale: string) {
   try {
@@ -22,31 +21,24 @@ export async function generateMetadata(
   { params }: { params: Promise<{ slug: string; locale: string }> }
 ): Promise<Metadata> {
   const { slug, locale } = await params
-  const post = await getPost(slug, locale)
+  const [post, t] = await Promise.all([
+    getPost(slug, locale),
+    getTranslations({ locale, namespace: "metadata" }),
+  ])
   if (!post) return { title: "Post Not Found" }
 
   const title = post.seo_title || post.title
-  const description = post.seo_description || post.excerpt || `Read ${post.title} on GlowReaJo Blog.`
-  const url = `${SITE_URL}/${locale}/blog/${post.slug}`
-
-  return {
+  return pageMetadata({
+    locale,
+    path: `/blog/${post.slug}`,
     title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: { en: `${SITE_URL}/en/blog/${post.slug}`, ar: `${SITE_URL}/ar/blog/${post.slug}` },
-    },
-    openGraph: {
-      title: `${title} | GlowReaJo Blog`,
-      description,
-      type: "article",
-      url,
-      siteName: "GlowReaJo",
-      images: post.cover_image
-        ? [{ url: post.cover_image, width: 1200, height: 630, alt: title }]
-        : [{ url: "/og-image.png", width: 1200, height: 630, alt: "GlowReaJo Blog" }],
-    },
-  }
+    description: metaDescription(post.seo_description || post.excerpt) || title,
+    siteName: t("siteName"),
+    type: "article",
+    // About half the SEO titles already end in "| GlowReaJo"; don't add it twice.
+    absoluteTitle: /glowreajo|غلو ريجو/i.test(title),
+    image: post.cover_image ? { url: post.cover_image, width: 1200, height: 630, alt: title } : undefined,
+  })
 }
 
 export default async function BlogPostPage(
@@ -62,14 +54,14 @@ export default async function BlogPostPage(
   if (!post) notFound()
 
   const breadcrumbItems = [
-    { name: "Home", url: SITE_URL },
-    { name: "Blog", url: `${SITE_URL}/${locale}/blog` },
-    { name: post.title, url: `${SITE_URL}/${locale}/blog/${post.slug}` },
+    { name: tc("home"), url: localeUrl(locale) },
+    { name: t("title"), url: localeUrl(locale, "/blog") },
+    { name: post.title, url: localeUrl(locale, `/blog/${post.slug}`) },
   ]
 
   return (
     <div className="container-app py-8">
-      <JsonLd data={[buildBlogPostJsonLd(post), buildBreadcrumbJsonLd(breadcrumbItems)]} />
+      <JsonLd data={[buildBlogPostJsonLd(post, locale), buildBreadcrumbJsonLd(breadcrumbItems)]} />
       <Breadcrumb items={[
         { label: tc("home"), href: "/" },
         { label: t("title"), href: "/blog" },

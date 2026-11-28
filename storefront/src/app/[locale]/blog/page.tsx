@@ -1,32 +1,22 @@
-import { medusaFetch } from "@/lib/medusa-fetch"
+import { getAllBlogPosts, toBlogCard } from "@/lib/blog"
 import { BlogListClient } from "@/components/blog/BlogListClient"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/schemas"
 import { Breadcrumb } from "@/components/shared/Breadcrumb"
 import { getTranslations } from "next-intl/server"
-
-const SITE_URL = "https://glowreajo.com"
-
-async function getBlogPosts(locale: string) {
-  try {
-    const data = await medusaFetch<{ blog_posts: any[] }>(`/store/blog?locale=${locale}`, { revalidate: 60 })
-    return data.blog_posts || []
-  } catch {
-    return []
-  }
-}
+import { localeUrl } from "@/lib/seo/metadata"
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const [posts, t] = await Promise.all([
-    getBlogPosts(locale),
+    getAllBlogPosts(locale, 60).then((all: any[]) => all.map(toBlogCard)),
     getTranslations("blog"),
   ])
   const tc = await getTranslations("common")
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Home", url: SITE_URL },
-    { name: "Blog", url: `${SITE_URL}/${locale}/blog` },
+    { name: tc("home"), url: localeUrl(locale) },
+    { name: t("title"), url: localeUrl(locale, "/blog") },
   ])
 
   return (

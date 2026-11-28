@@ -1,32 +1,32 @@
 import type { MetadataRoute } from "next"
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000"
-const API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || ""
-const LOCALES = ["en", "ar"]
+import { medusaFetch } from "@/lib/medusa-fetch"
+import { getAllBlogPosts } from "@/lib/blog"
+import { LOCALES, localeAlternates } from "@/lib/seo/metadata"
 
 async function fetchJson<T>(path: string): Promise<T | null> {
   try {
-    const res = await fetch(`${BACKEND_URL}${path}`, {
-      headers: { "x-publishable-api-key": API_KEY },
-      next: { revalidate: 3600 },
-    })
-    if (!res.ok) return null
-    return res.json()
+    return await medusaFetch<T>(path, { revalidate: 3600 })
   } catch {
     return null
   }
 }
 
+// Next writes these URLs into the XML as they are, and handles like "masks-&-treatments" contain "&".
+// One raw "&" makes the whole sitemap invalid XML, so escape them here.
+function xmlEscape(url: string): string {
+  return url.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")
+}
+
+// Same alternates as the pages' hreflang tags; x-default is the unprefixed URL next-intl redirects by language.
+// Static pages get no lastModified: a date that changes on every request tells crawlers nothing.
 function localeEntries(path: string, opts: Partial<MetadataRoute.Sitemap[0]> = {}): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://glowreajo.com"
-  return LOCALES.map((locale) => ({
-    url: `${baseUrl}/${locale}${path}`,
-    lastModified: new Date(),
-    alternates: {
-      languages: Object.fromEntries(LOCALES.map((l) => [l, `${baseUrl}/${l}${path}`])),
-    },
-    ...opts,
-  }))
+  return LOCALES.map((locale: string) => {
+    const alternates = localeAlternates(locale, path) as { canonical: string; languages: Record<string, string> }
+    const languages = Object.fromEntries(
+      Object.entries(alternates.languages).map(([lang, url]: [string, string]) => [lang, xmlEscape(url)])
+    )
+    return { url: xmlEscape(alternates.canonical), alternates: { languages }, ...opts }
+  })
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -68,18 +68,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   } catch {}
 
-  try {
-    const data = await fetchJson<{ blog_posts: any[] }>("/store/blog")
-    if (data) {
-      for (const post of data.blog_posts) {
-        entries.push(...localeEntries(`/blog/${post.slug}`, {
-          lastModified: new Date(post.updated_at || post.published_at),
-          changeFrequency: "monthly",
-          priority: 0.6,
-        }))
-      }
-    }
-  } catch {}
+  for (const post of await getAllBlogPosts("en", 3600)) {
+    entries.push(...localeEntries(`/blog/${post.slug}`, {
+      lastModified: new Date(post.updated_at || post.published_at),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }))
+  }
 
   return entries
 }

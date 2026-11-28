@@ -1,9 +1,9 @@
 "use client"
 
-import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useId, useState } from "react"
 import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/cn"
+import { Collapsible } from "./Collapsible"
 
 interface AccordionProps {
   title: string
@@ -14,31 +14,25 @@ interface AccordionProps {
 
 export function Accordion({ title, children, defaultOpen = false, className }: AccordionProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen)
+  const panelId = useId()
 
   return (
     <div className={cn("border-b border-border", className)}>
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between py-4 text-left font-medium text-text-primary"
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        className="flex w-full items-center justify-between py-4 text-start font-medium text-text-primary"
       >
         {title}
-        <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
-          <ChevronDown className="h-5 w-5 text-text-muted" />
-        </motion.div>
+        <ChevronDown
+          className={cn("h-5 w-5 shrink-0 text-text-muted transition-transform duration-200", isOpen && "rotate-180")}
+        />
       </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <div className="pb-4 text-text-secondary">{children}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Collapsible open={isOpen} id={panelId} className="pb-4 text-text-secondary">
+        {children}
+      </Collapsible>
     </div>
   )
 }

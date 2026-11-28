@@ -9,12 +9,13 @@ import { InstagramTestimonials } from "@/components/home/InstagramTestimonials"
 import { RoutineBuilder } from "@/components/home/RoutineBuilder"
 import { SocialProof } from "@/components/home/SocialProof"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo/schemas"
+import { buildStoreJsonLd, buildWebSiteJsonLd } from "@/lib/seo/schemas"
+import { pageMetadata } from "@/lib/seo/metadata"
+import { getSiteSettings } from "@/lib/site-settings"
+import { getStoreProducts, sortByStoreOrder, toCardProduct } from "@/lib/store-products"
 import { getCategories } from "@/lib/categories"
 import { getTestimonials } from "@/lib/testimonials"
 import { medusaFetch } from "@/lib/medusa-fetch"
-
-const siteUrl = "https://glowreajo.com"
 
 export async function generateMetadata({
   params,
@@ -23,27 +24,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: "metadata" })
-
-  return {
-    alternates: {
-      canonical: siteUrl,
-      languages: { en: `${siteUrl}/en`, ar: `${siteUrl}/ar` },
-    },
-    openGraph: {
-      title: t("title"),
-      description: t("description"),
-      url: `${siteUrl}/${locale}`,
-      siteName: t("siteName"),
-      locale: locale === "ar" ? "ar_JO" : "en_US",
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: t("title") }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
-      images: ["/og-image.png"],
-    },
-  }
+  return pageMetadata({
+    locale,
+    path: "",
+    title: t("title"),
+    description: t("description"),
+    siteName: t("siteName"),
+    absoluteTitle: true,
+  })
 }
 
 async function getBrands(): Promise<string[]> {
@@ -57,19 +45,24 @@ async function getBrands(): Promise<string[]> {
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  const [categories, brands, testimonials] = await Promise.all([
+  // Fetched on the server so the products are in the HTML that crawlers and AI answer engines read.
+  const [categories, brands, testimonials, bestSellers, settings] = await Promise.all([
     getCategories(locale),
     getBrands(),
     getTestimonials(locale),
+    // The admin orders the whole catalog (metadata.sort_order), so sort all of it and take the top 8.
+    // Same request as the shop page, so it comes from the same cache entry.
+    getStoreProducts("limit=200", locale).then((all: any[]) => sortByStoreOrder(all).slice(0, 8).map(toCardProduct)),
+    getSiteSettings(locale),
   ])
 
   return (
     <>
-      <JsonLd data={[buildOrganizationJsonLd(), buildWebSiteJsonLd()]} />
+      <JsonLd data={[buildStoreJsonLd(locale, settings), buildWebSiteJsonLd()]} />
       <HeroSection />
       <BrandsBar brands={brands} />
       <FeaturedCategories categories={categories} />
-      <BestSellers />
+      <BestSellers products={bestSellers} />
       <ValueProps />
       <InstagramTestimonials reviews={testimonials} />
       <RoutineBuilder />

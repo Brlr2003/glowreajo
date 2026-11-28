@@ -5,6 +5,7 @@ import { Link } from "@/i18n/routing"
 import { useTranslations } from "next-intl"
 import { useLocale } from "next-intl"
 import { Sparkles, Instagram, MessageCircle, Mail, Phone } from "lucide-react"
+import { useSiteSettings } from "@/context/SiteSettingsContext"
 
 interface FooterCategory {
   id: string
@@ -25,9 +26,9 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localh
 const API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || ""
 
 const DEFAULTS: Settings = {
-  phone: "+962 7 7726 1248",
+  phone: "+962 7 8204 5415",
   email: "info@glowreajo.com",
-  whatsapp: "96277261248",
+  whatsapp: "962782045415",
   instagram_handle: "@glowreajo",
   instagram_url: "https://instagram.com/glowreajo",
 }
@@ -37,7 +38,15 @@ export function Footer() {
   const tc = useTranslations("common")
   const locale = useLocale()
   const [categories, setCategories] = useState<FooterCategory[]>([])
-  const [settings, setSettings] = useState<Settings>(DEFAULTS)
+  // Fallbacks only show if the API was down during the server render.
+  const site = useSiteSettings()
+  const settings: Settings = {
+    phone: site?.phone || DEFAULTS.phone,
+    email: site?.email || DEFAULTS.email,
+    whatsapp: site?.whatsapp || DEFAULTS.whatsapp,
+    instagram_handle: site?.instagram_handle || DEFAULTS.instagram_handle,
+    instagram_url: site?.instagram_url || DEFAULTS.instagram_url,
+  }
 
   useEffect(() => {
     fetch(`${BACKEND_URL}/store/product-categories?limit=5&fields=+metadata`, {
@@ -47,26 +56,6 @@ export function Footer() {
       .then((data) => setCategories(data.product_categories || []))
       .catch(() => {})
   }, [])
-
-  useEffect(() => {
-    fetch(`${BACKEND_URL}/store/site-settings?locale=${locale}`, {
-      headers: { "x-publishable-api-key": API_KEY },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.site_setting) {
-          const s = data.site_setting
-          setSettings({
-            phone: s.phone || DEFAULTS.phone,
-            email: s.email || DEFAULTS.email,
-            whatsapp: s.whatsapp || DEFAULTS.whatsapp,
-            instagram_handle: s.instagram_handle || DEFAULTS.instagram_handle,
-            instagram_url: s.instagram_url || DEFAULTS.instagram_url,
-          })
-        }
-      })
-      .catch(() => {})
-  }, [locale])
 
   const phoneDigits = settings.phone?.replace(/\s+/g, "") || ""
 
