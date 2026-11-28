@@ -1,11 +1,47 @@
-import { Resend } from "resend";
+import { Resend } from "resend"
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+export const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "info@glowreajo.com"
 
-const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "info@glowreajo.com";
+let client: Resend | null = null
+
+// Created lazily: `new Resend()` throws when the key is missing, and doing that
+// at import time would take down every route that imports this file.
+function getResend(): Resend {
+  if (!process.env.RESEND_API_KEY) {
+    throw new Error("RESEND_API_KEY is not set, so no email can be sent")
+  }
+  if (!client) client = new Resend(process.env.RESEND_API_KEY)
+  return client
+}
+
+interface SendEmailArgs {
+  from: string
+  to: string | string[]
+  subject: string
+  html: string
+  replyTo?: string | string[]
+  /** Same key within 24h is sent once by Resend, so retried events don't double-send. */
+  idempotencyKey?: string
+}
+
+const MAX_ATTEMPTS = 3
+
+/** Sends one email and returns the Resend message id. Retries only when rate limited. */
+export async function sendEmail({ idempotencyKey, ...payload }: SendEmailArgs): Promise<string | undefined> {
+  for (let attempt = 1; ; attempt++) {
+    const { data, error } = await getResend().emails.send(payload, idempotencyKey ? { idempotencyKey } : undefined)
+    if (!error) return data?.id
+
+    const rateLimited = error.name === "rate_limit_exceeded" || error.statusCode === 429
+    if (!rateLimited || attempt >= MAX_ATTEMPTS) {
+      throw new Error(`${error.name}: ${error.message}`)
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000 * attempt))
+  }
+}
 
 export async function sendOtpEmail(to: string, code: string) {
-  const { error } = await resend.emails.send({
+  await sendEmail({
     from: `GlowReaJo <${FROM_EMAIL}>`,
     to,
     subject: `Your GlowReaJo verification code: ${code}`,
@@ -29,9 +65,5 @@ export async function sendOtpEmail(to: string, code: string) {
         </p>
       </div>
     `,
-  });
-
-  if (error) {
-    throw new Error(`Failed to send OTP email: ${error.message}`);
-  }
+  })
 }

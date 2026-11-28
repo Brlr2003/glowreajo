@@ -1,5 +1,9 @@
 name: Deploy
 
+# Builds only what changed, pushes images to GHCR, and the VPS just pulls them.
+# Run it manually from the Actions tab ("Run workflow") for a full deploy:
+# both images rebuilt, plus every migration and seed script.
+
 on:
   workflow_dispatch:
   push:
@@ -10,6 +14,7 @@ on:
       - 'backend/**'
       - 'storefront/**'
       - '.github/workflows/**'
+      - '.github/scripts/**'
       - 'docker-compose*.yml'
 
 permissions:
@@ -19,24 +24,43 @@ permissions:
 env:
   BACKEND_IMAGE: ghcr.io/brlr2003/glowreajo-backend
   STOREFRONT_IMAGE: ghcr.io/brlr2003/glowreajo-storefront
+  # Skip the build summary and build-record artifact upload after each image build
+  DOCKER_BUILD_SUMMARY: false
+  DOCKER_BUILD_RECORD_UPLOAD: false
 
 jobs:
   # ── Detect which parts of the codebase changed ────────────────────
   detect-changes:
     runs-on: ubuntu-latest
     outputs:
-      backend: ${{ steps.filter.outputs.backend }}
-      storefront: ${{ steps.filter.outputs.storefront }}
+      backend: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.backend == 'true' }}
+      storefront: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.storefront == 'true' }}
+      backend_labels: ${{ steps.labels.outputs.labels }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
+      - uses: actions/checkout@v6
+      - uses: dorny/paths-filter@v4
+        if: github.event_name != 'workflow_dispatch'
         id: filter
         with:
+          # Compare each push with the previous commit on the same branch.
+          # Without this, pushes to dev are compared with main.
+          base: ${{ github.ref }}
           filters: |
             backend:
               - 'backend/**'
             storefront:
               - 'storefront/**'
+      # The deploy runs a migration or seed only when the files it depends on changed
+      # (.github/scripts/deploy.sh). It reads these hashes from the backend image labels.
+      - id: labels
+        run: |
+          {
+            echo 'labels<<EOF'
+            echo "glowreajo.migrate=${{ hashFiles('backend/package.json', 'backend/package-lock.json', 'backend/medusa-config.ts', 'backend/src/modules/**', 'backend/src/links/**', 'backend/src/migration-scripts/**') }}"
+            echo "glowreajo.seed-blogs=${{ hashFiles('backend/src/scripts/seed-blogs.ts', 'backend/src/scripts/blogs-data.ts', 'backend/src/modules/blog/**') }}"
+            echo "glowreajo.seed-testimonials=${{ hashFiles('backend/src/scripts/seed-testimonials.ts', 'backend/src/modules/site-settings/**') }}"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
 
   # ── Production: parallel builds → deploy ──────────────────────────
   build-backend-prod:
@@ -47,7 +71,7 @@ jobs:
       group: build-backend-main
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
@@ -56,14 +80,19 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # The runner is thrown away after the job, so removing the builder (~50s) is wasted time
       - uses: docker/setup-buildx-action@v3
+        with:
+          cleanup: false
 
       - name: Build and push backend
         uses: docker/build-push-action@v6
         with:
           context: ./backend
           push: true
+          provenance: false
           tags: ${{ env.BACKEND_IMAGE }}:main
+          labels: ${{ needs.detect-changes.outputs.backend_labels }}
           cache-from: type=gha,scope=backend-main
           cache-to: type=gha,mode=max,scope=backend-main
 
@@ -76,7 +105,7 @@ jobs:
       group: build-storefront-main
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
@@ -86,12 +115,15 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: docker/setup-buildx-action@v3
+        with:
+          cleanup: false
 
       - name: Build and push storefront
         uses: docker/build-push-action@v6
         with:
           context: ./storefront
           push: true
+          provenance: false
           tags: ${{ env.STOREFRONT_IMAGE }}:main
           build-args: |
             NEXT_PUBLIC_MEDUSA_BACKEND_URL=${{ vars.NEXT_PUBLIC_MEDUSA_BACKEND_URL }}
@@ -101,15 +133,20 @@ jobs:
 
   deploy-prod:
     needs: [detect-changes, build-backend-prod, build-storefront-prod]
+    # Runs after the builds (or when they were skipped), but not if one failed or was
+    # cancelled by a newer push, which deploys in its place.
     if: |
       always() &&
       github.ref_name == 'main' &&
-      needs.build-backend-prod.result != 'failure' &&
-      needs.build-storefront-prod.result != 'failure'
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
+    # One deploy at a time on the VPS. queue: max keeps every waiting deploy; the
+    # default keeps only one, so a new dev deploy would cancel a waiting prod deploy.
     concurrency:
       group: deploy-vps
       cancel-in-progress: false
+      queue: max
     steps:
       - name: Deploy to production
         uses: appleboy/ssh-action@v1
@@ -117,7 +154,7 @@ jobs:
           host: 167.172.182.237
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          envs: GHCR_TOKEN,BACKEND_CHANGED
+          envs: GHCR_TOKEN,FORCE
           command_timeout: 15m
           script: |
             set -e
@@ -125,23 +162,11 @@ jobs:
             cd /opt/glowreajo
             git fetch origin main
             git reset --hard origin/main
-            docker compose -f docker-compose.prod.yml --env-file .env.production pull backend storefront
-            docker compose -f docker-compose.prod.yml --env-file .env.production up -d --remove-orphans
-            if [ "$BACKEND_CHANGED" = "true" ]; then
-              echo "Backend changed — running migrations..."
-              NODE_OPTIONS='--max-old-space-size=512' docker compose -f docker-compose.prod.yml --env-file .env.production exec -T -e NODE_OPTIONS='--max-old-space-size=512' backend npx medusa db:migrate || true
-              echo "Seeding blog posts (idempotent)..."
-              NODE_OPTIONS='--max-old-space-size=512' docker compose -f docker-compose.prod.yml --env-file .env.production exec -T -e NODE_OPTIONS='--max-old-space-size=512' backend npx medusa exec ./src/scripts/seed-blogs.ts || true
-              echo "Seeding testimonials (idempotent)..."
-              NODE_OPTIONS='--max-old-space-size=512' docker compose -f docker-compose.prod.yml --env-file .env.production exec -T -e NODE_OPTIONS='--max-old-space-size=512' backend npx medusa exec ./src/scripts/seed-testimonials.ts || true
-            else
-              echo "Backend unchanged — skipping migrations"
-            fi
-            docker image prune -f || true
-            echo "Production deploy complete"
+            sh .github/scripts/deploy.sh prod
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BACKEND_CHANGED: ${{ needs.detect-changes.outputs.backend }}
+          # A manual "Run workflow" runs every migration and seed
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
 
   # ── Dev: parallel builds → deploy ─────────────────────────────────
   build-backend-dev:
@@ -152,7 +177,7 @@ jobs:
       group: build-backend-dev
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
@@ -162,13 +187,17 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: docker/setup-buildx-action@v3
+        with:
+          cleanup: false
 
       - name: Build and push backend
         uses: docker/build-push-action@v6
         with:
           context: ./backend
           push: true
+          provenance: false
           tags: ${{ env.BACKEND_IMAGE }}:dev
+          labels: ${{ needs.detect-changes.outputs.backend_labels }}
           cache-from: type=gha,scope=backend-dev
           cache-to: type=gha,mode=max,scope=backend-dev
 
@@ -181,7 +210,7 @@ jobs:
       group: build-storefront-dev
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
@@ -191,12 +220,15 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: docker/setup-buildx-action@v3
+        with:
+          cleanup: false
 
       - name: Build and push storefront
         uses: docker/build-push-action@v6
         with:
           context: ./storefront
           push: true
+          provenance: false
           tags: ${{ env.STOREFRONT_IMAGE }}:dev
           build-args: |
             NEXT_PUBLIC_MEDUSA_BACKEND_URL=${{ vars.NEXT_PUBLIC_MEDUSA_BACKEND_URL }}
@@ -209,12 +241,15 @@ jobs:
     if: |
       always() &&
       github.ref_name == 'dev' &&
-      needs.build-backend-dev.result != 'failure' &&
-      needs.build-storefront-dev.result != 'failure'
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
+    # One deploy at a time on the VPS. queue: max keeps every waiting deploy; the
+    # default keeps only one, so a new dev deploy would cancel a waiting prod deploy.
     concurrency:
       group: deploy-vps
       cancel-in-progress: false
+      queue: max
     steps:
       - name: Deploy to dev
         uses: appleboy/ssh-action@v1
@@ -222,7 +257,7 @@ jobs:
           host: 167.172.182.237
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          envs: GHCR_TOKEN,BACKEND_CHANGED
+          envs: GHCR_TOKEN,FORCE
           command_timeout: 15m
           script: |
             set -e
@@ -230,20 +265,8 @@ jobs:
             cd /opt/glowreajo-dev
             git fetch origin dev
             git reset --hard origin/dev
-            docker compose -f docker-compose.dev.yml --env-file .env.dev pull backend storefront
-            docker compose -f docker-compose.dev.yml --env-file .env.dev up -d --remove-orphans
-            if [ "$BACKEND_CHANGED" = "true" ]; then
-              echo "Backend changed — running migrations..."
-              NODE_OPTIONS='--max-old-space-size=512' docker compose -f docker-compose.dev.yml --env-file .env.dev exec -T -e NODE_OPTIONS='--max-old-space-size=512' backend npx medusa db:migrate || true
-              echo "Seeding blog posts (idempotent)..."
-              NODE_OPTIONS='--max-old-space-size=512' docker compose -f docker-compose.dev.yml --env-file .env.dev exec -T -e NODE_OPTIONS='--max-old-space-size=512' backend npx medusa exec ./src/scripts/seed-blogs.ts || true
-              echo "Seeding testimonials (idempotent)..."
-              NODE_OPTIONS='--max-old-space-size=512' docker compose -f docker-compose.dev.yml --env-file .env.dev exec -T -e NODE_OPTIONS='--max-old-space-size=512' backend npx medusa exec ./src/scripts/seed-testimonials.ts || true
-            else
-              echo "Backend unchanged — skipping migrations"
-            fi
-            docker image prune -f || true
-            echo "Dev deploy complete"
+            sh .github/scripts/deploy.sh dev
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BACKEND_CHANGED: ${{ needs.detect-changes.outputs.backend }}
+          # A manual "Run workflow" runs every migration and seed
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
