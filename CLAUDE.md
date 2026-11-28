@@ -197,6 +197,7 @@ glowreajo/
 18. **Order emails** are sent by `backend/src/subscribers/order-placed.ts` (Medusa `order.placed` event), never from the storefront. Store alerts go to `ORDER_NOTIFICATION_EMAILS` (comma separated), else the contact email in Site Settings, else info@glowreajo.com. Check a server's email setup with `npx medusa exec ./src/scripts/send-test-order-email.ts`.
 19. **Medusa v2 order `subtotal` includes shipping.** Use `item_subtotal` for the items-only subtotal. Totals from `query.graph` can be BigNumber objects, so read `.numeric`.
 20. **`new Resend()` throws when `RESEND_API_KEY` is missing.** Send through `sendEmail()` in `backend/src/lib/resend.ts`, which creates the client lazily and retries when rate limited.
+21. **Deploys run migrations and seeds only when their files change.** The `detect-changes` job in `.github/workflows/deploy.yml` labels the backend image with a hash of the files behind each step (`glowreajo.migrate`, `glowreajo.seed-blogs`, `glowreajo.seed-testimonials`). `.github/scripts/deploy.sh` runs a step when that hash differs from the last one that succeeded on the server (kept in `~/.glowreajo-deploy/`). A new seed script needs a label there and a `step` line in deploy.sh. A manual "Run workflow" rebuilds both images and runs every step.
 
 ---
 
