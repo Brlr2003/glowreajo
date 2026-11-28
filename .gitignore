@@ -15,3 +15,7 @@ build/
 backend/static/
 screenshots/
 *.tsbuildinfo
+
+# Local-only docs: they contain admin credentials
+/CLAUDE.md
+/ADMIN-GUIDE.md
