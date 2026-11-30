@@ -1,16 +1,35 @@
+import { readFileSync } from "fs"
+import { join } from "path"
 import { BLOG_MODULE } from "../modules/blog"
 import { NEW_BLOGS, AUTHOR, AUTHOR_AR } from "./blogs-data"
+import type { BlogSeed } from "./blogs-data"
+
+// The 50 posts dated 2026-05-18 to 2026-11-30 (about 1.3 MB). They are read as JSON at run time, so neither the
+// build nor ts-node on the 2GB server has to type-check a file that size. A missing file fails the step, and the
+// deploy runs it again next time.
+function readBlogBatch(name: string): BlogSeed[] {
+  for (const dir of [__dirname, join(process.cwd(), "src", "scripts")]) {
+    try {
+      return JSON.parse(readFileSync(join(dir, name), "utf8"))
+    } catch (e: any) {
+      if (e?.code !== "ENOENT") throw e
+    }
+  }
+  throw new Error(`${name} not found next to the seed script`)
+}
+
+const ALL_BLOGS: BlogSeed[] = [...NEW_BLOGS, ...readBlogBatch("blogs-data-2026-h2.json")]
 
 export default async function seedBlogs({ container }: { container: any }) {
   const logger = container.resolve("logger")
   const blogService = container.resolve(BLOG_MODULE) as any
 
-  logger.info(`Seeding ${NEW_BLOGS.length} blog posts (idempotent by slug)...`)
+  logger.info(`Seeding ${ALL_BLOGS.length} blog posts (idempotent by slug)...`)
 
   let created = 0
   let skipped = 0
 
-  for (const post of NEW_BLOGS) {
+  for (const post of ALL_BLOGS) {
     const [existing] = await blogService.listAndCountBlogPosts(
       { slug: post.slug },
       { take: 1 }
