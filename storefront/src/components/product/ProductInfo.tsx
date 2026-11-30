@@ -4,7 +4,6 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ShoppingBag, Check, Minus, Plus, MessageCircle } from "lucide-react"
 import { useTranslations, useLocale } from "next-intl"
-import { Link } from "@/i18n/routing"
 import { useCart } from "@/context/CartContext"
 import { useSiteSettings } from "@/context/SiteSettingsContext"
 import { useToast } from "@/context/ToastContext"
@@ -16,6 +15,7 @@ import { getProductImage } from "@/lib/demo-images"
 import { extractVariantSize } from "@/lib/variantSize"
 import { RichText } from "@/components/product/RichText"
 import { VariantSelector } from "@/components/product/VariantSelector"
+import { ProductBrand } from "@/components/product/ProductBrand"
 
 interface ProductInfoProps {
   product: any
@@ -95,14 +95,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
 
   return (
     <div>
-      {brand && (
-        <Link
-          href={`/shop?brand=${encodeURIComponent(brand)}`}
-          className="text-sm font-medium text-primary uppercase tracking-wide mb-2 hover:underline inline-block"
-        >
-          {brand}
-        </Link>
-      )}
+      <ProductBrand brand={brand} />
       <h1 className="font-heading text-3xl font-bold text-text-primary md:text-4xl">
         {title}
       </h1>

@@ -43,6 +43,7 @@ export function AboutContent({ intro, story, values, kbeauty }: AboutContentProp
             {t("title")}
           </h1>
           {intro && <p className="mt-6 text-lg text-text-secondary leading-relaxed">{intro}</p>}
+          <p className="mt-4 text-base font-medium text-primary">{t("onlyDistributor")}</p>
         </div>
       </AnimatedSection>
 
