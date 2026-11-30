@@ -126,7 +126,8 @@
     "ammanShipping": "عمّان: 2.00 دينار",
     "ammanDays": "1-5 أيام عمل",
     "otherShipping": "باقي المدن: 3.00 دينار",
-    "otherDays": "1-5 أيام عمل"
+    "otherDays": "1-5 أيام عمل",
+    "onlyDistributor": "نحن الموزّع الوحيد لمنتجات La Vie JAD في الأردن."
   },
   "checkout": {
     "title": "إتمام الطلب",
@@ -263,7 +264,8 @@
     "title": "عن GlowReaJo",
     "ourStory": "قصتنا",
     "ourValues": "قيمنا",
-    "whyKbeauty": "لماذا العناية الكورية؟"
+    "whyKbeauty": "لماذا العناية الكورية؟",
+    "onlyDistributor": "نحن الموزّع الوحيد لمنتجات La Vie JAD في الأردن."
   },
   "contact": {
     "title": "تواصل معنا",

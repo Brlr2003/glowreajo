@@ -126,7 +126,8 @@
     "ammanShipping": "Amman: 2.00 JOD",
     "ammanDays": "1-5 business days",
     "otherShipping": "Other Cities: 3.00 JOD",
-    "otherDays": "1-5 business days"
+    "otherDays": "1-5 business days",
+    "onlyDistributor": "We are the only distributor of La Vie JAD in Jordan."
   },
   "checkout": {
     "title": "Checkout",
@@ -263,7 +264,8 @@
     "title": "About GlowReaJo",
     "ourStory": "Our Story",
     "ourValues": "Our Values",
-    "whyKbeauty": "Why Korean Skincare?"
+    "whyKbeauty": "Why Korean Skincare?",
+    "onlyDistributor": "We are the only distributor of La Vie JAD in Jordan."
   },
   "contact": {
     "title": "Contact Us",

@@ -20,6 +20,14 @@ function readBlogBatch(name: string): BlogSeed[] {
 
 const ALL_BLOGS: BlogSeed[] = [...NEW_BLOGS, ...readBlogBatch("blogs-data-2026-h2.json")]
 
+// The seed is create-only, so edits to a live post never reach the server. Exception: these posts take their
+// content and content_ar from the file again when those differ (added to say GlowReaJo is the only distributor
+// of La Vie JAD in Jordan). Every other field, and every other post, is left as the admin last saved it.
+const REFRESH_FROM_FILE = [
+  "face-mist-hydration-does-it-work",
+  "tea-tree-oil-for-acne-what-evidence-says",
+]
+
 export default async function seedBlogs({ container }: { container: any }) {
   const logger = container.resolve("logger")
   const blogService = container.resolve(BLOG_MODULE) as any
@@ -27,6 +35,7 @@ export default async function seedBlogs({ container }: { container: any }) {
   logger.info(`Seeding ${ALL_BLOGS.length} blog posts (idempotent by slug)...`)
 
   let created = 0
+  let updated = 0
   let skipped = 0
 
   for (const post of ALL_BLOGS) {
@@ -36,7 +45,19 @@ export default async function seedBlogs({ container }: { container: any }) {
     )
 
     if (existing.length > 0) {
-      skipped++
+      const current = existing[0]
+      const changed = current.content !== post.content || current.content_ar !== post.content_ar
+      if (REFRESH_FROM_FILE.includes(post.slug) && changed) {
+        await blogService.updateBlogPosts({
+          id: current.id,
+          content: post.content,
+          content_ar: post.content_ar,
+        })
+        updated++
+        logger.info(`  ✓ Updated content: ${post.slug}`)
+      } else {
+        skipped++
+      }
       continue
     }
 
@@ -50,5 +71,5 @@ export default async function seedBlogs({ container }: { container: any }) {
     logger.info(`  ✓ Created: ${post.slug}`)
   }
 
-  logger.info(`Blog seed complete. Created: ${created}, Skipped (already existed): ${skipped}`)
+  logger.info(`Blog seed complete. Created: ${created}, Updated: ${updated}, Skipped (already existed): ${skipped}`)
 }
