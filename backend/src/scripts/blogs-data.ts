@@ -20,7 +20,8 @@ export type BlogSeed = {
 }
 
 const AUTHOR = "GlowReaJo Team"
-const AUTHOR_AR = "فريق غلو ريجو"
+// Only posts created from now on get this; the Arabic brand name is غلوريا جو (never غلو ريجو).
+const AUTHOR_AR = "فريق غلوريا جو"
 
 // Face-free Unsplash cover photos reused from existing posts.
 const COVERS = {
