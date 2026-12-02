@@ -36,7 +36,7 @@ export interface FProduct {
   skin: string[]
   /** acne | pores | hydration | calming | glow | aging | sun | eyes | lips */
   concerns: string[]
-  /** The transparent cutout in /public/f/p, or null when the product has none yet. */
+  /** The transparent cutout in /public/f/c (cropped so the product fills 94% of a square), or null when the product has none yet. */
   img: string | null
   /** Store photos, the admin's thumbnail first. */
   photos: string[]

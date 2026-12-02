@@ -45,7 +45,7 @@
 .qz-steps{margin-top:16px;display:grid;gap:10px}
 .qz-step{display:grid;grid-template-columns:30px 72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:22px;background:var(--milk)}
 .qz-num{width:30px;height:30px;border-radius:15px;background:var(--inkbg);color:var(--on-ink);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:var(--f-latin)}
-.qz-thumb{width:72px;height:72px;border-radius:18px;object-fit:contain;padding:6px;background:var(--p3)}
+.qz-thumb{width:72px;height:72px;border-radius:18px;object-fit:contain;padding:3px;background:var(--p3)}
 /* A product without a cutout yet: its store photo fills the thumb (never boxed on the pink plate). */
 .qz-thumb.cover{object-fit:cover;padding:0}
 span.qz-thumb{display:block}
@@ -70,9 +70,9 @@ span.qz-thumb{display:block}
 /* A narrow card (a small laptop column, a phone): F's phone layout for the routine steps. The desktop card's
    content box is about 540px, so this only applies where the four columns would be cramped. */
 @container (max-width:460px){
-  .qz-step{grid-template-columns:56px minmax(0,1fr);gap:8px 12px;padding:10px}
+  .qz-step{grid-template-columns:64px minmax(0,1fr);gap:8px 12px;padding:10px}
   .qz-num{display:none}
-  .qz-thumb{width:56px;height:56px;border-radius:14px}
+  .qz-thumb{width:64px;height:64px;border-radius:14px}
   .qz-s-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
   .qz-res-acts .pill{width:100%}
 }
@@ -97,9 +97,9 @@ span.qz-thumb{display:block}
   .qz-card{padding:22px 16px;border-radius:26px}
   .qz-qtitle{font-size:23px}
   .qz-res-title{font-size:26px}
-  .qz-step{grid-template-columns:56px minmax(0,1fr);gap:8px 12px;padding:10px}
+  .qz-step{grid-template-columns:64px minmax(0,1fr);gap:8px 12px;padding:10px}
   .qz-num{display:none}
-  .qz-thumb{width:56px;height:56px;border-radius:14px}
+  .qz-thumb{width:64px;height:64px;border-radius:14px}
   .qz-s-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
   .qz-res-acts .pill{width:100%}
   .qz-share-row{padding-inline-start:16px}

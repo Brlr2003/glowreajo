@@ -1,4 +1,4 @@
-// Products that have a transparent cutout in /public/f/p/<handle>.webp (made on the Mac with Vision for the F
+// Products that have a transparent cutout in /public/f/c/<handle>.webp (made on the Mac with Vision for the F
 // prototype). Products added later show their store photo instead until a cutout is added here.
 const LIST =
   "anua-azelaic-acid-10-hyaluron-redness-soothing-serum anua-heartleaf-77-soothing-toner " +
