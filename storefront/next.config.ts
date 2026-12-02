@@ -14,6 +14,16 @@ const HTML_LIMITED_BOTS =
 const nextConfig: NextConfig = {
   output: "standalone",
   htmlLimitedBots: HTML_LIMITED_BOTS,
+  // The site's own images (product cutouts and F's photos in /f, logos in /brand) can sit in Cloudflare's and the
+  // browser's cache for a week. Next sends public files with max-age=0, so Cloudflare asked the busy 2 GB server again
+  // on every view and each tiny cutout took seconds on a cold page.
+  async headers() {
+    const week = "public, max-age=604800, stale-while-revalidate=604800"
+    return [
+      { source: "/f/:path*", headers: [{ key: "Cache-Control", value: week }] },
+      { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+    ]
+  },
   // The routine quiz launched at /gloria for an hour on 2026-12-02 before moving to /routine.
   async redirects() {
     return [{ source: "/:locale(ar|en)/gloria", destination: "/:locale/routine", permanent: true }]
