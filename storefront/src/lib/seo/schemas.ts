@@ -8,7 +8,7 @@ const STORE_NAME = "Glowrea"
 const STORE_NAME_AR = "غلوريا"
 // The store was called GlowReaJo (غلو ريجو) until December 2026; naming it here helps search engines connect the two.
 const ALTERNATE_NAMES = [STORE_NAME_AR, "GlowReaJo", "غلو ريجو"]
-const LOGO = `${SITE_URL}/brand/f-portrait-512.png`
+const LOGO = `${SITE_URL}/brand/f-portrait-512.png?v=2`
 // Site-level entities (WebSite, the store) use the domain root: Google's site name feature
 // only reads WebSite markup whose url is the root, even though the root redirects to /ar or /en.
 const SITE_ROOT = `${SITE_URL}/`
@@ -76,7 +76,7 @@ export function buildStoreJsonLd(locale: string, settings?: SiteSettings | null)
     alternateName: ALTERNATE_NAMES,
     url: SITE_ROOT,
     logo: LOGO,
-    image: `${SITE_URL}/og-image.png`,
+    image: `${SITE_URL}/og-image.png?v=2`,
     description: locale === "ar"
       ? "متجر أونلاين لمنتجات العناية بالبشرة الكورية الأصلية في الأردن، مع التوصيل لكل المحافظات والدفع عند الاستلام."
       : "Online store for authentic Korean skincare in Jordan, with delivery across the country and cash on delivery.",
@@ -136,7 +136,7 @@ export function buildBlogPostJsonLd(post: any, locale: string) {
     "@type": "BlogPosting",
     headline: post.title,
     description: metaDescription(post.seo_description || post.excerpt, 300),
-    image: post.cover_image || `${SITE_URL}/og-image.png`,
+    image: post.cover_image || `${SITE_URL}/og-image.png?v=2`,
     url,
     mainEntityOfPage: url,
     inLanguage: inLanguage(locale),

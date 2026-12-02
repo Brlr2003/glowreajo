@@ -27,7 +27,7 @@
   /* routine pastels */
   --rs-p1:#FFF1C2;--rs-p2:#DCEBFF;--rs-p3:#FFE0D0;--rs-p4:#E2F4E9;--rs-p5:#FFE6EF;
   /* logo lettering and which mark shows (color mark on light grounds, light mark on dark grounds) */
-  --wm-serif-ink:var(--ink);--wm-round-ink:var(--ink);--ft-word:#FFFFFF;--logo-white:#FFFFFF;
+  --logo-ink:#8E1240;--wm-serif-ink:var(--logo-ink);--wm-round-ink:var(--logo-ink);--ft-word:#FFFFFF;--logo-white:#FFFFFF;
   --logo-c:block;--logo-l:none;
   /* states */
   --focus:var(--accent);--focus-alt:#FFDF73;
