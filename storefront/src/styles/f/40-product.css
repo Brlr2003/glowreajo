@@ -111,7 +111,7 @@
 .pd-zstage-ph{background:none}
 .pd-zstage.is-z{overflow:auto;cursor:zoom-out;touch-action:auto;overscroll-behavior:contain}
 .pd-zimg{display:block;width:100%;height:100%;max-width:none;object-fit:contain;-webkit-user-select:none;user-select:none}
-.pd-zimg.is-cut{padding:6%}
+.pd-zimg.is-cut{padding:3%}
 .pd-zstage.is-z .pd-zimg{width:200%;height:200%}
 .pd-zbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pd-zhint{flex:1 1 auto;font-size:13px;line-height:1.5;color:var(--ink2);text-align:center}
@@ -134,7 +134,7 @@
   .pd-nav{display:none}
   .pd-zbtn{top:10px;inset-inline-end:10px}
   .pd-thumbs{gap:8px;margin-top:10px}
-  .pd-thumb{width:56px;height:56px;border-radius:14px}
+  .pd-thumb{width:64px;height:64px;border-radius:14px}
   .pd-price{font-size:24px}
   .pd-why{font-size:15px;padding:12px 14px}
   .pd-add{min-height:56px;font-size:16px;padding-inline:16px}

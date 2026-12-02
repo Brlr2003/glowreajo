@@ -7,7 +7,7 @@ import { makePicker } from "./pick"
 
 const SITE = "/f/site/"
 /** The hydration tab has no lifestyle photo of its product: its cutout stands on the tab's ground instead. */
-export const HYD_CUTOUT = "/f/p/cosrx-advanced-snail-96-mucin-power-essence.webp"
+export const HYD_CUTOUT = "/f/c/cosrx-advanced-snail-96-mucin-power-essence.webp"
 export const HYD_DROPS = SITE + "gen-hydrate-water-drops.webp"
 /** The title of the home page's routine quiz section (the "build your routine" buttons scroll to it). */
 export const QUIZ_TITLE_ID = "hm-quiz-t"

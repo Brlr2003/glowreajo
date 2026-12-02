@@ -86,7 +86,7 @@ export function toFProduct(p: any): FProduct {
     size: (typeof m.size === "string" && m.size.trim()) || null,
     skin: Array.from(new Set(listOf(m.skin_type).map((x: string) => SKIN[x]).filter(Boolean))).sort(),
     concerns: Array.from(concerns).sort(),
-    img: CUTOUTS.has(h) ? `/f/p/${h}.webp` : null,
+    img: CUTOUTS.has(h) ? `/f/c/${h}.webp` : null,
     photos: getProductImages(p, 3),
     variants,
     variantId: first?.id || "",
