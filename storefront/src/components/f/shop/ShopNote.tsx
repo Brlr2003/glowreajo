@@ -30,7 +30,7 @@ export function ShopNote({ cat }: { cat: string | null }) {
           <p className="sh-note-p">{key ? t(`sh.how.${key}`) : t("sh.quizL")}</p>
         </div>
         <div className="sh-note-acts">
-          <Pill kind="ink" icon="heart" href="/gloria">{t("nav.quiz")}</Pill>
+          <Pill kind="ink" icon="heart" href="/routine">{t("nav.quiz")}</Pill>
           {wa ? <Pill kind="line" icon="whatsapp" href={`https://wa.me/${wa.replace(/\D/g, "")}`}>{t("wa.fab")}</Pill> : null}
         </div>
       </div>

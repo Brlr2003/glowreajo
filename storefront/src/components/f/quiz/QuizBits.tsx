@@ -16,7 +16,7 @@ export function QuizFacts({ className }: { className?: string }) {
   )
 }
 
-/** The quiz page's address, shown without https:// ("glowreajo.com/ar/gloria"). */
+/** The quiz page's address, shown without https:// ("glowreajo.com/ar/routine"). */
 export function shownUrl(url: string): string {
   return url.replace(/^https?:\/\//, "")
 }

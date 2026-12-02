@@ -11,7 +11,7 @@ import { getFCatalog } from "@/lib/f/data"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/schemas"
 import { localeUrl, pageMetadata } from "@/lib/seo/metadata"
 
-const PATH = "/gloria"
+const PATH = "/routine"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -23,11 +23,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /**
- * "روتينك مع غلوريا" / "Your routine with Gloria", the page behind the link people share: a butter band with the
+ * "روتينك مع غلوريا" / "Your routine with Glowrea", the page behind the link people share: a butter band with the
  * title and F's short intro, the quiz card, F's facts and the share block; then the reading guides. The quiz only
  * recommends products in stock, sent from here.
  */
-export default async function GloriaPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function RoutinePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const [catalog, guides, t, tn] = await Promise.all([
     getFCatalog(locale),

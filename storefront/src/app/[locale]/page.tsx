@@ -65,7 +65,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Textures tiles={picks.tiles} />
         <Best products={picks.best} />
         <Routine steps={picks.steps} />
-        <QuizSection data={quizData(catalog.products)} shareUrl={localeUrl(locale, "/gloria")} />
+        <QuizSection data={quizData(catalog.products)} shareUrl={localeUrl(locale, "/routine")} />
         <Why images={picks.why} />
         <Msgs quotes={testimonials} instagram={settings?.instagram_url || DEFAULT_INSTAGRAM} />
         <Guides guides={guides} />

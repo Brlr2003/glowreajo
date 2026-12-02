@@ -10,7 +10,7 @@ import type { FCategory } from "@/lib/f/types"
 import { LangLink } from "./LangLink"
 
 const PAGES: { href: string; label: string }[] = [
-  { href: "/gloria", label: "quiz" },
+  { href: "/routine", label: "quiz" },
   { href: "/blog", label: "blog" },
   { href: "/about", label: "about" },
   { href: "/contact", label: "contact" },

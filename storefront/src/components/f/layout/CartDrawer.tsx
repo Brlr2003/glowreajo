@@ -39,7 +39,7 @@ function CartPanel() {
               line={t("emptyLine")}
               action={<Pill kind="ink" href="/shop" onClick={close}>{t("emptyCta")}</Pill>}
             />
-            <Link className="lnk cd-quiz" href="/gloria" onClick={close}>{t("emptyQuiz")}</Link>
+            <Link className="lnk cd-quiz" href="/routine" onClick={close}>{t("emptyQuiz")}</Link>
           </div>
         ) : (
           <>

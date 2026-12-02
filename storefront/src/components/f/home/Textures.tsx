@@ -64,14 +64,14 @@ export function Textures({ tiles }: { tiles: Tile[] }) {
             <Link key={tl.k} className={cn("hm-tx-tile", `hm-tx-${tl.k}`, tl.cut && "hm-tx-cut")} href={tl.href} aria-label={aria}>
               {tl.cut ? (
                 <>
-                  <Image className="hm-tx-drops" src={HYD_DROPS} alt="" width={620} height={620} sizes="(max-width: 720px) 50vw, 300px" />
+                  <Image unoptimized className="hm-tx-drops" src={HYD_DROPS} alt="" width={620} height={620} sizes="(max-width: 720px) 50vw, 300px" />
                   <span className="hm-tx-ground" aria-hidden="true" />
                   <span className="hm-tx-bottle">
-                    <Image src={tl.cut} alt={t(`tx.${tl.k}.alt`)} fill sizes={SIZES[tl.k]} />
+                    <Image unoptimized src={tl.cut} alt={t(`tx.${tl.k}.alt`)} fill sizes={SIZES[tl.k]} />
                   </span>
                 </>
               ) : tl.src ? (
-                <Image src={tl.src} alt={t(`tx.${tl.k}.alt`)} fill sizes={SIZES[tl.k]} />
+                <Image unoptimized src={tl.src} alt={t(`tx.${tl.k}.alt`)} fill sizes={SIZES[tl.k]} />
               ) : null}
               <span className="hm-tx-chip">
                 <span className="hm-tx-chip-k">{kicker}</span>

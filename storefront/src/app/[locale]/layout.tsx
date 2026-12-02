@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Lemonada, Noto_Sans_Arabic, Figtree, Gilda_Display, El_Messiri } from "next/font/google"
+import { Lemonada, Noto_Sans_Arabic, Figtree } from "next/font/google"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
@@ -12,14 +12,12 @@ import { getSiteSettings, toPublicSiteSettings } from "@/lib/site-settings"
 import { getFCatalog } from "@/lib/f/data"
 import { toLite } from "@/lib/f/lite"
 
-// Direction F's type: Lemonada for display headings, Noto Sans Arabic and Figtree for text, and the logo's name in
-// Gilda Display (English) and El Messiri (Arabic). styles/f/00-tokens.css reads these variables.
+// Direction F's type: Lemonada for display headings and the logo's name, Noto Sans Arabic and Figtree for text.
+// styles/f/00-tokens.css reads these variables.
 const lemonada = Lemonada({ subsets: ["arabic", "latin"], weight: ["500", "600", "700"], variable: "--font-lemonada", display: "swap" })
 const notoArabic = Noto_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700", "800"], variable: "--font-noto-arabic", display: "swap" })
 const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-figtree", display: "swap" })
-const gilda = Gilda_Display({ subsets: ["latin"], weight: "400", variable: "--font-gilda", display: "swap" })
-const messiri = El_Messiri({ subsets: ["arabic", "latin"], weight: ["600"], variable: "--font-messiri", display: "swap" })
-const FONT_VARS = [lemonada, notoArabic, figtree, gilda, messiri].map((f) => f.variable).join(" ")
+const FONT_VARS = [lemonada, notoArabic, figtree].map((f) => f.variable).join(" ")
 
 // Each page sets its own canonical and hreflang (lib/seo/metadata.ts), so nothing here
 // may declare a canonical: a page without one would inherit the home page's.

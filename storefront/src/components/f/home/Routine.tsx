@@ -62,7 +62,7 @@ export function Routine({ steps }: { steps: Step[] }) {
           <button type="button" className="pill pill-cherry" onClick={addAll}>
             {allIn ? <>{t("rsAddedAll")}<span className="sr">. {tc("view")}</span></> : t("rsAddAll", { price: money(total, locale) })}
           </button>
-          <Pill kind="line" href="/gloria">{t("rsQuiz")}</Pill>
+          <Pill kind="line" href="/routine">{t("rsQuiz")}</Pill>
         </div>
       </div>
       <ol className="hm-rs-steps" role="list" aria-label={t("rsStepsAria")} ref={railRef}>
@@ -79,8 +79,8 @@ export function Routine({ steps }: { steps: Step[] }) {
                 onClick={() => { setAt(i); setAuto(false) }}
               >
                 <span className="hm-rs-stage" aria-hidden="true">
-                  <Image className="hm-rs-tex" src={x.tex} alt="" width={210} height={210} sizes="(max-width: 720px) 150px, 210px" />
-                  {x.product.img ? <Image className="hm-rs-prod" src={x.product.img} alt="" width={190} height={190} sizes="(max-width: 720px) 140px, 190px" /> : null}
+                  <Image unoptimized className="hm-rs-tex" src={x.tex} alt="" width={210} height={210} sizes="(max-width: 720px) 150px, 210px" />
+                  {x.product.img ? <Image unoptimized className="hm-rs-prod" src={x.product.img} alt="" width={190} height={190} sizes="(max-width: 720px) 140px, 190px" /> : null}
                 </span>
                 <span className="hm-rs-ped">
                   <span className="hm-rs-num" aria-hidden="true">{i + 1}</span>

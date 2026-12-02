@@ -5,7 +5,7 @@ import { STEP_KEYS } from "./extras"
 import { BUDGETS, CONCERNS, MAX_CHOICES, SKINS } from "./logic"
 
 // The quiz's answers and her changes to the routine, kept per viewer in localStorage (the home section and the
-// /gloria page share them). The server renders the first question; saved answers load after mount.
+// /routine page share them). The server renders the first question; saved answers load after mount.
 
 const KEY = "glowrea-quiz"
 

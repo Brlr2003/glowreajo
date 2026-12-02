@@ -117,16 +117,16 @@ export function HomeHero({ items }: { items: HeroItem[] }) {
                   <>
                     <span className="hm-ground" aria-hidden="true" />
                     <div className="hm-cut">
-                      <Image src={h.cut} alt={t(`${h.k}.alt`)} fill sizes="(max-width: 720px) 340px, 520px" priority={i === 0} />
+                      <Image unoptimized src={h.cut} alt={t(`${h.k}.alt`)} fill sizes="(max-width: 720px) 340px, 520px" priority={i === 0} />
                     </div>
                   </>
                 ) : h.photo ? (
                   <div className="hm-frame">
-                    <Image src={h.photo} alt={t(`${h.k}.alt`)} fill sizes="(max-width: 980px) 92vw, 560px" priority={i === 0} />
+                    <Image unoptimized src={h.photo} alt={t(`${h.k}.alt`)} fill sizes="(max-width: 980px) 92vw, 560px" priority={i === 0} />
                   </div>
                 ) : null}
-                <Image className="hm-ing-a" src={h.ing} alt="" width={250} height={250} sizes="(max-width: 720px) 150px, 250px" />
-                <Image className="hm-ing-b" src={h.ing} alt="" width={160} height={160} sizes="(max-width: 720px) 100px, 160px" />
+                <Image unoptimized className="hm-ing-a" src={h.ing} alt="" width={250} height={250} sizes="(max-width: 720px) 150px, 250px" />
+                <Image unoptimized className="hm-ing-b" src={h.ing} alt="" width={160} height={160} sizes="(max-width: 720px) 100px, 160px" />
                 {p ? (
                   <div className="hm-pcard">
                     <div className="hm-pc-txt">

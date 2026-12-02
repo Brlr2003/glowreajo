@@ -16,6 +16,11 @@ export function getProductImages(product: any, max = 6): string[] {
   return urls.length ? urls.slice(0, max) : [getProductImage(product?.handle || "")]
 }
 
+/**
+ * Images that skip the Next image optimizer: the site's own files (product cutouts in /f/p, F's photos in /f/site,
+ * the logo), which are already small WebP or SVG files that Cloudflare caches, and a local backend in development.
+ * Store photos from the backend still go through the optimizer to be resized.
+ */
 export function isLocalImage(src: string): boolean {
-  return src.startsWith("http://localhost")
+  return src.startsWith("/") || src.startsWith("http://localhost")
 }

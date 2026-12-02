@@ -75,7 +75,7 @@ export function AboutWhy({ cards, wa }: { cards: WhyCard[]; wa: string }) {
               <p className="ab-why-d">{t(`${w.k}.d`)}</p>
               {w.k === "w2" ? <Pill kind="line" size="s" href={wa} icon="whatsapp" className="ab-why-wa">{t("waLink")}</Pill> : null}
             </div>
-            {w.img ? <Image className="ab-why-img" src={w.img} alt="" width={300} height={300} sizes="(max-width: 720px) 96px, 150px" /> : null}
+            {w.img ? <Image unoptimized className="ab-why-img" src={w.img} alt="" width={300} height={300} sizes="(max-width: 720px) 96px, 150px" /> : null}
           </li>
         ))}
       </ul>
@@ -94,8 +94,8 @@ export function AboutKBeauty({ html }: { html: string }) {
           <Rich html={html} className="ab-rich" />
         </div>
         <div className="ab-kb-art" aria-hidden="true">
-          <Image className="ab-kb-a" src="/f/site/gen-serum-drops.webp" alt="" width={620} height={620} sizes="(max-width: 720px) 225px, 300px" />
-          <Image className="ab-kb-b" src="/f/site/gen-cream-swirl.webp" alt="" width={620} height={620} sizes="(max-width: 720px) 180px, 240px" />
+          <Image unoptimized className="ab-kb-a" src="/f/site/gen-serum-drops.webp" alt="" width={620} height={620} sizes="(max-width: 720px) 225px, 300px" />
+          <Image unoptimized className="ab-kb-b" src="/f/site/gen-cream-swirl.webp" alt="" width={620} height={620} sizes="(max-width: 720px) 180px, 240px" />
         </div>
       </div>
     </Section>
@@ -112,7 +112,7 @@ export function AboutCta({ wa }: { wa: string }) {
           <p className="sub">{t("ctaSub")}</p>
         </div>
         <div className="ab-cta-acts">
-          <Pill kind="cta" href="/gloria" icon="heart">{t("quiz")}</Pill>
+          <Pill kind="cta" href="/routine" icon="heart">{t("quiz")}</Pill>
           <Pill kind="line" href="/shop" icon="bag">{t("shop")}</Pill>
           <Pill kind="line" href={wa} icon="whatsapp">{t("waLink")}</Pill>
         </div>
