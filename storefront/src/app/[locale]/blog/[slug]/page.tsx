@@ -35,8 +35,8 @@ export async function generateMetadata(
     description: metaDescription(post.seo_description || post.excerpt) || title,
     siteName: t("siteName"),
     type: "article",
-    // About half the SEO titles already end in "| GlowReaJo"; don't add it twice.
-    absoluteTitle: /glowreajo|غلو ريجو/i.test(title),
+    // Some SEO titles already end in the store name (Glowrea, or GlowReaJo before the rename); don't add it twice.
+    absoluteTitle: /glowrea|غلوريا|غلو ريجو/i.test(title),
     image: post.cover_image ? { url: post.cover_image, width: 1200, height: 630, alt: title } : undefined,
   })
 }

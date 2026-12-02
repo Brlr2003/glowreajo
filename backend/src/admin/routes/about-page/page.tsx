@@ -147,13 +147,13 @@ function AboutPageEditor() {
             <section>
               <Heading level="h2" className="mb-3">Intro Paragraph</Heading>
               <p className="text-ui-fg-muted text-xs mb-2">
-                The subtitle text below "About GlowReaJo". Leave empty to use default.
+                The subtitle text below "About Glowrea". Leave empty to use default.
               </p>
               <textarea
                 value={fields.about_intro}
                 onChange={(e: any) => setFields((prev) => ({ ...prev, about_intro: e.target.value }))}
                 rows={3}
-                placeholder="GlowReaJo was born from a simple idea..."
+                placeholder="Glowrea was born from a simple idea..."
                 className="w-full rounded-md border border-ui-border-base bg-ui-bg-base px-3 py-2 text-sm resize-none"
               />
             </section>
@@ -198,13 +198,13 @@ function AboutPageEditor() {
             <section>
               <Heading level="h2" className="mb-3">Intro Paragraph (Arabic)</Heading>
               <p className="text-ui-fg-muted text-xs mb-2">
-                النص التعريفي تحت "عن GlowReaJo". اتركه فارغاً لاستخدام النص الافتراضي.
+                النص التعريفي تحت "عن غلوريا". اتركه فارغاً لاستخدام النص الافتراضي.
               </p>
               <textarea
                 value={fields.about_intro_ar}
                 onChange={(e: any) => setFields((prev) => ({ ...prev, about_intro_ar: e.target.value }))}
                 rows={3}
-                placeholder="ولدت GlowReaJo من فكرة بسيطة..."
+                placeholder="ولدت غلوريا من فكرة بسيطة..."
                 className="w-full rounded-md border border-ui-border-base bg-ui-bg-base px-3 py-2 text-sm resize-none"
               />
             </section>

@@ -41,7 +41,7 @@ export function BlogForm({ initial = {}, onSubmit, submitLabel = "Save" }: BlogF
   const [form, setForm] = useState<BlogFormData>({
     title: initial.title || "", slug: initial.slug || "",
     excerpt: initial.excerpt || "", content: initial.content || "",
-    cover_image: initial.cover_image || "", author: initial.author || "GlowReaJo Team",
+    cover_image: initial.cover_image || "", author: initial.author || "Glowrea Team",
     tags: initial.tags || "", status: initial.status || "draft",
     seo_title: initial.seo_title || "", seo_description: initial.seo_description || "",
     title_ar: initial.title_ar || "", excerpt_ar: initial.excerpt_ar || "",

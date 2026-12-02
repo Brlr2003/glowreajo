@@ -21,19 +21,23 @@ const iconMap: Record<string, LucideIcon> = {
   sparkles: Sparkles,
 }
 
+// The Glowrea brand kit has four colors, so the color picked in Category Settings now chooses between two
+// blush tints, with the icon in burgundy (rose icons on blush fall under 3:1 contrast).
+const BLUSH = "text-primary bg-accent/50"
+const PALE = "text-primary bg-warm-accent"
 const colorMap: Record<string, string> = {
-  blue: "text-blue-500 bg-blue-50",
-  purple: "text-purple-500 bg-purple-50",
-  pink: "text-pink-500 bg-pink-50",
-  green: "text-green-500 bg-green-50",
-  yellow: "text-yellow-500 bg-yellow-50",
-  teal: "text-teal-500 bg-teal-50",
-  rose: "text-rose-500 bg-rose-50",
-  orange: "text-orange-500 bg-orange-50",
+  blue: BLUSH,
+  purple: PALE,
+  pink: BLUSH,
+  green: PALE,
+  yellow: BLUSH,
+  teal: PALE,
+  rose: BLUSH,
+  orange: PALE,
 }
 
 const DEFAULT_ICON: LucideIcon = Sparkles
-const DEFAULT_COLOR = "text-primary bg-primary/10"
+const DEFAULT_COLOR = BLUSH
 
 export function getCategoryIcon(key?: string): LucideIcon {
   if (!key) return DEFAULT_ICON

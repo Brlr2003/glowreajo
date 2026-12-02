@@ -17,7 +17,7 @@ export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden -mt-20 pb-16">
       {/* Vibrant gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#fdf2f8] via-[#fce7f3] to-[#e0e7ff]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-warm-accent to-accent/70" />
 
       {/* Animated floating orbs */}
       <div className="absolute inset-0 overflow-hidden">

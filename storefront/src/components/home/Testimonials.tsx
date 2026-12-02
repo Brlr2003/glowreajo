@@ -18,7 +18,7 @@ export function Testimonials({ reviews = [] }: TestimonialsProps) {
   if (reviews.length === 0) return null
 
   return (
-    <section className="py-20 bg-gradient-to-b from-background to-[#fdf2f8]/50">
+    <section className="py-20 bg-gradient-to-b from-background to-warm-accent/60">
       <div className="container-app">
         <AnimatedSection>
           <SectionTitle

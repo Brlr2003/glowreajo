@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "title": "GlowReaJo | Authentic Korean Skincare in Jordan",
-    "siteName": "GlowReaJo",
+    "title": "Glowrea | Authentic Korean Skincare in Jordan",
+    "siteName": "Glowrea",
     "description": "100% authentic Korean skincare in Jordan: cleansers, toners, serums, moisturizers and sunscreens. Delivered in 1-5 business days, cash on delivery.",
     "keywords": "Korean skincare Jordan, authentic K-beauty, Korean skincare Amman, Korean sunscreen, Korean serum, cash on delivery",
     "aboutTitle": "About Us: Authentic K-Beauty in Jordan",
-    "aboutDescription": "GlowReaJo brings authentic Korean skincare to Jordan. Learn about our mission to make K-beauty accessible to everyone in Amman and across Jordan.",
+    "aboutDescription": "Glowrea brings authentic Korean skincare to Jordan. Learn about our mission to make K-beauty accessible to everyone in Amman and across Jordan.",
     "shopTitle": "Shop Authentic Korean Skincare",
     "shopDescription": "Browse our collection of authentic Korean skincare products in Jordan. Cleansers, serums, moisturizers, sunscreens & more from top K-beauty brands.",
     "blogTitle": "Blog: Skincare Tips and K-Beauty Guides",
     "blogDescription": "Read our latest skincare tips, K-beauty routines, product guides, and expert advice. Learn how to build the perfect Korean skincare routine.",
     "contactTitle": "Contact Us",
-    "contactDescription": "Get in touch with GlowReaJo. Questions about Korean skincare products, orders, or shipping in Jordan? Contact us, we're here to help.",
+    "contactDescription": "Get in touch with Glowrea. Questions about Korean skincare products, orders, or shipping in Jordan? Contact us, we're here to help.",
     "faqTitle": "Frequently Asked Questions",
-    "faqDescription": "Find answers to common questions about GlowReaJo's Korean skincare products, categories, shipping, and more.",
+    "faqDescription": "Find answers to common questions about Glowrea's Korean skincare products, categories, shipping, and more.",
     "productSuffix": "100% authentic, delivered across Jordan, cash on delivery.",
     "categoryTitle": "{name}: Korean Skincare in Jordan",
     "categoryDescription": "Shop our {name} section: 100% authentic Korean skincare, delivered to every city in Jordan within 1-5 business days, cash on delivery."
@@ -88,7 +88,7 @@
   "home": {
     "featuredCategories": "Shop by Category",
     "bestSellers": "Best Sellers",
-    "whyChooseUs": "Why Choose GlowReaJo?",
+    "whyChooseUs": "Why Choose Glowrea?",
     "testimonials": "What Our Customers Say",
     "routineTitle": "Build Your Routine",
     "routineSubtitle": "Follow the Korean skincare routine for radiant, healthy skin.",
@@ -119,7 +119,7 @@
     "brand": "Brand",
     "quantity": "Quantity",
     "description": "Description",
-    "whatsappPreOrder": "Hi! I'd like to pre-order *{product}*{brand} ({price}) from GlowReaJo.",
+    "whatsappPreOrder": "Hi! I'd like to pre-order *{product}*{brand} ({price}) from Glowrea.",
     "available": "available",
     "addedToCart": "{product} added to cart",
     "shippingInfo": "Shipping Info",
@@ -261,7 +261,7 @@
     "page": "Page {page} of {total}"
   },
   "about": {
-    "title": "About GlowReaJo",
+    "title": "About Glowrea",
     "ourStory": "Our Story",
     "ourValues": "Our Values",
     "whyKbeauty": "Why Korean Skincare?",

@@ -1,10 +1,11 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import Image from "next/image"
 import { Link } from "@/i18n/routing"
 import { useTranslations } from "next-intl"
 import { useLocale } from "next-intl"
-import { Sparkles, Instagram, MessageCircle, Mail, Phone } from "lucide-react"
+import { Instagram, MessageCircle, Mail, Phone } from "lucide-react"
 import { useSiteSettings } from "@/context/SiteSettingsContext"
 
 interface FooterCategory {
@@ -60,24 +61,30 @@ export function Footer() {
   const phoneDigits = settings.phone?.replace(/\s+/g, "") || ""
 
   return (
-    <footer className="mt-20 rounded-t-3xl bg-text-primary text-white">
+    <footer className="mt-20 rounded-t-3xl bg-primary text-white">
       <div className="container-app py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <Sparkles className="h-6 w-6 text-primary" />
-              <span className="font-heading text-xl font-bold">GlowReaJo</span>
+            <Link href="/" className="mb-5 inline-block" aria-label="Glowrea">
+              <Image
+                src="/brand/glowrea-logo-white.svg"
+                alt="Glowrea"
+                width={1568}
+                height={1277}
+                unoptimized
+                className="h-auto w-[220px]"
+              />
             </Link>
-            <p className="text-sm text-white/60 leading-relaxed">
+            <p className="text-sm text-white/75 leading-relaxed">
               {t("tagline")}
             </p>
           </div>
 
           <div>
             <h3 className="font-heading font-semibold mb-4">{tc("shop")}</h3>
-            <ul className="space-y-2 text-sm text-white/60">
+            <ul className="space-y-2 text-sm text-white/75">
               <li>
-                <Link href="/shop" className="hover:text-primary transition-colors">
+                <Link href="/shop" className="hover:text-accent transition-colors">
                   {tc("shop")}
                 </Link>
               </li>
@@ -85,7 +92,7 @@ export function Footer() {
                 <li key={cat.id}>
                   <Link
                     href={`/shop/${cat.handle}`}
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-accent transition-colors"
                   >
                     {locale === "ar" && cat.metadata?.name_ar ? cat.metadata.name_ar : cat.name}
                   </Link>
@@ -96,25 +103,25 @@ export function Footer() {
 
           <div>
             <h3 className="font-heading font-semibold mb-4">{t("quickLinks")}</h3>
-            <ul className="space-y-2 text-sm text-white/60">
+            <ul className="space-y-2 text-sm text-white/75">
               <li>
-                <Link href="/about" className="hover:text-primary transition-colors">{tc("about")}</Link>
+                <Link href="/about" className="hover:text-accent transition-colors">{tc("about")}</Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-primary transition-colors">{tc("blog")}</Link>
+                <Link href="/blog" className="hover:text-accent transition-colors">{tc("blog")}</Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-primary transition-colors">{tc("faq")}</Link>
+                <Link href="/faq" className="hover:text-accent transition-colors">{tc("faq")}</Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-primary transition-colors">{tc("contact")}</Link>
+                <Link href="/contact" className="hover:text-accent transition-colors">{tc("contact")}</Link>
               </li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-heading font-semibold mb-4">{tc("contact")}</h3>
-            <ul className="space-y-3 text-sm text-white/60">
+            <ul className="space-y-3 text-sm text-white/75">
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4" />
                 <a href={`tel:${phoneDigits}`} dir="ltr" className="hover:text-white transition-colors">{settings.phone}</a>
@@ -135,7 +142,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-8 text-center text-sm text-white/40">
+        <div className="mt-12 border-t border-white/15 pt-8 text-center text-sm text-white/70">
           {t("copyright")}
         </div>
       </div>

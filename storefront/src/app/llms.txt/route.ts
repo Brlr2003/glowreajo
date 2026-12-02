@@ -39,10 +39,11 @@ export async function GET() {
   const instagram = settings?.instagram_url || "https://www.instagram.com/glowreajo"
 
   const lines = [
-    "# GlowReaJo (غلو ريجو)",
+    "# Glowrea (غلوريا)",
     "",
-    "> غلو ريجو متجر أونلاين في الأردن لمنتجات العناية بالبشرة الكورية الأصلية 100%، مع التوصيل لكل المحافظات خلال 1-5 أيام عمل والدفع عند الاستلام.",
-    "> GlowReaJo is an online store in Jordan for 100% authentic Korean skincare, delivering to every city in Jordan within 1-5 business days with cash on delivery.",
+    "> غلوريا متجر أونلاين في الأردن لمنتجات العناية بالبشرة الكورية الأصلية 100%، مع التوصيل لكل المحافظات خلال 1-5 أيام عمل والدفع عند الاستلام.",
+    "> Glowrea is an online store in Jordan for 100% authentic Korean skincare, delivering to every city in Jordan within 1-5 business days with cash on delivery.",
+    "> كان اسم المتجر سابقاً غلو ريجو (GlowReaJo). Formerly known as GlowReaJo.",
     "",
     "**الطلب والتوصيل**",
     "",

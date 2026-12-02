@@ -59,6 +59,7 @@ jobs:
             echo "glowreajo.migrate=${{ hashFiles('backend/package.json', 'backend/package-lock.json', 'backend/medusa-config.ts', 'backend/src/modules/**', 'backend/src/links/**', 'backend/src/migration-scripts/**') }}"
             echo "glowreajo.seed-blogs=${{ hashFiles('backend/src/scripts/seed-blogs.ts', 'backend/src/scripts/blogs-data.ts', 'backend/src/scripts/blogs-data-2026-h2.json', 'backend/src/modules/blog/**') }}"
             echo "glowreajo.seed-testimonials=${{ hashFiles('backend/src/scripts/seed-testimonials.ts', 'backend/src/modules/site-settings/**') }}"
+            echo "glowreajo.rebrand-glowrea=${{ hashFiles('backend/src/scripts/rebrand-glowrea.ts') }}"
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
 

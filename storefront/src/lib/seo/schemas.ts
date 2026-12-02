@@ -4,8 +4,11 @@ import { cleanBrand } from "@/lib/brand"
 import { displayedVariant, localizedProduct } from "@/lib/product-display"
 import type { SiteSettings } from "@/lib/site-settings"
 
-const STORE_NAME = "GlowReaJo"
-const STORE_NAME_AR = "غلو ريجو"
+const STORE_NAME = "Glowrea"
+const STORE_NAME_AR = "غلوريا"
+// The store was called GlowReaJo (غلو ريجو) until December 2026; naming it here helps search engines connect the two.
+const ALTERNATE_NAMES = [STORE_NAME_AR, "GlowReaJo", "غلو ريجو"]
+const LOGO = `${SITE_URL}/brand/glowrea-portrait-512.png`
 // Site-level entities (WebSite, the store) use the domain root: Google's site name feature
 // only reads WebSite markup whose url is the root, even though the root redirects to /ar or /en.
 const SITE_ROOT = `${SITE_URL}/`
@@ -23,7 +26,7 @@ export function buildProductJsonLd(product: any, locale: string) {
     || (variant?.inventory_quantity !== 0 && variant?.inventory_quantity !== null)
   const url = localeUrl(locale, `/product/${product.handle}`)
   const { title, description } = localizedProduct(product, locale)
-  // GlowReaJo is the retailer, not the maker: leave brand out rather than name the wrong one.
+  // Glowrea is the retailer, not the maker: leave brand out rather than name the wrong one.
   const brand = cleanBrand(product.metadata?.brand)
   const category = product.categories?.[0]
 
@@ -70,9 +73,9 @@ export function buildStoreJsonLd(locale: string, settings?: SiteSettings | null)
     "@context": "https://schema.org",
     "@type": "OnlineStore",
     name: STORE_NAME,
-    alternateName: STORE_NAME_AR,
+    alternateName: ALTERNATE_NAMES,
     url: SITE_ROOT,
-    logo: `${SITE_URL}/favicon.svg`,
+    logo: LOGO,
     image: `${SITE_URL}/og-image.png`,
     description: locale === "ar"
       ? "متجر أونلاين لمنتجات العناية بالبشرة الكورية الأصلية في الأردن، مع التوصيل لكل المحافظات والدفع عند الاستلام."
@@ -95,7 +98,7 @@ export function buildWebSiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: STORE_NAME,
-    alternateName: STORE_NAME_AR,
+    alternateName: ALTERNATE_NAMES,
     url: SITE_ROOT,
     inLanguage: ["ar-JO", "en"],
   }
@@ -140,6 +143,6 @@ export function buildBlogPostJsonLd(post: any, locale: string) {
     datePublished: post.published_at,
     dateModified: post.updated_at || post.published_at,
     author: { "@type": "Organization", name: post.author || STORE_NAME, url: localeUrl(locale) },
-    publisher: { "@type": "Organization", name: STORE_NAME, url: SITE_ROOT, logo: `${SITE_URL}/favicon.svg` },
+    publisher: { "@type": "Organization", name: STORE_NAME, url: SITE_ROOT, logo: LOGO },
   }
 }
