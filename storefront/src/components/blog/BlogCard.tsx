@@ -2,6 +2,7 @@ import { Link } from "@/i18n/routing"
 import Image from "next/image"
 import { memo } from "react"
 import { useLocale } from "next-intl"
+import { formatStoreDate } from "@/lib/formatDate"
 
 const BLUR_PLACEHOLDER = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZjVmMGViIi8+PC9zdmc+"
 
@@ -12,13 +13,7 @@ interface BlogCardProps {
 function BlogCardInner({ post }: BlogCardProps) {
   const locale = useLocale()
   const tags = parseTags(post.tags)
-  const date = post.published_at
-    ? new Date(post.published_at).toLocaleDateString(locale, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : null
+  const date = formatStoreDate(post.published_at, locale)
 
   return (
     <Link href={`/blog/${post.slug}`} className="group block">

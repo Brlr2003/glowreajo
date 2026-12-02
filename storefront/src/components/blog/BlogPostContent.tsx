@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { formatStoreDate } from "@/lib/formatDate"
 
 interface BlogPostContentProps {
   post: any
@@ -21,13 +22,7 @@ function parseTags(tags: any): string[] {
 
 export function BlogPostContent({ post, locale }: BlogPostContentProps) {
   const tags = parseTags(post.tags)
-  const date = post.published_at
-    ? new Date(post.published_at).toLocaleDateString(locale, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : null
+  const date = formatStoreDate(post.published_at, locale)
 
   return (
     <article className="max-w-3xl mx-auto">
