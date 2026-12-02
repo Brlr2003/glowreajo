@@ -12,8 +12,8 @@ set -e
 
 TARGET=$1
 case "$TARGET" in
-  prod) FILE=docker-compose.prod.yml ENVFILE=.env.production ;;
-  dev) FILE=docker-compose.dev.yml ENVFILE=.env.dev ;;
+  prod) FILE=docker-compose.prod.yml ENVFILE=.env.production API_PORT=9000 WEB_PORT=4000 ;;
+  dev) FILE=docker-compose.dev.yml ENVFILE=.env.dev API_PORT=9001 WEB_PORT=4001 ;;
   *) echo "Usage: deploy.sh prod|dev" >&2; exit 2 ;;
 esac
 
@@ -51,6 +51,15 @@ step migrate npx medusa db:migrate
 step seed-blogs npx medusa exec ./src/scripts/seed-blogs.ts
 step seed-testimonials npx medusa exec ./src/scripts/seed-testimonials.ts
 step rebrand-glowrea npx medusa exec ./src/scripts/rebrand-glowrea.ts
+
+# Warm the storefront: its product data cache is empty in a new container, so the first shopper after a deploy
+# waited 5 seconds or more. Wait for the API (a backend restart takes about two minutes), then open the main pages.
+i=0
+until curl -fs -o /dev/null -m 10 "http://127.0.0.1:$API_PORT/health" || [ $i -ge 36 ]; do i=$((i+1)); sleep 5; done
+for p in /ar /en /ar/shop /en/shop /ar/routine /en/routine /ar/blog /en/blog; do
+  curl -s -o /dev/null -m 60 "http://127.0.0.1:$WEB_PORT$p" || true
+done
+echo "Storefront pages warmed"
 
 docker image prune -f || true
 if [ -n "$FAILED" ]; then
