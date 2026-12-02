@@ -1,0 +1,13 @@
+/* 404 page. Every selector starts with .nf- */
+.nf-art{display:flex;align-items:flex-end;justify-content:center;min-height:220px;padding-inline:8px}
+.nf-art-img{width:clamp(110px,12vw,170px);height:auto;object-fit:contain;margin-inline-start:-36px}
+.nf-art-img:first-child{margin-inline-start:0;transform:rotate(-10deg)}
+.nf-art-img:nth-child(2){transform:translateY(-18px) rotate(4deg)}
+.nf-art-img:nth-child(3){transform:rotate(12deg)}
+.nf-picks{padding-top:72px}
+
+@media (max-width:720px){
+  .nf-art{min-height:0;justify-content:flex-start}
+  .nf-art-img{width:96px;margin-inline-start:-24px}
+  .nf-picks{padding-top:48px}
+}

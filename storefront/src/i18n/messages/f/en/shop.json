@@ -1,0 +1,89 @@
+{
+  "sh": {
+    "lead": {
+      "all": "Every product here is authentic, from Korea. Pick a category, or filter by your skin.",
+      "cleansers": "Washes, oils and balms for the first step of your routine.",
+      "toners": "Toner comes after cleansing and preps your skin for what follows.",
+      "serums": "A concentrated dose for one job: hydration, calm, glow or dark spots.",
+      "moisturizers": "They seal hydration in, from light gels to richer creams.",
+      "sunscreens": "Korean sunscreens for every day, the last step of your morning.",
+      "masks-treatments": "Masks and treatments for a weekly treat, or one specific job.",
+      "sets-kits": "Sets that bring several steps together in one box, and make a lovely gift too.",
+      "eye-patches": "Serums, creams and patches for the delicate skin around the eyes.",
+      "lips": "Moisture and softness for your lips, day and night.",
+      "cream": "Face creams for breakouts, marks and glow."
+    },
+    "searchTitle": "Results for \"{q}\"",
+    "searchCrumb": "Search results",
+    "searchFound": "{items} found.",
+    "searchIn": "{items} found in {cat}.",
+    "searchZero": "No products match that word.",
+    "searchAgain": "Search again",
+    "allIn": "See all {cat}",
+    "filters": "Filter",
+    "filtersOn": "Filter, {n} selected",
+    "panelTitle": "Filter products",
+    "close": "Close the filters",
+    "g": {
+      "brand": "Brand",
+      "skin": "Skin type",
+      "concern": "What your skin needs",
+      "price": "Price",
+      "sale": "Offers"
+    },
+    "sale": "On sale",
+    "skinHint": "Products for all skin types show up with any choice.",
+    "moreBrands": "All brands ({n})",
+    "lessBrands": "Fewer brands",
+    "band": {
+      "u10": "Under 10 JOD",
+      "b10": "10 to 15 JOD",
+      "b15": "15 to 20 JOD",
+      "o20": "20 JOD and up"
+    },
+    "noFilters": "No filters for these results.",
+    "sortLabel": "Sort by",
+    "sort": {
+      "rec": "Recommended",
+      "low": "Price: low to high",
+      "high": "Price: high to low",
+      "name": "Name"
+    },
+    "products": "Products",
+    "active": "Selected filters",
+    "remove": "Remove filter: {name}",
+    "clear": "Clear",
+    "clearAll": "Clear all",
+    "apply": "Show {items}",
+    "applyNone": "Nothing matches",
+    "of": "Showing {a} of {b}",
+    "more": "Show {n} more",
+    "emptyT": "Nothing matches these filters",
+    "emptyL": "Try removing a filter or two, or clear them all.",
+    "emptyClear": "Clear the filters",
+    "catEmptyT": "This category is empty for now",
+    "catEmptyL": "Have a look at the other categories until something new arrives.",
+    "howT": {
+      "cleansers": "Choosing a cleanser",
+      "toners": "Choosing a toner",
+      "serums": "Choosing a serum",
+      "moisturizers": "Choosing a moisturizer",
+      "sunscreens": "Choosing a sunscreen",
+      "masks": "Choosing a mask",
+      "eyes": "Choosing eye care"
+    },
+    "how": {
+      "cleansers": "Oily or breakout-prone skin usually does well with a gel or foam that cleans without over-drying. Dry or sensitive skin is happier with a gentle, low-pH wash. If you wear sunscreen or makeup, a cleansing oil or balm melts it first, then your usual cleanser.",
+      "toners": "Korean toners aren't there to dry you out: most of them hydrate and calm. For sensitive skin or skin that reddens easily, pick a soothing toner like heartleaf or centella. For gentle exfoliation of pores there are toners with acids; start with a few times a week.",
+      "serums": "Pick a serum by its job: hyaluronic acid to hydrate, centella to calm, niacinamide or vitamin C for glow and dark spots. One serum is enough to start, after toner and before moisturizer. Retinol and retinal are for evenings only.",
+      "moisturizers": "Oily skin is happiest with a light gel, dry skin with a richer cream. Even oily skin needs a moisturizer, after serum and before sunscreen.",
+      "sunscreens": "Sunscreen is the last morning step, every day, even when it's cloudy. Watery and gel textures feel best on oily skin, and mineral (physical) filters are often gentler on sensitive skin. If you're out in the sun, reapply every few hours.",
+      "masks": "Sheet and jelly masks give a quick boost of hydration, once or twice a week or before an occasion. Clay masks clean out pores, so keep them for oily areas. They add to your daily routine, they don't replace it.",
+      "eyes": "The skin around the eyes is thinner, so it needs products made for it. Pat them on with your ring finger, without rubbing. Eye products with retinol or retinal are for evenings only."
+    },
+    "quizT": "Not sure where to start?",
+    "quizL": "Answer 3 questions with Gloria and we'll suggest a complete routine, with prices.",
+    "faqT": "Questions about {cat}",
+    "faqSub": "Quick answers about this category."
+  }
+}

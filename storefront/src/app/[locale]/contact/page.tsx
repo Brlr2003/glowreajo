@@ -1,148 +1,63 @@
-"use client"
+import { getTranslations } from "next-intl/server"
+import { getSiteSettings } from "@/lib/site-settings"
+import { JsonLd } from "@/components/seo/JsonLd"
+import { buildBreadcrumbJsonLd } from "@/lib/seo/schemas"
+import { localeUrl } from "@/lib/seo/metadata"
+import { parseFaq } from "@/components/f/shop/CategoryFaq"
+import { Accordion } from "@/components/f/ui/Accordion"
+import { PageHead, Section, SectionHead } from "@/components/f/ui/Page"
+import { Pill } from "@/components/f/ui/Pill"
+import { contactInfo } from "@/components/f/info/contact"
+import { ContactWays } from "@/components/f/info/ContactWays"
+import { ContactForm } from "@/components/f/info/ContactForm"
+import { faqTeaser, type FaqEntry } from "@/components/f/info/faq-topics"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Phone, Mail, MessageCircle, Instagram, Send, CheckCircle } from "lucide-react"
-import { Input } from "@/components/ui/Input"
-import { Button } from "@/components/ui/Button"
-import { AnimatedSection } from "@/components/ui/AnimatedSection"
-import { stagger, fadeInUp } from "@/lib/animations"
-import { useTranslations } from "next-intl"
-import { useSiteSettings } from "@/context/SiteSettingsContext"
-
-function formatPhoneDisplay(raw: string): string {
-  const digits = raw.replace(/\D/g, "")
-  if (digits.startsWith("962") && digits.length === 12) {
-    return `+${digits.slice(0, 3)} ${digits.slice(3, 4)} ${digits.slice(4, 8)} ${digits.slice(8)}`
-  }
-  if (digits.startsWith("962") && digits.length === 11) {
-    return `+${digits.slice(0, 3)} ${digits.slice(3, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`
-  }
-  return raw.startsWith("+") ? raw : `+${raw}`
-}
-
-interface ContactItem {
-  icon: typeof Phone
-  label: string
-  value: string
-  href: string
-}
-
-function buildContacts(
-  t: (key: string) => string,
-  phone: string,
-  email: string,
-  whatsapp: string,
-  instagram?: { handle: string; url?: string }
-): ContactItem[] {
-  const phoneDigits = phone.replace(/\D/g, "")
-  const whatsappDigits = whatsapp.replace(/\D/g, "")
-  const items: ContactItem[] = [
-    { icon: Phone, label: t("phone"), value: formatPhoneDisplay(phone), href: `tel:+${phoneDigits}` },
-    { icon: Mail, label: t("email"), value: email, href: `mailto:${email}` },
-    { icon: MessageCircle, label: t("whatsapp"), value: formatPhoneDisplay(whatsapp), href: `https://wa.me/${whatsappDigits}` },
-  ]
-  if (instagram?.handle) {
-    items.push({
-      icon: Instagram,
-      label: "Instagram",
-      value: instagram.handle,
-      href: instagram.url || `https://instagram.com/${instagram.handle.replace("@", "")}`,
-    })
-  }
-  return items
-}
-
-const DEFAULT_PHONE = "962782045415"
-const DEFAULT_EMAIL = "info@glowreajo.com"
-const DEFAULT_WHATSAPP = "962782045415"
-
-export default function ContactPage() {
-  const t = useTranslations("contact")
-  const [submitted, setSubmitted] = useState(false)
-  const [form, setForm] = useState({ name: "", email: "", message: "" })
-  // Contact details come from Site Settings, read once on the server (context/SiteSettingsContext.tsx).
-  const site = useSiteSettings()
-  const contacts = buildContacts(
-    t,
-    site?.phone || DEFAULT_PHONE,
-    site?.email || DEFAULT_EMAIL,
-    site?.whatsapp || DEFAULT_WHATSAPP,
-    site?.instagram_handle ? { handle: site.instagram_handle, url: site.instagram_url || undefined } : undefined
-  )
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (form.name && form.email && form.message) setSubmitted(true)
-  }
+/**
+ * F's contact page: WhatsApp first, the phone and the email to copy, Instagram, a message form that opens WhatsApp
+ * with the message written in it, and three common questions leading to the FAQ. Site Settings are read here on the
+ * server (cached with the layout's request), so every contact detail is in the HTML.
+ */
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const [settings, t, tn] = await Promise.all([
+    getSiteSettings(locale),
+    getTranslations({ locale, namespace: "f.ct" }),
+    getTranslations({ locale, namespace: "f.nav" }),
+  ])
+  const info = contactInfo(settings)
+  const teaser = faqTeaser(parseFaq(settings?.general_faq))
+  const crumbs = [{ label: tn("home"), href: "/" }, { label: t("title") }]
 
   return (
-    <div className="container-app py-12">
-      <AnimatedSection>
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h1 className="font-heading text-4xl font-bold text-text-primary md:text-5xl">{t("title")}</h1>
-          <p className="mt-4 text-text-secondary">{t("subtitle")}</p>
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: tn("home"), url: localeUrl(locale) },
+          { name: tn("contact"), url: localeUrl(locale, "/contact") },
+        ])}
+      />
+      <PageHead tone="bubble" title={t("title")} sub={t("sub")} crumbs={crumbs}>
+        <Pill kind="ink" href={info.waHref} icon="whatsapp">{t("waBtn")}</Pill>
+      </PageHead>
+
+      <Section labelledby="ct-ways-h" className="ct-main">
+        <div className="ct-grid">
+          <ContactWays info={info} />
+          <ContactForm wa={info.wa} />
         </div>
-      </AnimatedSection>
+      </Section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-4xl mx-auto">
-        <AnimatedSection>
-          <div className="space-y-6">
-            <h2 className="font-heading text-2xl font-bold text-text-primary">{t("getInTouch")}</h2>
-            <motion.div variants={stagger(0.08)} initial="hidden" whileInView="visible" viewport={{ once: true }} className="space-y-4">
-              {contacts.map((contact) => (
-                <motion.a
-                  key={contact.label}
-                  variants={fadeInUp}
-                  href={contact.href}
-                  target={contact.href.startsWith("http") ? "_blank" : undefined}
-                  rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="flex items-center gap-4 rounded-2xl bg-surface p-5 shadow-soft hover:shadow-card transition-shadow"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 shrink-0">
-                    <contact.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-text-muted">{contact.label}</p>
-                    <p className="font-medium text-text-primary" dir="ltr">{contact.value}</p>
-                  </div>
-                </motion.a>
-              ))}
-            </motion.div>
-          </div>
-        </AnimatedSection>
-
-        <AnimatedSection delay={0.2}>
-          <div className="rounded-2xl bg-surface p-8 shadow-soft">
-            <h2 className="font-heading text-2xl font-bold text-text-primary mb-6">{t("sendMessage")}</h2>
-            {submitted ? (
-              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-12">
-                <CheckCircle className="h-16 w-16 text-success mx-auto mb-4" />
-                <h3 className="font-heading text-lg font-semibold">{t("sent")}</h3>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <Input label={t("yourName")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-                <Input label={t("yourEmail")} type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-                <div>
-                  <textarea
-                    placeholder={t("yourMessage")}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    required
-                    rows={5}
-                    className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-text-primary outline-none resize-none focus:border-primary transition-colors"
-                  />
-                </div>
-                <Button type="submit" className="w-full flex items-center justify-center gap-2">
-                  <Send className="h-4 w-4" />
-                  {t("sendMessage")}
-                </Button>
-              </form>
-            )}
-          </div>
-        </AnimatedSection>
-      </div>
-    </div>
+      {teaser.length ? (
+        <Section labelledby="ct-faq-h" className="ct-faq">
+          <SectionHead
+            id="ct-faq-h"
+            title={t("faqTitle")}
+            sub={t("faqSub")}
+            action={<Pill kind="ink" size="s" href="/faq" iconEnd="arrow">{t("faqAll")}</Pill>}
+          />
+          <Accordion single items={teaser.map((x: FaqEntry) => ({ id: x.id, title: x.q, body: <p>{x.a}</p> }))} />
+        </Section>
+      ) : null}
+    </>
   )
 }

@@ -8,7 +8,7 @@ const STORE_NAME = "Glowrea"
 const STORE_NAME_AR = "غلوريا"
 // The store was called GlowReaJo (غلو ريجو) until December 2026; naming it here helps search engines connect the two.
 const ALTERNATE_NAMES = [STORE_NAME_AR, "GlowReaJo", "غلو ريجو"]
-const LOGO = `${SITE_URL}/brand/glowrea-portrait-512.png`
+const LOGO = `${SITE_URL}/brand/f-portrait-512.png`
 // Site-level entities (WebSite, the store) use the domain root: Google's site name feature
 // only reads WebSite markup whose url is the root, even though the root redirects to /ar or /en.
 const SITE_ROOT = `${SITE_URL}/`

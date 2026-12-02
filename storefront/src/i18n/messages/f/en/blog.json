@@ -1,0 +1,41 @@
+{
+  "bl": {
+    "title": "The blog",
+    "sub": "Read before you buy: short guides in plain words on routines and ingredients, plus side-by-side looks at products from our shelves.",
+    "topics": "Topics",
+    "all": "All",
+    "topic": {
+      "routine": "Routines",
+      "skin": "By skin type",
+      "concerns": "Skin concerns",
+      "ingredients": "Ingredients",
+      "sun": "Sun and seasons",
+      "care": "Product guides",
+      "compare": "Comparisons"
+    },
+    "topicSr": "Topic",
+    "searchLabel": "Search the blog",
+    "searchPh": "Search an article, ingredient or brand",
+    "clear": "Clear the search",
+    "seeAll": "See every article",
+    "for": "for \"{q}\"",
+    "noneTitle": "No article matches that",
+    "noneLine": "Try another word, like an ingredient or a skin type.",
+    "newest": "Newest",
+    "read": "Read the article",
+    "more": "Show more articles",
+    "shown": "Showing {n} of {total}",
+    "loading": "Getting the articles ready",
+    "errTitle": "We couldn't open the blog",
+    "prodsTitle": "Products in this article",
+    "tags": "Article tags",
+    "relatedTitle": "More to read",
+    "back": "Back to the blog",
+    "askTitle": "A question about this article?",
+    "askLine": "Message us on WhatsApp and we'll tell you honestly what suits your skin.",
+    "askBtn": "Ask us on WhatsApp",
+    "waMsg": "Hi Glowrea, I have a question about the article \"{title}\":",
+    "minutes": "{n} min read",
+    "articles": "{n, plural, one {1 article} other {{n} articles}}"
+  }
+}

@@ -1,95 +1,109 @@
-import { medusaFetch } from "@/lib/medusa-fetch"
+import { getTranslations } from "next-intl/server"
 import { getCategories, getCategoryName } from "@/lib/categories"
 import { getSiteSettings } from "@/lib/site-settings"
+import { getStoreProducts } from "@/lib/store-products"
+import { getFCatalog } from "@/lib/f/data"
+import { L, plateCls } from "@/lib/f/format"
+import { catIcon } from "@/lib/f/icons"
+import type { FProduct } from "@/lib/f/types"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { buildFaqJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/schemas"
-import { Breadcrumb } from "@/components/shared/Breadcrumb"
-import { FaqPageClient } from "@/components/faq/FaqPageClient"
-import { getTranslations } from "next-intl/server"
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo/schemas"
 import { localeUrl } from "@/lib/seo/metadata"
+import { parseFaq, type FaqPair } from "@/components/f/shop/CategoryFaq"
+import { Section } from "@/components/f/ui/Page"
+import { Pill } from "@/components/f/ui/Pill"
+import { FaqView } from "@/components/f/info/FaqView"
+import { idPart, topicGroups, type FaqEntry, type FaqGroup } from "@/components/f/info/faq-topics"
 
+const DEFAULT_WHATSAPP = "962782045415"
 
-interface FaqGroup {
-  label: string
-  type: "category" | "product" | "general"
-  items: { q: string; a: string }[]
-}
+const entries = (list: FaqPair[]): FaqEntry[] => list.map((x: FaqPair, i: number) => ({ id: "q" + i, q: x.q, a: x.a }))
 
-function parseFaq(raw: any): { q: string; a: string }[] {
-  if (!raw || typeof raw !== "string") return []
-  try {
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
-    return []
-  }
-}
-
-async function getProducts(): Promise<any[]> {
-  try {
-    const data = await medusaFetch<{ products: any[] }>("/store/products?limit=100&fields=+metadata")
-    return data.products || []
-  } catch {
-    return []
-  }
-}
-
+/**
+ * F's FAQ page. Everything is read here on the server: the general questions from Site Settings (sorted into F's
+ * topics), then each category's questions (Category Settings) and each product's (its FAQ widget), as the old page
+ * showed them. All the answers are in the HTML, with the FAQPage and breadcrumb markup.
+ */
 export default async function FaqPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  const [categories, products, siteSettings, t, tc] = await Promise.all([
-    getCategories(),
-    getProducts(),
+  // The same cached requests as the layout's catalog (lib/f/data.ts), so nothing is fetched twice.
+  const [settings, categories, products, catalog, t, tn] = await Promise.all([
     getSiteSettings(locale),
-    getTranslations("faqPage"),
-    getTranslations("common"),
+    getCategories(locale),
+    getStoreProducts("limit=200", locale),
+    getFCatalog(locale),
+    getTranslations({ locale, namespace: "f.fq" }),
+    getTranslations({ locale, namespace: "f.nav" }),
   ])
 
-  const faqField = locale === "ar" ? "faq_ar" : "faq"
-  const groups: FaqGroup[] = []
-  const allFaqItems: { q: string; a: string }[] = []
+  const groups: FaqGroup[] = topicGroups(parseFaq(settings?.general_faq)).map((g: Omit<FaqGroup, "title">) => ({
+    ...g,
+    title: t(`g.${g.id}`),
+  }))
 
-  // General FAQs from site settings (shown first)
-  const generalFaqRaw = (siteSettings as any)?.general_faq
-  const generalItems = parseFaq(generalFaqRaw)
-  if (generalItems.length > 0) {
-    groups.push({ label: t("filterGeneral"), type: "general", items: generalItems })
-    allFaqItems.push(...generalItems)
-  }
+  // The tints go on in turn after the topics (pl1 to pl4).
+  let tint = groups.length
+  // A category's questions in the page's language (faq_ar for Arabic, else the English list).
+  categories.forEach((cat: any) => {
+    const meta = cat.metadata || {}
+    const own = locale === "ar" ? parseFaq(meta.faq_ar) : []
+    const items = own.length ? own : parseFaq(meta.faq)
+    if (!items.length) return
+    groups.push({
+      id: "c-" + idPart(cat.handle),
+      kind: "cat",
+      title: getCategoryName(cat, locale),
+      icon: catIcon({ icon: meta.icon, h: cat.handle }),
+      tone: plateCls(tint++),
+      href: `/shop/${cat.handle}`,
+      items: entries(items),
+    })
+  })
 
-  for (const cat of categories) {
-    const items = parseFaq(cat.metadata?.[faqField]) || parseFaq(cat.metadata?.faq)
-    if (items.length > 0) {
-      groups.push({ label: getCategoryName(cat, locale), type: "category", items })
-      allFaqItems.push(...items)
-    }
-  }
-
-  for (const product of products) {
+  const byHandle = new Map<string, FProduct>(catalog.products.map((p: FProduct) => [p.h, p] as [string, FProduct]))
+  products.forEach((product: any) => {
     const items = parseFaq(product.metadata?.faq)
-    if (items.length > 0) {
-      groups.push({ label: product.title, type: "product", items })
-      allFaqItems.push(...items)
-    }
-  }
+    if (!items.length) return
+    const p = byHandle.get(product.handle)
+    groups.push({
+      id: "p-" + idPart(product.handle),
+      kind: "prod",
+      title: p ? `${p.brand} ${L(p.name, locale)}` : product.title,
+      icon: "jar",
+      tone: plateCls(tint++),
+      href: `/product/${product.handle}`,
+      items: entries(items),
+    })
+  })
+
+  const all = groups.flatMap((g: FaqGroup) => g.items.map((it: FaqEntry) => ({ q: it.q, a: it.a })))
+  const wa = "https://wa.me/" + (settings?.whatsapp || DEFAULT_WHATSAPP).replace(/\D/g, "")
+  const crumbs = [{ label: tn("home"), href: "/" }, { label: tn("faq") }]
 
   return (
     <>
-      <JsonLd data={[buildFaqJsonLd(allFaqItems), buildBreadcrumbJsonLd([
-        { name: tc("home"), url: localeUrl(locale) },
-        { name: tc("faq"), url: localeUrl(locale, "/faq") },
-      ])]} />
-      <div className="container-app py-10">
-        <Breadcrumb items={[{ label: tc("home"), href: "/" }, { label: tc("faq") }]} />
-        <div className="mt-8 mb-10 text-center">
-          <h1 className="font-heading text-3xl md:text-4xl font-bold text-text-primary">{t("title")}</h1>
-          <p className="mt-3 text-text-secondary max-w-2xl mx-auto">{t("subtitle")}</p>
+      <JsonLd
+        data={[
+          ...(all.length ? [buildFaqJsonLd(all)] : []),
+          buildBreadcrumbJsonLd([
+            { name: tn("home"), url: localeUrl(locale) },
+            { name: tn("faq"), url: localeUrl(locale, "/faq") },
+          ]),
+        ]}
+      />
+      <FaqView groups={groups} crumbs={crumbs} wa={wa} />
+      <Section tone="bubble" panel labelledby="fq-help-h" className="fq-help-p">
+        <div className="fq-help">
+          <div className="fq-help-txt">
+            <h2 className="disp h2" id="fq-help-h">{t("helpTitle")}</h2>
+            <p className="sub">{t("helpSub")}</p>
+          </div>
+          <div className="fq-help-acts">
+            <Pill kind="ink" href={wa} icon="whatsapp">{t("wa")}</Pill>
+            <Pill kind="line" href="/contact" iconEnd="arrow">{t("contact")}</Pill>
+          </div>
         </div>
-        {groups.length === 0 ? (
-          <p className="text-center text-text-muted">{t("noFaqs")}</p>
-        ) : (
-          <FaqPageClient groups={groups} />
-        )}
-      </div>
+      </Section>
     </>
   )
 }

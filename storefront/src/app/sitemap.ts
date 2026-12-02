@@ -34,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localeEntries("", { changeFrequency: "daily", priority: 1 }),
     ...localeEntries("/shop", { changeFrequency: "daily", priority: 0.9 }),
     ...localeEntries("/blog", { changeFrequency: "weekly", priority: 0.7 }),
+    ...localeEntries("/gloria", { changeFrequency: "monthly", priority: 0.7 }),
     ...localeEntries("/faq", { changeFrequency: "weekly", priority: 0.6 }),
     ...localeEntries("/about", { changeFrequency: "monthly", priority: 0.5 }),
     ...localeEntries("/contact", { changeFrequency: "monthly", priority: 0.5 }),

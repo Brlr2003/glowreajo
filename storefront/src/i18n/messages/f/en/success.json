@@ -1,0 +1,32 @@
+{
+  "os": {
+    "title": "Order confirmation",
+    "thanks": "Thank you, {name}! Your order is confirmed.",
+    "thanksAnon": "Thank you! Your order is confirmed.",
+    "sub": "We'll get it to you soon, and you pay when it arrives.",
+    "number": "Order number",
+    "copy": "Copy number",
+    "placedOn": "Placed on {date}",
+    "nextTitle": "What happens now?",
+    "next1": "Order confirmed",
+    "next2": "Preparing",
+    "next3": "Out for delivery",
+    "next3Line": "Estimated delivery: 1-5 business days",
+    "done": "Done",
+    "itemsTitle": "Your products",
+    "qty": "Qty: {n}",
+    "shipping": "Delivery",
+    "shipFree": "Free",
+    "codTitle": "Cash on delivery",
+    "codLine": "You pay this when your order arrives, with no card and no online payment.",
+    "deliverTitle": "Delivering to",
+    "jordan": "Jordan",
+    "sep": ", ",
+    "waTitle": "A question about your order?",
+    "waLine": "Chat with us on WhatsApp and send us your order number.",
+    "waBtn": "Chat on WhatsApp",
+    "waMsg": "Hi Glowrea, I have a question about my order {id}",
+    "shop": "Continue shopping",
+    "home": "Back to home"
+  }
+}
