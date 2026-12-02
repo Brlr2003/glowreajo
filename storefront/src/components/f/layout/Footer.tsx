@@ -20,7 +20,7 @@ const DEFAULTS = {
 }
 
 const SITE_LINKS: { href: string; label: string }[] = [
-  { href: "/gloria", label: "quiz" },
+  { href: "/routine", label: "quiz" },
   { href: "/blog", label: "blog" },
   { href: "/about", label: "about" },
   { href: "/faq", label: "faq" },

@@ -29,7 +29,9 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
-RUN mkdir -p .next/cache && chown -R nextjs:nextjs .next/cache
+# .next/cache/images is a named volume in docker-compose (resized store photos survive deploys); creating it here
+# owned by nextjs gives a new volume the same owner.
+RUN mkdir -p .next/cache/images && chown -R nextjs:nextjs .next/cache
 
 USER nextjs
 EXPOSE 4000

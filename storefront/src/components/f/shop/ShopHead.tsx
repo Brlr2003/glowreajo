@@ -66,7 +66,7 @@ export function ShopHead({ cat, catSub, q, lists, products, brands, onClearSearc
   const pics = q ? art(lists.ranked, []) : cat ? art(lists.inCat, []) : art(ART_ALL.map(byFid).filter((p: FProduct | undefined): p is FProduct => !!p), products)
   const aside = pics.length ? (
     <div className="sh-art" aria-hidden="true">
-      {pics.map((p: FProduct) => <Image key={p.h} className="sh-art-img" src={p.img as string} alt="" width={560} height={560} sizes="160px" />)}
+      {pics.map((p: FProduct) => <Image unoptimized key={p.h} className="sh-art-img" src={p.img as string} alt="" width={560} height={560} sizes="160px" />)}
     </div>
   ) : null
 

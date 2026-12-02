@@ -14,8 +14,14 @@ const HTML_LIMITED_BOTS =
 const nextConfig: NextConfig = {
   output: "standalone",
   htmlLimitedBots: HTML_LIMITED_BOTS,
+  // The routine quiz launched at /gloria for an hour on 2026-12-02 before moving to /routine.
+  async redirects() {
+    return [{ source: "/:locale(ar|en)/gloria", destination: "/:locale/routine", permanent: true }]
+  },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF takes many times longer to encode, and the 2 GB server encoded every size of every photo
+    // on first view (pages and even static files waited behind it). Cutouts and F's photos skip the optimizer.
+    formats: ["image/webp"],
     minimumCacheTTL: 2592000,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],

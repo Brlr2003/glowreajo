@@ -11,9 +11,9 @@ interface LogoProps {
 }
 
 /**
- * The Glowrea logo in direction F's colors: the woman emblem from the brand kit recolored to F's cherry and pink
- * (public/brand/f-emblem.svg, f-emblem-light.svg), with the name set in the page's language in F's logo fonts
- * (Gilda Display / El Messiri). Both marks are in the page; CSS shows the one that suits the ground (--logo-c / --logo-l).
+ * The Glowrea logo in the site's own theme: the woman emblem from the brand kit in the site's ink, or pure white on
+ * dark grounds (public/brand/f-emblem.svg, f-emblem-light.svg), with the name set in the page's language in the site's
+ * display face, Lemonada. Both marks are in the page; CSS shows the one that suits the ground (--logo-c / --logo-l).
  */
 export function Logo({ size = "nav", onDark, word = true, className }: LogoProps) {
   const t = useTranslations("f")

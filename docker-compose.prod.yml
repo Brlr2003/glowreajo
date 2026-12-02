@@ -76,6 +76,9 @@ services:
       NODE_ENV: production
     ports:
       - "127.0.0.1:4000:4000"
+    volumes:
+      # Resized store photos (the Next image optimizer cache) survive deploys, so the server does not redo them.
+      - storefront-images:/app/.next/cache/images
     networks:
       - internal
 
@@ -88,6 +91,8 @@ volumes:
     external: true
   backend-static:
     name: glowreajo_backend-static
+  storefront-images:
+    name: glowreajo_storefront-images
 
 networks:
   internal:

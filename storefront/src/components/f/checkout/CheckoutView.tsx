@@ -114,7 +114,7 @@ export function CheckoutView() {
         <div className="wrap co-wrap">
           <div className="co-card co-empty">
             <Empty icon="bag" title={t("cart.emptyTitle")} line={t("co.emptyLine")} action={{ label: t("cart.emptyCta"), href: "/shop", icon: "bag" }}>
-              <Link className="lnk co-empty-quiz" href="/gloria">{t("cart.emptyQuiz")}</Link>
+              <Link className="lnk co-empty-quiz" href="/routine">{t("cart.emptyQuiz")}</Link>
             </Empty>
           </div>
         </div>

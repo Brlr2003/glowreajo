@@ -18,7 +18,7 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { href: "/gloria", label: "quiz", match: ["/gloria"] },
+  { href: "/routine", label: "quiz", match: ["/routine"] },
   { href: "/blog", label: "blog", match: ["/blog/"] },
   { href: "/about", label: "about", match: [] },
   { href: "/contact", label: "contact", match: [] },

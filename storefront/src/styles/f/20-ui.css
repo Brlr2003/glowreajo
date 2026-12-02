@@ -39,7 +39,7 @@
 .lilac{background:var(--lilac);color:var(--on-lilac)}
 .cherryp{background:var(--cherry);color:var(--on-cherry);--focus:var(--focus-alt)}
 .bubblep{background:var(--bubble);color:var(--on-bubble)}
-.inkp{background:var(--inkbg);color:var(--on-ink);--focus:var(--focus-alt);--logo-c:none;--logo-l:block;--wm-serif-ink:var(--on-ink);--wm-round-ink:var(--on-ink)}
+.inkp{background:var(--inkbg);color:var(--on-ink);--focus:var(--focus-alt);--logo-c:none;--logo-l:block;--wm-serif-ink:var(--logo-white);--wm-round-ink:var(--logo-white)}
 .cardp{background:var(--card);color:var(--ink)}
 .panel .sub{color:inherit;opacity:.88}
 
@@ -233,18 +233,18 @@ textarea.inp{min-height:128px;border-radius:var(--r-md);padding-block:14px;resiz
 .logo-mark{display:block;flex:none;width:44px;height:44px;object-fit:contain}
 .logo .lg-c{display:var(--logo-c)}
 .logo .lg-l{display:var(--logo-l)}
-.logo.on-dark{--logo-c:none;--logo-l:block;--wm-serif-ink:var(--on-ink);--wm-round-ink:var(--on-ink)}
-.logo-word{font-size:25px;line-height:1.25}
-.wm-serif .logo-word{font-family:var(--font-gilda),var(--font-messiri),serif;font-weight:400;letter-spacing:.01em;color:var(--wm-serif-ink)}
-:root[lang="ar"] .wm-serif .logo-word{font-family:var(--font-messiri),serif;font-weight:600;letter-spacing:0}
+.logo.on-dark{--logo-c:none;--logo-l:block;--wm-serif-ink:var(--logo-white);--wm-round-ink:var(--logo-white)}
+.logo-word{font-size:22px;line-height:1.25}
+/* The name is set in the site's own display face (Lemonada) and its ink, so the logo matches the site, not the other way round. */
+.wm-serif .logo-word{font-family:var(--f-disp);font-weight:700;letter-spacing:0;color:var(--wm-serif-ink)}
 .wm-round .logo-word{font-family:"Quicksand","Baloo Bhaijaan 2",sans-serif;font-weight:700;color:var(--wm-round-ink)}
 :root[lang="ar"] .wm-round .logo-word{font-family:"Baloo Bhaijaan 2",sans-serif}
 .logo-ft{gap:18px}
 .logo-ft .logo-mark{width:clamp(52px,5vw,72px);height:clamp(52px,5vw,72px)}
-.logo-ft .logo-word{font-size:clamp(36px,4.4vw,60px);line-height:1.3;color:var(--ft-word)}
+.logo-ft .logo-word{font-size:clamp(30px,3.4vw,46px);line-height:1.4;color:var(--ft-word)}
 .logo-lg{gap:14px}
 .logo-lg .logo-mark{width:72px;height:72px}
-.logo-lg .logo-word{font-size:40px}
+.logo-lg .logo-word{font-size:34px}
 .logo-sm{gap:8px}
 .logo-sm .logo-mark{width:32px;height:32px}
 /* The new logo (24) is a detailed drawing, so its mark sits a little larger than the simple marks. */
@@ -252,7 +252,7 @@ textarea.inp{min-height:128px;border-radius:var(--r-md);padding-block:14px;resiz
 .logo-ft.lg-24 .logo-mark{width:clamp(64px,6vw,88px);height:clamp(64px,6vw,88px)}
 .logo-lg.lg-24 .logo-mark{width:96px;height:96px}
 .logo-sm.lg-24 .logo-mark{width:40px;height:40px}
-.logo-sm .logo-word{font-size:19px}
+.logo-sm .logo-word{font-size:17px}
 
 @media (max-width:720px){
   .sec-head{margin-bottom:24px}
@@ -268,7 +268,7 @@ textarea.inp{min-height:128px;border-radius:var(--r-md);padding-block:14px;resiz
   .rich{font-size:16px}
   .logo-ft{gap:12px}
   .logo-ft .logo-mark{width:46px;height:46px}
-  .logo-ft .logo-word{font-size:34px}
+  .logo-ft .logo-word{font-size:28px}
 }
 
 /* ---- Next.js port additions ---- */

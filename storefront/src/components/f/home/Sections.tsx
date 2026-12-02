@@ -46,7 +46,7 @@ export function Why({ images }: { images: Cutout[] }) {
                   <h3 className="disp hm-sc-t">{t(`why${n}t`)}</h3>
                   <p className="hm-sc-d">{t(`why${n}d`)}</p>
                 </div>
-                {img ? <Image className="hm-sc-img" src={img.img} alt="" width={190} height={190} sizes="(max-width: 720px) 96px, 190px" /> : null}
+                {img ? <Image unoptimized className="hm-sc-img" src={img.img} alt="" width={190} height={190} sizes="(max-width: 720px) 96px, 190px" /> : null}
               </li>
             )
           })}
@@ -69,7 +69,7 @@ export function Help({ images, whatsapp }: { images: Cutout[]; whatsapp: string 
         {images.length ? (
           <div className="hm-help-prods" aria-hidden="true">
             {images.map((c: Cutout) => (
-              <Image key={c.h} src={c.img} alt="" width={140} height={140} sizes="(max-width: 720px) 118px, 140px" />
+              <Image unoptimized key={c.h} src={c.img} alt="" width={140} height={140} sizes="(max-width: 720px) 118px, 140px" />
             ))}
           </div>
         ) : null}

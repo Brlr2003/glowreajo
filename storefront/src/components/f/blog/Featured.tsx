@@ -40,7 +40,7 @@ export function Featured({ post, art }: { post: FPost; art: FeatArt[] }) {
       {art.length ? (
         <div className="bl-feat-art" aria-hidden="true">
           {art.map((a: FeatArt) => (
-            <Image key={a.h} src={a.img} alt="" width={560} height={560} sizes="(max-width: 720px) 96px, (max-width: 980px) 120px, 200px" />
+            <Image unoptimized key={a.h} src={a.img} alt="" width={560} height={560} sizes="(max-width: 720px) 96px, (max-width: 980px) 120px, 200px" />
           ))}
         </div>
       ) : null}

@@ -16,9 +16,9 @@ export function AboutHead({ intro, withDist }: { intro: string; withDist: boolea
   const aside = (
     <div className="ab-art">
       <div className="ab-frame">
-        <Image src={SITE + "ig-calm-centella-ampoule.webp"} alt={t("ab.photoAlt")} width={1000} height={1000} sizes="(max-width: 720px) 82vw, 420px" priority />
+        <Image unoptimized src={SITE + "ig-calm-centella-ampoule.webp"} alt={t("ab.photoAlt")} width={1000} height={1000} sizes="(max-width: 720px) 82vw, 420px" priority />
       </div>
-      <Image className="ab-leaf" src={SITE + "gen-calm-centella-leaves.webp"} alt="" width={620} height={620} sizes="(max-width: 720px) 110px, 190px" />
+      <Image unoptimized className="ab-leaf" src={SITE + "gen-calm-centella-leaves.webp"} alt="" width={620} height={620} sizes="(max-width: 720px) 110px, 190px" />
     </div>
   )
   const sub = withDist ? (
@@ -31,7 +31,7 @@ export function AboutHead({ intro, withDist }: { intro: string; withDist: boolea
   return (
     <PageHead tone="butter" title={t("ab.title")} sub={sub || null} crumbs={crumbs} aside={aside}>
       <Pill kind="ink" href="/shop" icon="bag">{t("ab.shop")}</Pill>
-      <Pill kind="line" href="/gloria" icon="heart">{t("ab.quiz")}</Pill>
+      <Pill kind="line" href="/routine" icon="heart">{t("ab.quiz")}</Pill>
     </PageHead>
   )
 }

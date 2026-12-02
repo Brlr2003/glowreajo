@@ -20,7 +20,7 @@ export function NotFoundView({ picks, art }: { picks: FProduct[]; art: NfCutout[
   const aside = art.length ? (
     <div className="nf-art" aria-hidden="true">
       {art.map((c: NfCutout) => (
-        <Image key={c.h} className="nf-art-img" src={c.img} alt="" width={340} height={340} sizes="(max-width: 720px) 96px, 170px" />
+        <Image unoptimized key={c.h} className="nf-art-img" src={c.img} alt="" width={340} height={340} sizes="(max-width: 720px) 96px, 170px" />
       ))}
     </div>
   ) : null
@@ -29,7 +29,7 @@ export function NotFoundView({ picks, art }: { picks: FProduct[]; art: NfCutout[
       <PageHead tone="bubble" title={t("nf.title")} sub={t("nf.sub")} crumbs={crumbs} aside={aside}>
         <Pill kind="ink" href="/" icon="home">{t("nf.home")}</Pill>
         <Pill kind="line" href="/shop" icon="bag">{t("nf.shop")}</Pill>
-        <Pill kind="line" href="/gloria" icon="heart">{t("nf.quiz")}</Pill>
+        <Pill kind="line" href="/routine" icon="heart">{t("nf.quiz")}</Pill>
       </PageHead>
       {picks.length ? (
         <Section labelledby="nf-picks" className="nf-picks">
