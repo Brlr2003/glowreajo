@@ -75,7 +75,8 @@ export function useBag() {
           cart.applyPromo({ code: clean, discount: r.discount, type: r.type || "percentage", value: r.value || 0 })
           return { ok: true }
         }
-        return { ok: false, error: r.message || t("cart.promoInvalid") }
+        // The backend's messages are English only ("Invalid or expired promo code"), so the store says it in the page's language.
+        return { ok: false, error: t("cart.promoInvalid") }
       } catch {
         return { ok: false, error: t("cart.promoInvalid") }
       }
