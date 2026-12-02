@@ -45,22 +45,22 @@ export async function generateMetadata({
       type: "website",
       locale: ogLocale(locale),
       siteName: t("siteName"),
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Glowrea" }],
+      images: [{ url: "/og-image.png?v=2", width: 1200, height: 630, alt: "Glowrea" }],
     },
     twitter: {
       card: "summary_large_image",
       title: t("title"),
       description: t("description"),
-      images: ["/og-image.png"],
+      images: ["/og-image.png?v=2"],
     },
     // Raster icons drawn for each size (the emblem's ring dropped and its lines thickened so the face reads in a tab).
     // ?v= makes browsers, which keep favicons for a long time, fetch a new set; raise it when the icons change.
     icons: {
       icon: [
-        { url: "/favicon.ico?v=3", sizes: "16x16 32x32 48x48" },
-        { url: "/icon-192.png?v=3", sizes: "192x192", type: "image/png" },
+        { url: "/favicon.ico?v=4", sizes: "16x16 32x32 48x48" },
+        { url: "/icon-192.png?v=4", sizes: "192x192", type: "image/png" },
       ],
-      apple: "/apple-touch-icon.png?v=3",
+      apple: "/apple-touch-icon.png?v=4",
     },
     robots: {
       index: true, follow: true,
