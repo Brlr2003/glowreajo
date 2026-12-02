@@ -1,21 +1,25 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { HeroSection } from "@/components/home/HeroSection"
-import { BrandsBar } from "@/components/home/BrandsBar"
-import { FeaturedCategories } from "@/components/home/FeaturedCategories"
-import { BestSellers } from "@/components/home/BestSellers"
-import { ValueProps } from "@/components/home/ValueProps"
-import { InstagramTestimonials } from "@/components/home/InstagramTestimonials"
-import { RoutineBuilder } from "@/components/home/RoutineBuilder"
-import { SocialProof } from "@/components/home/SocialProof"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildStoreJsonLd, buildWebSiteJsonLd } from "@/lib/seo/schemas"
-import { pageMetadata } from "@/lib/seo/metadata"
+import { localeUrl, pageMetadata } from "@/lib/seo/metadata"
 import { getSiteSettings } from "@/lib/site-settings"
-import { getStoreProducts, sortByStoreOrder, toCardProduct } from "@/lib/store-products"
-import { getCategories } from "@/lib/categories"
 import { getTestimonials } from "@/lib/testimonials"
-import { medusaFetch } from "@/lib/medusa-fetch"
+import { getFCatalog } from "@/lib/f/data"
+import { homePicks } from "@/components/f/home/data"
+import { getGuides } from "@/components/f/home/guides-data"
+import { HomeHero } from "@/components/f/home/HomeHero"
+import { Marquee } from "@/components/f/home/Marquee"
+import { Textures } from "@/components/f/home/Textures"
+import { Best, Help, Why } from "@/components/f/home/Sections"
+import { Routine } from "@/components/f/home/Routine"
+import { QuizSection } from "@/components/f/home/QuizSection"
+import { Msgs } from "@/components/f/home/Msgs"
+import { Guides } from "@/components/f/home/Guides"
+import { quizData } from "@/components/f/quiz/data"
+
+const DEFAULT_WHATSAPP = "962782045415"
+const DEFAULT_INSTAGRAM = "https://www.instagram.com/glowreajo/"
 
 export async function generateMetadata({
   params,
@@ -34,39 +38,39 @@ export async function generateMetadata({
   })
 }
 
-async function getBrands(): Promise<string[]> {
-  try {
-    const data = await medusaFetch<{ brands: string[] }>("/store/brands")
-    return data.brands || []
-  } catch {
-    return []
-  }
-}
-
+/**
+ * Direction F's home, section by section in F's order: the benefit hero, the facts marquee, the textures bento,
+ * most loved, the routine on pedestals, the routine quiz, why Glowrea, the customers' messages, the reading guides
+ * and the WhatsApp help panel. Everything is fetched here on the server, so the products, quotes and guides are in
+ * the HTML that crawlers and AI answer engines read.
+ */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  // Fetched on the server so the products are in the HTML that crawlers and AI answer engines read.
-  const [categories, brands, testimonials, bestSellers, settings] = await Promise.all([
-    getCategories(locale),
-    getBrands(),
+  // The catalog is the same cached request as the layout's (lib/f/data.ts), so it is fetched once.
+  const [catalog, testimonials, settings, guides] = await Promise.all([
+    getFCatalog(locale),
     getTestimonials(locale),
-    // The admin orders the whole catalog (metadata.sort_order), so sort all of it and take the top 8.
-    // Same request as the shop page, so it comes from the same cache entry.
-    getStoreProducts("limit=200", locale).then((all: any[]) => sortByStoreOrder(all).slice(0, 8).map(toCardProduct)),
     getSiteSettings(locale),
+    getGuides(locale),
   ])
+  const picks = homePicks(catalog)
+  const whatsapp = (settings?.whatsapp || DEFAULT_WHATSAPP).replace(/\D/g, "")
 
   return (
     <>
       <JsonLd data={[buildStoreJsonLd(locale, settings), buildWebSiteJsonLd()]} />
-      <HeroSection />
-      <BrandsBar brands={brands} />
-      <FeaturedCategories categories={categories} />
-      <BestSellers products={bestSellers} />
-      <ValueProps />
-      <InstagramTestimonials reviews={testimonials} />
-      <RoutineBuilder />
-      <SocialProof />
+      <div className={`hm-root hm-${locale}`}>
+        <HomeHero items={picks.hero} />
+        <Marquee />
+        <Textures tiles={picks.tiles} />
+        <Best products={picks.best} />
+        <Routine steps={picks.steps} />
+        <QuizSection data={quizData(catalog.products)} shareUrl={localeUrl(locale, "/gloria")} />
+        <Why images={picks.why} />
+        <Msgs quotes={testimonials} instagram={settings?.instagram_url || DEFAULT_INSTAGRAM} />
+        <Guides guides={guides} />
+        <Help images={picks.help} whatsapp={whatsapp} />
+      </div>
     </>
   )
 }

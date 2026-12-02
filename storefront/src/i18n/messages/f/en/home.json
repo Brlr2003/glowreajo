@@ -1,0 +1,167 @@
+{
+  "hm": {
+    "ask": "What does your skin need today?",
+    "tab": {
+      "glo": "Glow",
+      "hyd": "Hydrate",
+      "cal": "Calm",
+      "pro": "Protect"
+    },
+    "glo": {
+      "t": "A natural glow, an even tone.",
+      "sub": "Vitamin C with berries wakes up dull skin and fades dark spots.",
+      "ing": "Key ingredient: vitamin C",
+      "cta": "Shop glow",
+      "alt": "EQQUALBERRY vitamin serum"
+    },
+    "hyd": {
+      "t": "Hydration that lasts, without the weight.",
+      "sub": "96% snail secretion filtrate quenches thirsty skin and calms it, in a light texture that absorbs fast.",
+      "ing": "Key ingredient: 96% snail secretion filtrate",
+      "cta": "Shop hydration",
+      "alt": "COSRX Advanced Snail 96 Mucin Power Essence, a clear bottle with a black label"
+    },
+    "cal": {
+      "t": "Calm skin, less redness.",
+      "sub": "Centella soothes stressed skin and supports its barrier, day after day.",
+      "ing": "Key ingredient: centella asiatica",
+      "cta": "Shop soothing",
+      "alt": "SKIN1004 centella ampoule in sunlight"
+    },
+    "pro": {
+      "t": "Protection from the Jordan sun, no white cast.",
+      "sub": "Light Korean SPF50+ sunscreens you can wear under makeup every day.",
+      "ing": "Key ingredients: rice and probiotics",
+      "cta": "Shop sunscreen",
+      "alt": "Beauty of Joseon sunscreen"
+    },
+    "buildRoutine": "Build your routine",
+    "factsAria": "Ordering details",
+    "mq1": "100% authentic, from Korea",
+    "mq2": "Cash on delivery",
+    "mq3": "Delivery to every city",
+    "mq4": "Free from 50 JOD",
+    "mq5": "Honest advice on WhatsApp",
+    "txAsk": "Your skin wants ",
+    "txAll": "hydration, calm, glow and protection",
+    "txw1": "hydration.",
+    "txw2": "calm.",
+    "txw3": "glow.",
+    "txw4": "protection.",
+    "txSub": "Authentic Korean skincare, picked for one job: making a difference on your skin. See the texture, and know what each product is for.",
+    "txCta": "Shop the favorites",
+    "txShop": "Shop",
+    "tx": {
+      "tall": {
+        "k": "Hydrate",
+        "p": "COSRX Advanced Snail 96 Mucin Power Essence",
+        "s": "All hydration products",
+        "alt": "COSRX Advanced Snail 96 Mucin Power Essence standing on light blue with water drops"
+      },
+      "a": {
+        "k": "For lips",
+        "p": "Lip care",
+        "alt": "A pink lip balm texture"
+      },
+      "b": {
+        "k": "Glow",
+        "p": "EQQUALBERRY Vitamin Illuminating Serum",
+        "s": "All glow products",
+        "alt": "EQQUALBERRY vitamin serum"
+      },
+      "wide": {
+        "k": "Calm",
+        "p": "SKIN1004 Madagascar Centella Ampoule",
+        "s": "All calming products",
+        "alt": "Centella ampoule in sunlight"
+      },
+      "c": {
+        "k": "Protect",
+        "p": "Beauty of Joseon Relief Sun",
+        "s": "All sunscreens",
+        "alt": "Beauty of Joseon sunscreen"
+      },
+      "d": {
+        "k": "Eyes",
+        "p": "AXIS-Y Vegan Collagen Eye Serum",
+        "s": "All eye care",
+        "alt": "AXIS-Y eye serum with its texture"
+      }
+    },
+    "sep": ", ",
+    "bestTitle": "Most loved",
+    "bestSub": "The products you keep coming back for.",
+    "allProducts": "All products",
+    "rsTitle": "Your Korean routine, step by step.",
+    "rsSub": "Five simple steps, and every product has its job. Tap a step to see what it does.",
+    "rsQuiz": "Build one for your skin",
+    "rsStepsAria": "Routine steps in order",
+    "rs": {
+      "cleanser": {
+        "n": "Cleanser",
+        "w": "Morning and night",
+        "d": "Cleans gently, without leaving skin tight.",
+        "g": "Step one: cleans the skin and preps it for the routine."
+      },
+      "toner": {
+        "n": "Toner",
+        "w": "Morning and night",
+        "d": "Calms the skin and preps it for the next steps.",
+        "g": "Hydrates the skin and preps it for the next steps."
+      },
+      "serum": {
+        "n": "Serum",
+        "w": "Morning and night",
+        "d": "A concentrated dose of centella to soothe and hydrate.",
+        "g": "A concentrated dose of actives for what your skin needs most."
+      },
+      "cream": {
+        "n": "Moisturizer",
+        "w": "Morning and night",
+        "d": "Seals in hydration with a light texture that won't clog pores.",
+        "g": "Seals the hydration into your skin."
+      },
+      "sun": {
+        "n": "Sunscreen",
+        "w": "Mornings only",
+        "d": "The last morning step: SPF50+ with no white cast.",
+        "g": "The last morning step: sun protection, every day."
+      }
+    },
+    "rsStepOf": "Step {n} of {total}",
+    "rsAddAll": "Add the whole routine ({price})",
+    "rsAddedAll": "Routine added to your bag",
+    "rsAdd": "Add",
+    "rsAdded": "In your bag",
+    "rsInAria": "In your bag: {name}. View bag",
+    "whyTitle": "Why Glowrea?",
+    "whySub": "Four reasons our customers keep coming back.",
+    "why1big": "100%",
+    "why1t": "Authentic, from Korea",
+    "why1d": "Every product arrives in its original box with its batch number, sourced directly from Korea.",
+    "why2big": "Advice",
+    "why2t": "Honest, not salesy",
+    "why2d": "We'll tell you when a product isn't for you, even if it means you won't buy.",
+    "why3big": "1-5",
+    "why3t": "Business days to deliver",
+    "why3d": "To every city in Jordan. Amman 2 JOD, other cities 3 JOD, free from 50 JOD.",
+    "why4big": "At the door",
+    "why4t": "Cash on delivery",
+    "why4d": "Pay when your order arrives, no card and no online payment.",
+    "msgsTitle": "From your messages",
+    "msgsSub": "Replies to our Instagram stories, translated from Arabic.",
+    "follow": "Follow us on Instagram",
+    "who": "Customer via Instagram",
+    "whoOpen": "(opens the Instagram story)",
+    "guidesTitle": "Read before you buy",
+    "guidesSub": "Short guides from our blog, in plain words.",
+    "allGuides": "All articles",
+    "read": "Read the guide",
+    "guide1d": "Toner first, or serum? The layering order, explained simply.",
+    "guide2d": "Dry skin needs more than a thick cream: layered hydration for Jordan's dry air.",
+    "guide3d": "A gentle plan for breakouts that keeps your skin barrier intact.",
+    "helpTitle": "Not sure? Talk to us",
+    "helpSub": "Send us a photo of your skin or the product you use now, and we'll tell you honestly what suits you.",
+    "helpBtn": "Chat with us on WhatsApp"
+  }
+}

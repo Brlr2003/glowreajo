@@ -1,0 +1,118 @@
+/* Shop: all products, the category pages and search results. Every selector starts with .sh- */
+
+/* ---- Page head: the count and F's three leaning cutouts (its help panel) ---- */
+/* A long search word breaks instead of running off a 360px screen (title and the "nothing found" heading). */
+.sh-head .phd-h1,.sh-empty .empty-t{overflow-wrap:anywhere}
+.sh-hcount{display:inline-flex;align-items:center;min-height:36px;padding-inline:16px;border-radius:var(--r-pill);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;line-height:1.3}
+.sh-art{display:flex;align-items:flex-end;justify-content:center;min-height:200px;padding-inline:8px}
+.sh-art-img{width:clamp(108px,11vw,160px);height:auto;margin-inline-start:-34px}
+.sh-art-img:first-child{margin-inline-start:0;transform:rotate(-10deg)}
+.sh-art-img:nth-child(2){transform:translateY(-16px) rotate(4deg)}
+.sh-art-img:nth-child(3){transform:rotate(12deg)}
+
+/* ---- Category chips: they wrap on desktop and become one sideways row on tablets and phones ---- */
+.sh-body{padding-top:28px}
+.sh-cats{margin-bottom:28px}
+.sh-rail{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---- Desktop: the filter panel beside the products ---- */
+.sh-layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:32px;align-items:start}
+.sh-main{min-width:0}
+.sh-side{position:sticky;top:calc(var(--nav-clear) + 8px);max-height:calc(100vh - var(--nav-clear) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:18px 18px 8px;border-radius:var(--r-lg);background:var(--card);color:var(--ink)}
+.sh-side-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.sh-side-t{font-size:17px;font-weight:800;line-height:1.4}
+.sh-side-x{font-size:14px}
+.sh-side .sh-fc:not(.on){background:var(--milk)}
+
+/* ---- Filter groups (side panel and bottom sheet) ---- */
+.sh-g{padding-block:16px;border-top:2px solid var(--line)}
+.sh-g:first-child{border-top:0;padding-top:10px}
+.sh-gh{font-size:15px;font-weight:800;line-height:1.4;margin-bottom:10px}
+.sh-gn{font-size:13px;line-height:1.55;color:var(--ink2);margin-top:-4px;margin-bottom:10px}
+.sh-none{margin-top:10px}
+.sh-fc{font-size:14px;padding-inline:14px}
+.sh-fc-l{font-family:var(--f-latin)}
+.sh-fc[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.sh-fc[aria-disabled="true"]:hover{border-color:var(--line)}
+.sh-gmore{margin-top:6px;font-size:14px}
+
+/* ---- Toolbar: count, filter button (tablets and phones) and sort ---- */
+.sh-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-bottom:18px}
+.sh-n{margin-inline-end:auto;font-weight:700;font-size:15px;color:var(--ink2)}
+.sh-fbtn{display:none}
+.sh-fn{min-width:22px;height:22px;padding-inline:6px;border-radius:11px;background:var(--cta);color:var(--on-cta);font-family:var(--f-latin);font-size:12px;font-weight:800;line-height:22px;text-align:center}
+.sh-sort{display:flex;align-items:center;gap:10px;min-width:0}
+.sh-sort-l{font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.sh-sel{min-width:0}
+.sh-sel .inp{min-height:46px;padding-block:8px;padding-inline-start:44px;border-radius:23px;font-size:15px;font-weight:700}
+.sh-sort-ic{position:absolute;top:50%;inset-inline-start:16px;transform:translateY(-50%);pointer-events:none;color:var(--ink2)}
+
+/* ---- Active filters, each one removable ---- */
+.sh-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px}
+.sh-ac{gap:6px;padding-inline:14px 10px;font-size:14px}
+.sh-clear{font-size:14px;margin-inline-start:6px}
+
+/* ---- Grid (4 columns from 1280px, 3 on smaller desktops and tablets, 2 on phones), show more, empty ---- */
+.sh-grid{gap:36px 18px}
+/* Cards a filter, the search or "show more" leaves out stay in the HTML for crawlers (CLAUDE.md gotcha 26) */
+.sh-grid > .sh-off{display:none}
+.sh-more{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:44px;text-align:center}
+.sh-of{font-size:14px;font-weight:600;color:var(--ink2)}
+.sh-empty{padding-block:40px 24px}
+.sh-empty-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.sh-empty-acts .pill{margin-top:0}
+
+/* ---- The category's own FAQ (Category Settings) ---- */
+.sh-faq{margin-top:72px;padding-block:64px}
+.sh-faq-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px 56px;align-items:start}
+.sh-faq-t{font-size:clamp(26px,2.8vw,38px)}
+
+/* ---- How to choose, or the routine quiz prompt ---- */
+.sh-note{margin-top:72px;padding-block:56px}
+.sh-note-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:center}
+.sh-note-h{font-size:clamp(24px,2.6vw,34px);line-height:var(--lh-disp);text-wrap:balance}
+.sh-note-p{font-size:17px;line-height:var(--lh-body);margin-top:12px;max-width:640px}
+.sh-note-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+
+/* ---- Bottom sheet (tablets and phones) ---- */
+.sh-sheet{position:absolute;left:0;right:0;bottom:0;margin-inline:auto;width:min(640px,100%);max-height:calc(100% - 40px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--milk);color:var(--ink);animation:grf-up .28s var(--ease)}
+.sh-sheet-h{flex:none;display:flex;align-items:center;gap:12px;padding-block:14px 6px;padding-inline:22px 12px}
+.sh-sheet-t{margin-inline-end:auto;font-size:21px;line-height:1.5}
+.sh-sheet-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 12px}
+.sh-sheet-f{flex:none;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);background:var(--milk)}
+.sh-apply{flex:1 1 auto}
+
+@media (max-width:1279px){
+  .sh-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1100px){
+  .sh-layout{grid-template-columns:minmax(0,1fr)}
+  .sh-side{display:none}
+  .sh-fbtn{display:inline-flex;flex:none}
+  .sh-n{order:3;flex-basis:100%;margin-inline-end:0}
+  /* 8px above and below keep the 3px focus ring (3px offset) inside the scrolling row; the margin gives it back */
+  .sh-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));margin-block:-4px;padding-inline:var(--gutter);padding-block:8px;scroll-padding-inline:var(--gutter)}
+  .sh-rail::-webkit-scrollbar{display:none}
+  .sh-rail > li{flex:none}
+  .sh-note-in{grid-template-columns:minmax(0,1fr)}
+  .sh-note-acts{justify-content:flex-start}
+  .sh-faq-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .sh-head .phd-aside{display:none}
+  .sh-body{padding-top:20px}
+  .sh-cats{margin-bottom:18px}
+  .sh-bar{gap:10px;margin-bottom:14px}
+  .sh-sort{flex:1 1 0}
+  .sh-sort-l{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+  .sh-sel{flex:1 1 auto}
+  .sh-sel .inp{min-height:44px;font-size:14px}
+  .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .sh-more{margin-top:32px}
+  .sh-faq{margin-top:48px;padding-block:40px}
+  .sh-note{margin-top:48px;padding-block:36px}
+  .sh-note-p{font-size:16px}
+  .sh-note-acts .pill{flex:1 1 auto}
+  .sh-sheet{border-radius:var(--r-md) var(--r-md) 0 0}
+  .sh-sheet-b{padding-inline:16px}
+}

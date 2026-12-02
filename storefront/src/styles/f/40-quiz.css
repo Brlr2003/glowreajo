@@ -1,0 +1,111 @@
+/* Routine quiz (روتينك مع غلوريا): the shared card, its facts and share block, and the #gloria page.
+   Every selector starts with .qz- ; the card adapts to its own width (container query) wherever it sits. */
+
+/* ---- Facts and share block (F) ---- */
+.qz-facts{margin-top:24px;display:grid;gap:10px;font-size:16px;font-weight:600}
+.qz-facts li{display:flex;gap:12px;align-items:center}
+.qz-facts li::before{content:"";width:10px;height:10px;border-radius:5px;background:currentColor;flex:none}
+.qz-share{display:grid;gap:10px;margin-top:30px;max-width:440px}
+.qz-share-t{font-size:15px;font-weight:700}
+.qz-share-btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---- The card ---- */
+.qz-card{min-width:0;background:var(--card);color:var(--ink);border-radius:var(--r-xl);padding:34px;container-type:inline-size;--focus:var(--accent)}
+.qz-prog{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;color:var(--ink2)}
+.qz-bars{display:flex;gap:6px}
+.qz-bar{width:38px;height:8px;border-radius:4px;background:var(--line)}
+.qz-bar.on{background:var(--accent)}
+.qz-qtitle{font-size:28px;line-height:1.5;margin-top:16px}
+.qz-en .qz-qtitle{line-height:1.25}
+.qz-qhelp{font-size:15px;color:var(--ink2);margin-top:6px}
+.qz-opts{display:grid;gap:10px;margin-top:22px}
+.qz-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;min-height:66px;padding:12px 18px;border:2px solid var(--line);border-radius:22px;background:var(--milk);color:var(--ink);transition:border-color .15s,background-color .15s}
+.qz-opt:hover{border-color:var(--ink2)}
+.qz-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--card)}
+.qz-radio{width:22px;height:22px;border-radius:11px;border:2px solid var(--ink2);flex:none;display:inline-flex;align-items:center;justify-content:center}
+.qz-opt[aria-pressed="true"] .qz-radio{border-color:var(--accent)}
+.qz-opt[aria-pressed="true"] .qz-radio::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--accent)}
+.qz-opt-t{display:block;font-weight:700;font-size:16px;line-height:1.4}
+.qz-opt-d{display:block;font-size:14px;color:var(--ink2);line-height:1.5}
+.qz-check{display:flex;align-items:center;gap:12px;margin-top:16px;min-height:48px;text-align:start;font-size:15px;font-weight:600;border-radius:14px}
+.qz-box{width:24px;height:24px;border-radius:8px;border:2px solid var(--ink2);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.qz-check[aria-pressed="false"] .qz-box .ic{visibility:hidden}
+.qz-check[aria-pressed="true"] .qz-box{background:var(--accent);border-color:var(--accent);color:var(--milk)}
+.qz-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+
+/* ---- The result ---- */
+.qz-res-title{font-size:30px;line-height:1.5}
+.qz-en .qz-res-title{line-height:1.25}
+.qz-res-sum{font-size:15px;color:var(--ink2);margin-top:6px}
+.qz-res-sum .lnk{margin-inline-start:8px}
+.qz-tabs{display:inline-flex;margin-top:20px;background:var(--milk);border-radius:var(--r-pill);padding:4px;gap:4px}
+.qz-tab{min-height:44px;padding-inline:20px;border-radius:var(--r-pill);font-size:15px;font-weight:700;color:var(--ink2);transition:background-color .2s,color .2s}
+.qz-tab:hover{color:var(--ink)}
+.qz-tab[aria-selected="true"]{background:var(--btn-ink);color:var(--on-btn-ink)}
+.qz-steps{margin-top:16px;display:grid;gap:10px}
+.qz-step{display:grid;grid-template-columns:30px 72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:22px;background:var(--milk)}
+.qz-num{width:30px;height:30px;border-radius:15px;background:var(--inkbg);color:var(--on-ink);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:var(--f-latin)}
+.qz-thumb{width:72px;height:72px;border-radius:18px;object-fit:contain;padding:6px;background:var(--p3)}
+/* A product without a cutout yet: its store photo fills the thumb (never boxed on the pink plate). */
+.qz-thumb.cover{object-fit:cover;padding:0}
+span.qz-thumb{display:block}
+.qz-s-main{min-width:0}
+.qz-s-kind{font-size:13px;font-weight:600;color:var(--ink2)}
+.qz-s-name{font-size:15px;font-weight:700;line-height:1.45}
+.qz-s-name a:hover{text-decoration:underline;text-underline-offset:4px}
+.qz-s-why{font-size:13px;color:var(--ink2);line-height:1.5}
+.qz-s-side{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.qz-s-price{font-weight:800;color:var(--accent);white-space:nowrap}
+.qz-s-acts{display:flex;gap:4px;font-size:13px;font-weight:600}
+.qz-s-acts button{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;border-radius:12px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.qz-s-acts button:hover{color:var(--ink)}
+.qz-step[data-owned="true"] .qz-s-name,.qz-step[data-owned="true"] .qz-s-price,.qz-step[data-owned="true"] .qz-thumb{opacity:.5}
+.qz-step[data-owned="true"] .qz-s-name{text-decoration:line-through}
+.qz-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:18px;font-weight:700}
+.qz-total-v{font-family:var(--f-disp);font-size:30px;font-weight:700;white-space:nowrap}
+.qz-free{font-size:14px;color:var(--ink2);margin-top:2px}
+.qz-res-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.qz-restart{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}
+
+/* A narrow card (a small laptop column, a phone): F's phone layout for the routine steps. The desktop card's
+   content box is about 540px, so this only applies where the four columns would be cramped. */
+@container (max-width:460px){
+  .qz-step{grid-template-columns:56px minmax(0,1fr);gap:8px 12px;padding:10px}
+  .qz-num{display:none}
+  .qz-thumb{width:56px;height:56px;border-radius:14px}
+  .qz-s-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+  .qz-res-acts .pill{width:100%}
+}
+
+/* ---- The quiz page (#gloria): one butter band with the intro, the card and the share block ---- */
+.qz-band{position:relative;z-index:2;padding-top:calc(var(--nav-clear) + 28px);padding-bottom:80px;border-radius:0 0 var(--r-2xl) var(--r-2xl);background:var(--butter);color:var(--on-butter)}
+.qz-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;grid-template-areas:"head card" "aside card";gap:8px 56px;align-items:start}
+.qz-head{grid-area:head;min-width:0}
+.qz-slot{grid-area:card;min-width:0}
+.qz-aside{grid-area:aside;min-width:0}
+.qz-band .crumbs{margin-top:-6px;margin-bottom:8px}
+.qz-h1{font-size:clamp(34px,4.4vw,58px);line-height:1.4;text-wrap:balance}
+.qz-en .qz-h1{line-height:1.12}
+.qz-lead{font-size:18px;line-height:1.7;margin-top:14px;max-width:520px;opacity:.9}
+.qz-en .qz-lead{line-height:1.55}
+
+@media (max-width:980px){
+  .qz-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"head" "card" "aside";gap:24px}
+  .qz-aside .qz-facts{margin-top:0}
+}
+@media (max-width:720px){
+  .qz-card{padding:22px 16px;border-radius:26px}
+  .qz-qtitle{font-size:23px}
+  .qz-res-title{font-size:26px}
+  .qz-step{grid-template-columns:56px minmax(0,1fr);gap:8px 12px;padding:10px}
+  .qz-num{display:none}
+  .qz-thumb{width:56px;height:56px;border-radius:14px}
+  .qz-s-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+  .qz-res-acts .pill{width:100%}
+  .qz-share-row{padding-inline-start:16px}
+  .qz-share-row .copy-text{font-size:14px}
+  .qz-share-row .pill .ic{display:none}
+  .qz-band{padding-top:calc(var(--nav-clear) + 16px);padding-bottom:48px;border-radius:0 0 var(--r-xl) var(--r-xl)}
+  .qz-h1{font-size:32px}
+  .qz-lead{font-size:16px}
+}

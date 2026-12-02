@@ -1,0 +1,37 @@
+{
+  "ab": {
+    "title": "About Glowrea",
+    "shop": "Shop the products",
+    "quiz": "Your routine with Gloria",
+    "photoAlt": "SKIN1004 centella ampoule in sunlight",
+    "story": "Our story",
+    "storyLine": "From a love of Korean skincare to a store you can trust.",
+    "values": "Our values",
+    "whyTitle": "Why Glowrea?",
+    "whySub": "Four reasons our customers keep coming back.",
+    "w1": {
+      "big": "100%",
+      "t": "Authentic, from Korea",
+      "d": "Every product arrives in its original box with its batch number, sourced directly from Korea."
+    },
+    "w2": {
+      "big": "Advice",
+      "t": "Honest, not salesy",
+      "d": "We'll tell you when a product isn't for you, even if it means you won't buy."
+    },
+    "w3": {
+      "big": "1-5",
+      "t": "Business days to deliver",
+      "d": "To every city in Jordan. Amman 2 JOD, other cities 3 JOD, free from 50 JOD."
+    },
+    "w4": {
+      "big": "Doorstep",
+      "t": "Cash on delivery",
+      "d": "Pay when your order arrives, no card and no online payment."
+    },
+    "waLink": "Chat with us on WhatsApp",
+    "kbeauty": "Why Korean skincare?",
+    "ctaTitle": "Ready to start your routine?",
+    "ctaSub": "Answer 3 questions with Gloria for a full routine with prices, or browse at your own pace."
+  }
+}

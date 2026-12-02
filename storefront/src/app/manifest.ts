@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Your trusted Korean skincare destination in Jordan. Authentic K-beauty products delivered to your door.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FFF6F6",
-    theme_color: "#6A2D36",
+    background_color: "#FFF7F2",
+    theme_color: "#B5174E",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

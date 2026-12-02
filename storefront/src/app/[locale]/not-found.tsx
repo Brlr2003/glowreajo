@@ -1,34 +1,56 @@
-import { Search } from "lucide-react"
-import { Button } from "@/components/ui/Button"
-import { Link } from "@/i18n/routing"
-import { useTranslations } from "next-intl"
+import type { Metadata } from "next"
+import { getLocale, getTranslations } from "next-intl/server"
+import { getFCatalog } from "@/lib/f/data"
+import type { FProduct } from "@/lib/f/types"
+import { makePicker } from "@/components/f/home/pick"
+import { NotFoundView, type NfCutout } from "@/components/f/notfound/NotFoundView"
 
-export default function NotFound() {
-  const t = useTranslations("errors")
-  const tc = useTranslations("common")
+// F's picks for the 404 (F ids): the most loved, and three cutouts for the head. Sold out ones give way to an
+// in-stock product of the same kind (components/f/home/pick.ts).
+const PICKS = ["p10", "p03", "p06", "p08"]
+const ART = ["p05", "p10", "p03"]
 
-  return (
-    <div className="container-app py-20 text-center">
-      <div className="flex justify-center mb-6">
-        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
-          <Search className="h-10 w-10 text-primary" />
-        </div>
-      </div>
-      <h1 className="font-heading text-6xl font-bold text-text-primary mb-3">404</h1>
-      <h2 className="font-heading text-xl font-semibold text-text-primary mb-3">
-        {t("notFound")}
-      </h2>
-      <p className="text-text-secondary mb-8 max-w-md mx-auto">
-        {t("notFoundDescription")}
-      </p>
-      <div className="flex gap-4 justify-center">
-        <Link href="/">
-          <Button>{t("goHome")}</Button>
-        </Link>
-        <Link href="/shop">
-          <Button variant="outline">{tc("shop")}</Button>
-        </Link>
-      </div>
-    </div>
-  )
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale()
+  const t = await getTranslations({ locale, namespace: "f.nf" })
+  return { title: t("crumb"), robots: { index: false, follow: true } }
+}
+
+/**
+ * The store's 404 (unknown addresses reach it through [...rest]/page.tsx, which calls notFound(), so the status
+ * stays 404), rendered on the server inside the normal header and footer.
+ */
+export default async function NotFound() {
+  const locale = await getLocale()
+  // The same cached request as the layout's catalog.
+  const { products } = await getFCatalog(locale)
+  const { pick } = makePicker(products)
+
+  const used = new Set<string>()
+  const picks: FProduct[] = []
+  for (const ref of PICKS) {
+    const r = pick(ref, {}, used)
+    if (!r) continue
+    used.add(r.p.h)
+    picks.push(r.p)
+  }
+  // Fewer than four in stock: fill up from the store order.
+  for (const p of products) {
+    if (picks.length >= PICKS.length) break
+    if (p.inStock && !used.has(p.h)) {
+      used.add(p.h)
+      picks.push(p)
+    }
+  }
+
+  const artUsed = new Set<string>()
+  const art: NfCutout[] = []
+  for (const ref of ART) {
+    const r = pick(ref, { img: true }, artUsed)
+    if (!r || !r.p.img) continue
+    artUsed.add(r.p.h)
+    art.push({ h: r.p.h, img: r.p.img })
+  }
+
+  return <NotFoundView picks={picks} art={art} />
 }

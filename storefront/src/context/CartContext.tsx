@@ -15,6 +15,10 @@ export interface CartItem {
   brand?: string
   compareAtPrice?: number
   inventoryQuantity?: number
+  /** Direction F: the name in both languages (the bag shows the page's language) and the product cutout. */
+  titleAr?: string
+  titleEn?: string
+  cutout?: string
 }
 
 interface PromoState {

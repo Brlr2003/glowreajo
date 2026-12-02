@@ -1,0 +1,30 @@
+{
+  "ct": {
+    "title": "Contact us",
+    "sub": "We'd love to hear from you! Reach out anytime.",
+    "waysTitle": "How to reach us",
+    "waTitle": "WhatsApp",
+    "waLine": "Send us a photo of your skin or the product you use now, and we'll tell you honestly what suits you.",
+    "waBtn": "Chat with us on WhatsApp",
+    "phone": "Phone",
+    "email": "Email",
+    "copyEmail": "Copy email",
+    "ig": "Instagram",
+    "igLine": "Follow us on Instagram",
+    "formTitle": "Send us a message",
+    "name": "Your name",
+    "message": "Your message",
+    "send": "Send it on WhatsApp",
+    "errRequired": "This field is required",
+    "sentTitle": "All set, <bdi>{name}</bdi>: your message is ready on WhatsApp",
+    "faqTitle": "Questions we hear a lot",
+    "faqSub": "Your answer might be here.",
+    "faqAll": "All questions",
+    "formSub": "Write to us here. When you press the button, a WhatsApp chat with us opens with your message in it.",
+    "note": "Your message goes out from your own WhatsApp, once you press send there.",
+    "waHello": "Hi Glowrea, I'm {name}.",
+    "sentLine": "Finish in WhatsApp and press send, and we'll reply soon. If the chat didn't open, open it from here.",
+    "openWa": "Open WhatsApp",
+    "edit": "Edit the message"
+  }
+}
