@@ -90,7 +90,7 @@ export function customerOrderEmail(data: OrderEmailData): RenderedEmail {
   ].join("")
 
   return {
-    subject: `Your GlowReaJo order #${data.orderId} is confirmed`,
+    subject: `Your Glowrea order #${data.orderId} is confirmed`,
     html: emailLayout({
       preheader: `Order #${data.orderId}: ${formatJOD(data.total)}, cash on delivery.`,
       body,
@@ -136,7 +136,7 @@ export function shipmentEmail(data: { name: string; orderId: string }): Rendered
   ].join("")
 
   return {
-    subject: `Your GlowReaJo order #${data.orderId} is on its way`,
+    subject: `Your Glowrea order #${data.orderId} is on its way`,
     html: emailLayout({ preheader: `Order #${data.orderId} has been shipped.`, body }),
   }
 }

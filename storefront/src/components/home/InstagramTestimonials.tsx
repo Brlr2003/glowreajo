@@ -21,7 +21,7 @@ export function InstagramTestimonials({ reviews = [] }: Props) {
 
   return (
     <section className="relative py-20 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#fdf2f8] via-background to-[#f5f3ff]/40" />
+      <div className="absolute inset-0 bg-gradient-to-b from-warm-accent via-background to-accent/30" />
       <div
         className="absolute top-20 -end-20 h-72 w-72 rounded-full bg-gradient-to-br from-primary/20 to-secondary/10 blur-3xl"
         aria-hidden

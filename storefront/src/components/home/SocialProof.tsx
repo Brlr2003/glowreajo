@@ -16,7 +16,7 @@ export function SocialProof() {
       <div className="container-app">
         <AnimatedSection>
           <SectionTitle
-            title="#GlowReaJo"
+            title="#Glowrea"
             subtitle="Join our community of K-beauty lovers in Jordan"
             icon={Instagram}
           />
@@ -37,7 +37,7 @@ export function SocialProof() {
             >
               <Image
                 src={src}
-                alt={`GlowReaJo community ${i + 1}`}
+                alt={`Glowrea community ${i + 1}`}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                 sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw"

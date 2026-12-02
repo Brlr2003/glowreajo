@@ -37,7 +37,7 @@ export default async function sendTestOrderEmail({ container }: { container: any
   for (const { label, rendered } of emails) {
     try {
       const messageId = await sendEmail({
-        from: `GlowReaJo <${FROM_EMAIL}>`,
+        from: `Glowrea <${FROM_EMAIL}>`,
         to: recipients,
         subject: `[Test] ${rendered.subject}`,
         html: rendered.html,

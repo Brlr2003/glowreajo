@@ -21,7 +21,7 @@ function readBlogBatch(name: string): BlogSeed[] {
 const ALL_BLOGS: BlogSeed[] = [...NEW_BLOGS, ...readBlogBatch("blogs-data-2026-h2.json")]
 
 // The seed is create-only, so edits to a live post never reach the server. Exception: these posts take their
-// content and content_ar from the file again when those differ (added to say GlowReaJo is the only distributor
+// content and content_ar from the file again when those differ (added to say Glowrea is the only distributor
 // of La Vie JAD in Jordan). Every other field, and every other post, is left as the admin last saved it.
 const REFRESH_FROM_FILE = [
   "face-mist-hydration-does-it-work",

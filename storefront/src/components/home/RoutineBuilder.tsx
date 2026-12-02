@@ -8,11 +8,11 @@ import { stagger, fadeInUp } from "@/lib/animations"
 import { useTranslations } from "next-intl"
 
 const STEP_ICONS = [
-  { icon: Droplets, key: "cleanser", color: "bg-blue-50 text-blue-500" },
-  { icon: FlaskConical, key: "toner", color: "bg-purple-50 text-purple-500" },
-  { icon: Pipette, key: "serum", color: "bg-pink-50 text-pink-500" },
-  { icon: Layers, key: "moisturizer", color: "bg-green-50 text-green-500" },
-  { icon: Sun, key: "sunscreen", color: "bg-yellow-50 text-yellow-500" },
+  { icon: Droplets, key: "cleanser", color: "bg-accent/50 text-primary" },
+  { icon: FlaskConical, key: "toner", color: "bg-warm-accent text-primary" },
+  { icon: Pipette, key: "serum", color: "bg-accent/50 text-primary" },
+  { icon: Layers, key: "moisturizer", color: "bg-warm-accent text-primary" },
+  { icon: Sun, key: "sunscreen", color: "bg-accent/50 text-primary" },
 ]
 
 export function RoutineBuilder() {

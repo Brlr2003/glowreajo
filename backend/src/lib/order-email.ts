@@ -108,7 +108,7 @@ export async function getOrderNotificationRecipients(container: any): Promise<st
 export async function sendOrderConfirmationEmail(data: OrderEmailData, replyTo?: string[]) {
   const { subject, html } = customerOrderEmail(data)
   return sendEmail({
-    from: `GlowReaJo <${FROM_EMAIL}>`,
+    from: `Glowrea <${FROM_EMAIL}>`,
     to: data.email,
     subject,
     html,
@@ -121,7 +121,7 @@ export async function sendOrderConfirmationEmail(data: OrderEmailData, replyTo?:
 export async function sendAdminOrderNotificationEmail(data: OrderEmailData, recipients: string[]) {
   const { subject, html } = adminOrderEmail(data)
   return sendEmail({
-    from: `GlowReaJo Orders <${FROM_EMAIL}>`,
+    from: `Glowrea Orders <${FROM_EMAIL}>`,
     to: recipients,
     subject,
     html,
@@ -132,5 +132,5 @@ export async function sendAdminOrderNotificationEmail(data: OrderEmailData, reci
 
 export async function sendShipmentNotificationEmail(data: { email: string; name: string; orderId: string }) {
   const { subject, html } = shipmentEmail(data)
-  return sendEmail({ from: `GlowReaJo <${FROM_EMAIL}>`, to: data.email, subject, html })
+  return sendEmail({ from: `Glowrea <${FROM_EMAIL}>`, to: data.email, subject, html })
 }

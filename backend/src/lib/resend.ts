@@ -42,18 +42,18 @@ export async function sendEmail({ idempotencyKey, ...payload }: SendEmailArgs): 
 
 export async function sendOtpEmail(to: string, code: string) {
   await sendEmail({
-    from: `GlowReaJo <${FROM_EMAIL}>`,
+    from: `Glowrea <${FROM_EMAIL}>`,
     to,
-    subject: `Your GlowReaJo verification code: ${code}`,
+    subject: `Your Glowrea verification code: ${code}`,
     html: `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <h1 style="color: #e8998d; font-size: 24px; margin: 0;">GlowReaJo</h1>
-          <p style="color: #888; font-size: 14px; margin-top: 4px;">Your K-Beauty Destination</p>
+          <h1 style="color: #6A2D36; font-size: 24px; margin: 0;">Glowrea</h1>
+          <p style="color: #6B4A51; font-size: 14px; margin-top: 4px;">Korean skincare</p>
         </div>
-        <div style="background: #faf7f5; border-radius: 16px; padding: 32px; text-align: center;">
+        <div style="background: #FFF6F6; border-radius: 16px; padding: 32px; text-align: center;">
           <p style="color: #333; font-size: 16px; margin: 0 0 8px;">Your verification code is:</p>
-          <div style="font-size: 36px; font-weight: bold; letter-spacing: 8px; color: #e8998d; margin: 16px 0;">
+          <div style="font-size: 36px; font-weight: bold; letter-spacing: 8px; color: #6A2D36; margin: 16px 0;">
             ${code}
           </div>
           <p style="color: #888; font-size: 13px; margin: 16px 0 0;">

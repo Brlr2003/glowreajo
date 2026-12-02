@@ -76,7 +76,7 @@ interface PageMetadataArgs {
   siteName: string
   image?: { url: string; width?: number; height?: number; alt?: string }
   type?: "website" | "article"
-  /** Skip the "| GlowReaJo" title template (the home title already has the name). */
+  /** Skip the "| Glowrea" title template (the home title already has the name). */
   absoluteTitle?: boolean
 }
 
@@ -132,7 +132,7 @@ export function sectionMetadata(path: string, titleKey: string, descriptionKey: 
       description: t(descriptionKey),
       siteName,
     })
-    // A plain string title here would drop the "| GlowReaJo" template for every page below this
+    // A plain string title here would drop the "| Glowrea" template for every page below this
     // section (categories, blog posts), so pass the template on.
     return { ...metadata, title: { default: t(titleKey), template: `%s | ${siteName}` } }
   }

@@ -1,13 +1,17 @@
 // Dependency-free building blocks shared by all transactional emails.
 // Table-based markup with inline styles so Gmail, Outlook and Apple Mail render it the same.
 
+// The full Glowrea logo, hosted on the storefront (email apps cannot show SVG). The alt text stands in when images are blocked.
+const EMAIL_LOGO_URL = "https://glowreajo.com/brand/glowrea-logo-email.png"
+
 export const EMAIL_COLORS = {
-  ink: "#2D2A32",
-  muted: "#6B6573",
-  line: "#F0EBF4",
-  brand: "#B23A74",
-  panel: "#FDF4F8",
-  canvas: "#FEFAF6",
+  // Glowrea brand kit: burgundy for the brand color, milk and blush tints for grounds.
+  ink: "#3B1E24",
+  muted: "#6B4A51",
+  line: "#F3DDE1",
+  brand: "#6A2D36",
+  panel: "#FDEEF0",
+  canvas: "#FFF6F6",
 }
 
 export interface EmailItem {
@@ -105,7 +109,7 @@ export function emailLayout({ preheader, body, footer }: LayoutArgs): string {
         <td align="center" style="padding: 32px 16px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 560px; font-family: 'Segoe UI', Helvetica, Arial, sans-serif;">
             <tr>
-              <td style="padding: 0 4px 20px; font-size: 22px; font-weight: 700; color: ${EMAIL_COLORS.brand};">GlowReaJo</td>
+              <td style="padding: 0 4px 20px;"><img src="${EMAIL_LOGO_URL}" width="160" alt="Glowrea" style="display: block; width: 160px; height: auto; border: 0; font-size: 22px; font-weight: 700; color: ${EMAIL_COLORS.brand};"></td>
             </tr>
             <tr>
               <td style="background: #FFFFFF; border-radius: 16px; padding: 28px 24px;">${body}</td>

@@ -50,6 +50,7 @@ step() {
 step migrate npx medusa db:migrate
 step seed-blogs npx medusa exec ./src/scripts/seed-blogs.ts
 step seed-testimonials npx medusa exec ./src/scripts/seed-testimonials.ts
+step rebrand-glowrea npx medusa exec ./src/scripts/rebrand-glowrea.ts
 
 docker image prune -f || true
 if [ -n "$FAILED" ]; then

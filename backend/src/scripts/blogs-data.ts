@@ -19,9 +19,9 @@ export type BlogSeed = {
   published_at: string
 }
 
-const AUTHOR = "GlowReaJo Team"
-// Only posts created from now on get this; the Arabic brand name is غلوريا جو (never غلو ريجو).
-const AUTHOR_AR = "فريق غلوريا جو"
+const AUTHOR = "Glowrea Team"
+// The store is Glowrea, in Arabic غلوريا (renamed from Glowrea / غلوريا in December 2026).
+const AUTHOR_AR = "فريق غلوريا"
 
 // Face-free Unsplash cover photos reused from existing posts.
 const COVERS = {
@@ -53,7 +53,7 @@ export const NEW_BLOGS: BlogSeed[] = [
     title: "Korean Skincare for Dry Skin: A Hydration-First Routine",
     excerpt:
       "Dry skin needs more than a thick moisturizer. Here's the layered Korean approach that actually works, plus the exact ingredients to look for in Jordan's dry climate.",
-    seo_title: "Korean Skincare for Dry Skin: Hydration Routine 2026 | GlowReaJo",
+    seo_title: "Korean Skincare for Dry Skin: Hydration Routine 2026 | Glowrea",
     seo_description:
       "A complete K-beauty routine for dry skin. Layer hydration with the 7-skin method, ceramides, and Korean sleeping masks. Adapted for Jordan's climate.",
     tags: ["dry skin", "korean skincare", "hydration", "skincare routine", "ceramides"],
@@ -61,7 +61,7 @@ export const NEW_BLOGS: BlogSeed[] = [
     title_ar: "العناية الكورية للبشرة الجافة: روتين الترطيب أولاً",
     excerpt_ar:
       "البشرة الجافة بدّها أكثر من مرطّب ثقيل. هاد هو النهج الكوري المتعدّد الطبقات اللي بشتغل فعلاً, والمكوّنات المضبوطة اللي تدوّري عليها بمناخ الأردن الجاف.",
-    seo_title_ar: "العناية الكورية للبشرة الجافة 2026 | غلو ريجو",
+    seo_title_ar: "العناية الكورية للبشرة الجافة 2026 | غلوريا",
     seo_description_ar:
       "روتين K-beauty كامل للبشرة الجافة. طبّقي الترطيب بطريقة 7-skin، السيراميدات، وماسكات النوم الكورية. مكيّف لمناخ الأردن.",
     tags_ar: ["بشرة جافة", "عناية كورية", "ترطيب", "روتين عناية", "سيراميدات"],
@@ -1176,7 +1176,7 @@ export const NEW_BLOGS: BlogSeed[] = [
     title: "The Ultimate Guide to Korean Essences",
     excerpt:
       "An essence is the heart of every Korean skincare routine, but most people skip it because they don't know what it does. Here's everything you need.",
-    seo_title: "Korean Essences: The Complete Guide for 2026 | GlowReaJo",
+    seo_title: "Korean Essences: The Complete Guide for 2026 | Glowrea",
     seo_description:
       "What is an essence, why it's different from toner and serum, and the best Korean essences for every skin type. The K-beauty step that changes your skin.",
     tags: ["essence", "korean skincare", "K-beauty", "skincare guide", "hydration"],
@@ -1184,7 +1184,7 @@ export const NEW_BLOGS: BlogSeed[] = [
     title_ar: "الدليل الشامل للإسنسات الكورية",
     excerpt_ar:
       "الإسنس قلب كل روتين عناية كوري, بس أغلب الناس بتتخطّاه لأنّها ما بتعرف إيش بيعمل. هاد كل اللي بدّك تعرفيه.",
-    seo_title_ar: "الإسنسات الكورية: الدليل الشامل 2026 | غلو ريجو",
+    seo_title_ar: "الإسنسات الكورية: الدليل الشامل 2026 | غلوريا",
     seo_description_ar:
       "إيش الإسنس، ليش مختلف عن التونر والسيروم، وأحسن الإسنسات الكورية لكل نوع بشرة. الخطوة الكورية اللي بتغيّر بشرتك.",
     tags_ar: ["إسنس", "عناية كورية", "K-beauty", "دليل عناية", "ترطيب"],

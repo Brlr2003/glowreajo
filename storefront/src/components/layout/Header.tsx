@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { Link } from "@/i18n/routing"
 import { useTranslations } from "next-intl"
 import { motion, useScroll, useMotionValueEvent } from "framer-motion"
-import { ShoppingBag, Search, Menu, Sparkles } from "lucide-react"
+import { ShoppingBag, Search, Menu } from "lucide-react"
 import { useCart } from "@/context/CartContext"
 import { MobileMenu } from "./MobileMenu"
 import { SearchOverlay } from "./SearchOverlay"
@@ -41,11 +42,17 @@ export function Header() {
           className={`mx-auto max-w-6xl rounded-2xl border border-border/50 shadow-soft pointer-events-auto transition-colors ${mobileMenuOpen ? "bg-surface" : "backdrop-blur-xl bg-surface/80"}`}
         >
           <div className="relative flex h-14 items-center px-5">
-            <Link href="/" className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-primary" />
-              <span className="font-heading text-lg font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                GlowReaJo
-              </span>
+            {/* The kit's name and tagline lockup: the full portrait logo needs 220px of width, more than the bar holds. */}
+            <Link href="/" className="flex items-center" aria-label="Glowrea">
+              <Image
+                src="/brand/glowrea-wordmark.svg"
+                alt="Glowrea"
+                width={1377}
+                height={453}
+                priority
+                unoptimized
+                className="h-9 w-auto sm:h-10"
+              />
             </Link>
 
             <nav className="hidden lg:flex items-center gap-8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
