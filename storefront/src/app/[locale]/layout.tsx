@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Montserrat, Playfair_Display, Noto_Sans_Arabic } from "next/font/google"
+import { Lemonada, Noto_Sans_Arabic, Figtree, Gilda_Display, El_Messiri } from "next/font/google"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
@@ -9,25 +9,17 @@ import "@/styles/globals.css"
 import { Providers } from "./providers"
 import { SITE_URL, ogLocale } from "@/lib/seo/metadata"
 import { getSiteSettings, toPublicSiteSettings } from "@/lib/site-settings"
+import { getFCatalog } from "@/lib/f/data"
+import { toLite } from "@/lib/f/lite"
 
-// The Glowrea brand kit's typefaces.
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-})
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  display: "swap",
-})
-
-const notoArabic = Noto_Sans_Arabic({
-  subsets: ["arabic"],
-  variable: "--font-arabic",
-  display: "swap",
-})
+// Direction F's type: Lemonada for display headings, Noto Sans Arabic and Figtree for text, and the logo's name in
+// Gilda Display (English) and El Messiri (Arabic). styles/f/00-tokens.css reads these variables.
+const lemonada = Lemonada({ subsets: ["arabic", "latin"], weight: ["500", "600", "700"], variable: "--font-lemonada", display: "swap" })
+const notoArabic = Noto_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700", "800"], variable: "--font-noto-arabic", display: "swap" })
+const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-figtree", display: "swap" })
+const gilda = Gilda_Display({ subsets: ["latin"], weight: "400", variable: "--font-gilda", display: "swap" })
+const messiri = El_Messiri({ subsets: ["arabic", "latin"], weight: ["600"], variable: "--font-messiri", display: "swap" })
+const FONT_VARS = [lemonada, notoArabic, figtree, gilda, messiri].map((f) => f.variable).join(" ")
 
 // Each page sets its own canonical and hreflang (lib/seo/metadata.ts), so nothing here
 // may declare a canonical: a page without one would inherit the home page's.
@@ -92,14 +84,15 @@ export default async function LocaleLayout({
 
   // Site Settings are read here once so the footer, contact page, WhatsApp links and announcement
   // render with the real values on the server (see context/SiteSettingsContext.tsx).
-  const [messages, settings] = await Promise.all([getMessages(), getSiteSettings(locale)])
+  const [messages, settings, catalog] = await Promise.all([getMessages(), getSiteSettings(locale), getFCatalog(locale)])
+  const fCatalog = { products: catalog.products.map(toLite), categories: catalog.categories }
   const dir = localeDirections[locale as keyof typeof localeDirections] || "ltr"
 
   return (
-    <html lang={locale} dir={dir} className={`${montserrat.variable} ${playfair.variable} ${notoArabic.variable}`}>
+    <html lang={locale} dir={dir} className={FONT_VARS}>
       <body className="min-h-screen bg-background antialiased">
         <NextIntlClientProvider messages={messages}>
-          <Providers settings={toPublicSiteSettings(settings)}>{children}</Providers>
+          <Providers settings={toPublicSiteSettings(settings)} catalog={fCatalog}>{children}</Providers>
         </NextIntlClientProvider>
       </body>
     </html>

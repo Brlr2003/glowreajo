@@ -1,16 +1,15 @@
 import { getTranslations } from "next-intl/server"
-import { getCategories } from "@/lib/categories"
-import { ShopPageClient } from "@/components/shop/ShopPageClient"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/schemas"
 import { localeUrl } from "@/lib/seo/metadata"
-import { getStoreProducts, toCardProduct } from "@/lib/store-products"
+import { getFCatalog } from "@/lib/f/data"
+import { ShopView } from "@/components/f/shop/ShopView"
 
+// All products (and ?q= search results). The server HTML lists every product; filters only hide cards.
 export default async function ShopPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  const [products, categories, tc] = await Promise.all([
-    getStoreProducts("limit=200", locale).then((all: any[]) => all.map(toCardProduct)),
-    getCategories(locale),
+  const [catalog, tc] = await Promise.all([
+    getFCatalog(locale),
     getTranslations({ locale, namespace: "common" }),
   ])
 
@@ -22,7 +21,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbItems)} />
-      <ShopPageClient initialProducts={products} categories={categories} />
+      <ShopView products={catalog.products} categories={catalog.categories} cat={null} />
     </>
   )
 }

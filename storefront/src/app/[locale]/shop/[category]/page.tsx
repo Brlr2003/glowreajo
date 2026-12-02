@@ -1,17 +1,14 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
-import { getCategoryByHandle, getCategories, getCategoryName, getCategoryDescription } from "@/lib/categories"
-import { ShopPageClient } from "@/components/shop/ShopPageClient"
-import { CategoryFaq } from "@/components/shop/CategoryFaq"
+import { getCategoryByHandle, getCategoryName, getCategoryDescription } from "@/lib/categories"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd } from "@/lib/seo/schemas"
 import { localeUrl, metaDescription, pageMetadata } from "@/lib/seo/metadata"
-import { getStoreProducts, toCardProduct } from "@/lib/store-products"
-
-function getProductsByCategory(categoryId: string, locale?: string) {
-  return getStoreProducts(`limit=200&category_id[]=${categoryId}`, locale).then((all: any[]) => all.map(toCardProduct))
-}
+import { getFCatalog } from "@/lib/f/data"
+import type { FProduct } from "@/lib/f/types"
+import { ShopView } from "@/components/f/shop/ShopView"
+import { CategoryFaq, parseFaq } from "@/components/f/shop/CategoryFaq"
 
 export async function generateMetadata(
   { params }: { params: Promise<{ category: string; locale: string }> }
@@ -36,23 +33,25 @@ export async function generateMetadata(
   })
 }
 
+// One category: its products (all of them in the HTML), its description from Category Settings under the title,
+// and its FAQ with FAQPage markup.
 export default async function CategoryPage(
   { params }: { params: Promise<{ category: string; locale: string }> }
 ) {
   const { category: handle, locale } = await params
-  const [cat, allCategories, tc, tm] = await Promise.all([
+  const [cat, catalog, tc, tm] = await Promise.all([
     getCategoryByHandle(handle, locale),
-    getCategories(locale),
+    getFCatalog(locale),
     getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "metadata" }),
   ])
 
   if (!cat) notFound()
 
-  const products = await getProductsByCategory(cat.id, locale)
   const catName = getCategoryName(cat, locale)
   const catDesc = getCategoryDescription(cat, locale)
   const path = `/shop/${cat.handle}`
+  const count = catalog.products.filter((p: FProduct) => p.cats.includes(cat.handle)).length
 
   const breadcrumbItems = [
     { name: tc("home"), url: localeUrl(locale) },
@@ -60,32 +59,24 @@ export default async function CategoryPage(
     { name: catName, url: localeUrl(locale, path) },
   ]
 
-  const clientBreadcrumb = [
-    { label: tc("home"), href: "/" },
-    { label: tc("shop"), href: "/shop" },
-    { label: catName },
-  ]
-
   const collection = buildCollectionJsonLd(
     catName,
     metaDescription(catDesc) || tm("categoryDescription", { name: catName }),
     path,
-    products.length,
+    count,
     locale
   )
 
   return (
     <>
       <JsonLd data={[collection, buildBreadcrumbJsonLd(breadcrumbItems)]} />
-      <ShopPageClient
-        initialProducts={products}
-        categories={allCategories}
-        title={catName}
-        subtitle={catDesc || tm("categoryDescription", { name: catName })}
-        breadcrumbItems={clientBreadcrumb}
-        hideCategoryFilter
+      <ShopView
+        products={catalog.products}
+        categories={catalog.categories}
+        cat={{ h: cat.handle, name: catName, icon: cat.metadata?.icon || null }}
+        catSub={catDesc || undefined}
+        faq={<CategoryFaq faq={(locale === "ar" && parseFaq(cat.metadata?.faq_ar).length ? parseFaq(cat.metadata?.faq_ar) : parseFaq(cat.metadata?.faq))} name={catName} />}
       />
-      <CategoryFaq category={cat} />
     </>
   )
 }

@@ -1,0 +1,29 @@
+{
+  "fq": {
+    "title": "Frequently asked questions",
+    "sub": "Everything you ask about orders, delivery and the products, in one place.",
+    "searchLabel": "Search the questions",
+    "searchPh": "Search the questions, like: delivery",
+    "clear": "Clear the search",
+    "topics": "Topics",
+    "all": "All",
+    "g": {
+      "order": "Orders and delivery",
+      "products": "About the products",
+      "skin": "Your skin and routine",
+      "other": "More questions",
+      "cats": "By category",
+      "prods": "By product"
+    },
+    "none": "No questions match",
+    "noneLine": "Try another word, or ask us directly on WhatsApp.",
+    "showAll": "See all questions",
+    "helpTitle": "Didn't find your answer?",
+    "helpSub": "Chat with us on WhatsApp and we'll answer you honestly.",
+    "wa": "Chat with us on WhatsApp",
+    "contact": "All the ways to reach us",
+    "count": "{n, plural, one {{n} question} other {{n} questions}}",
+    "empty": "No questions here yet",
+    "emptyLine": "Ask us directly on WhatsApp and we'll answer you honestly."
+  }
+}

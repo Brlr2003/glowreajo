@@ -1,17 +1,18 @@
 // Dependency-free building blocks shared by all transactional emails.
 // Table-based markup with inline styles so Gmail, Outlook and Apple Mail render it the same.
 
-// The full Glowrea logo, hosted on the storefront (email apps cannot show SVG). The alt text stands in when images are blocked.
-const EMAIL_LOGO_URL = "https://glowreajo.com/brand/glowrea-logo-email.png"
+// The Glowrea logo in direction F's colors (emblem and name), hosted on the storefront (email apps cannot show SVG).
+// The alt text stands in when images are blocked.
+const EMAIL_LOGO_URL = "https://glowreajo.com/brand/f-logo-email.png"
 
 export const EMAIL_COLORS = {
-  // Glowrea brand kit: burgundy for the brand color, milk and blush tints for grounds.
-  ink: "#3B1E24",
-  muted: "#6B4A51",
-  line: "#F3DDE1",
-  brand: "#6A2D36",
-  panel: "#FDEEF0",
-  canvas: "#FFF6F6",
+  // Direction F: cherry for the brand color, milk and pink for grounds (the storefront's styles/f/00-tokens.css).
+  ink: "#2A0F1C",
+  muted: "#5E4150",
+  line: "#EFDCE3",
+  brand: "#B5174E",
+  panel: "#FFDCE8",
+  canvas: "#FFF7F2",
 }
 
 export interface EmailItem {

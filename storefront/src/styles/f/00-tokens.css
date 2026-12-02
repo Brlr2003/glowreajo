@@ -1,0 +1,63 @@
+/* Direction F tokens (ported from the F prototype). One light look: the store has no dark mode, so colors and product
+   photos always show as designed. Component rules use these tokens only, never a literal color. Fonts come from
+   next/font in app/[locale]/layout.tsx as CSS variables. */
+:root{
+  color-scheme:light;
+  /* grounds and text */
+  --milk:#FFF7F2;--card:#FFFFFF;--ink:#2A0F1C;--ink2:#5E4150;--line:#EFDCE3;--field-line:#A38393;--field:var(--card);
+  --accent:#B5174E;
+  /* F's colored grounds, each with its text color */
+  --cherry:#B5174E;--cherry2:#C7356A;--on-cherry:#FFF4F7;
+  --butter:#FFDF73;--on-butter:#2A0F1C;
+  --lilac:#D9CCFF;--on-lilac:#2A0F1C;
+  --bubble:#FF9DC1;--on-bubble:#2A0F1C;
+  --inkbg:#2A0F1C;--on-ink:#FFF4F7;
+  /* the yellow call to action and the dark pill (F uses ink in light, pale pink in dark) */
+  --cta:#FFDF73;--on-cta:#2A0F1C;
+  --btn-ink:#2A0F1C;--on-btn-ink:#FFF4F7;
+  /* product plates */
+  --p1:#FFEFB0;--p2:#E7DEFF;--p3:#FFDCE8;--p4:#D6F2E4;
+  /* floating navbar tones (data-tone on a section under it) */
+  --nv-milk:#FFFFFF;--nv-cherry:#8E1240;--nv-butter:#FFF0B5;--nv-lilac:#EEE7FF;--nv-ink:#3D1A2B;--nv-bubble:#FFC9DC;
+  --nv-bh-glo:#FFFFFF;--nv-bh-hyd:#FFFFFF;--nv-bh-cal:#FFFFFF;--nv-bh-pro:#FFFFFF;
+  /* hero benefit tones: grounds, tab ground, ring colors, ring colors on a selected (inverted) tab */
+  --bh-glo:#FFD3E2;--bh-hyd:#CFE2FF;--bh-cal:#D3EEDC;--bh-pro:#FFE7A0;--bh-tab:rgba(255,255,255,.6);
+  --bh-c-glo:#D6336C;--bh-c-hyd:#3A7BDC;--bh-c-cal:#2F8A57;--bh-c-pro:#9E7600;
+  --bh-c-glo-sel:#D6336C;--bh-c-hyd-sel:#3A7BDC;--bh-c-cal-sel:#2F8A57;--bh-c-pro-sel:#9E7600;
+  /* routine pastels */
+  --rs-p1:#FFF1C2;--rs-p2:#DCEBFF;--rs-p3:#FFE0D0;--rs-p4:#E2F4E9;--rs-p5:#FFE6EF;
+  /* logo lettering and which mark shows (color mark on light grounds, light mark on dark grounds) */
+  --wm-serif-ink:#8E1240;--wm-round-ink:#D63A84;--ft-word:#FF9DC1;
+  --logo-c:block;--logo-l:none;
+  /* states */
+  --focus:var(--accent);--focus-alt:#FFDF73;
+  --ok:#1B7047;--ok-bg:#D6F2E4;--err:#B42318;--err-bg:#FFE4E0;
+  --hover:rgba(127,127,127,.16);
+  --scrim:rgba(42,15,28,.42);
+  --float-shadow:0 8px 28px rgba(42,15,28,.16);
+  --fab-bg:#B5174E;--on-fab:#FFF4F7;
+
+  /* type */
+  --f-disp:var(--font-lemonada),var(--font-noto-arabic),sans-serif;
+  --f-latin:var(--font-figtree),var(--font-noto-arabic),system-ui,sans-serif;
+  --f-body:var(--font-noto-arabic),var(--font-figtree),system-ui,sans-serif;
+  --lh-body:1.75;--lh-disp:1.4;
+
+  /* radii */
+  --r-xs:14px;--r-sm:20px;--r-md:24px;--r-lg:30px;--r-xl:34px;--r-2xl:44px;--r-pill:999px;
+
+  /* layout: content width, side gutter, floating navbar and floating buttons */
+  --wrap:1200px;--gutter:clamp(16px,4vw,48px);
+  --nav-top:12px;--nav-h:66px;--nav-clear:104px;
+  --fab-size:56px;--fab-gap:24px;--fab-clear:96px;--fab-lift:0px;
+
+  /* stacking */
+  --z-fab:55;--z-nav-scrim:59;--z-nav:60;--z-overlay:80;--z-proto:90;--z-toast:100;--z-boot:120;
+
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+:root[lang="en"]{--f-body:var(--font-figtree),var(--font-noto-arabic),system-ui,sans-serif;--lh-body:1.6;--lh-disp:1.15}
+
+@media (max-width:720px){
+  :root{--nav-top:10px;--nav-h:58px;--nav-clear:88px;--fab-gap:16px;--fab-clear:88px}
+}

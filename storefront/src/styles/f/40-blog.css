@@ -1,0 +1,125 @@
+/* Blog list and post (components/f/blog), in direction F without photos: type-led cards on bands tinted by topic.
+   Every selector starts with .bl- ; colors are tokens only. Both pages render on the server, so there is no loading
+   or error state here. */
+
+/* Topic tints: F's own pastels, each with the text color that passes contrast on it. */
+.bl-t-routine{--bl-tint:var(--butter);--bl-on:var(--on-butter)}
+.bl-t-skin{--bl-tint:var(--lilac);--bl-on:var(--on-lilac)}
+.bl-t-concerns{--bl-tint:var(--bubble);--bl-on:var(--on-bubble)}
+.bl-t-ingredients{--bl-tint:var(--bh-hyd);--bl-on:var(--ink)}
+.bl-t-sun{--bl-tint:var(--bh-pro);--bl-on:var(--ink)}
+.bl-t-care{--bl-tint:var(--bh-glo);--bl-on:var(--ink)}
+.bl-t-compare{--bl-tint:var(--bh-cal);--bl-on:var(--ink)}
+
+/* ---- List: search and topic filter ---- */
+.bl-list{padding-top:40px}
+.bl-tools{display:grid;gap:16px}
+.bl-search{position:relative;width:100%;max-width:520px;min-width:0}
+.bl-search-ic{position:absolute;top:50%;inset-inline-start:18px;transform:translateY(-50%);color:var(--ink2);pointer-events:none}
+.bl-q{padding-inline:50px 52px}
+.bl-q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.bl-x{position:absolute;top:50%;inset-inline-end:5px;transform:translateY(-50%);width:44px;height:44px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2)}
+.bl-x:hover{background:var(--hover);color:var(--ink)}
+.bl-topics{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.bl-status{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:22px}
+.bl-count{font-weight:700;font-size:16px}
+
+/* ---- Featured newest post on cherry, with the products it talks about ---- */
+.bl-feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 40px;align-items:center;margin-top:28px;border-radius:var(--r-2xl);padding:44px 48px;background:var(--cherry);color:var(--on-cherry);overflow:hidden;--focus:var(--focus-alt)}
+.bl-feat-solo{grid-template-columns:minmax(0,1fr)}
+.bl-feat-main{min-width:0}
+.bl-feat-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;font-weight:700}
+.bl-feat-new{display:inline-flex;align-items:center;min-height:30px;padding-inline:12px;border-radius:var(--r-pill);background:var(--cta);color:var(--on-cta)}
+.bl-feat-min{display:inline-flex;align-items:center;gap:6px}
+.bl-feat-t{font-family:var(--f-disp);font-weight:700;font-size:clamp(26px,3vw,40px);line-height:1.5;margin-top:14px;text-wrap:balance}
+.bl-en .bl-feat-t{line-height:1.2}
+.bl-feat-t a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.bl-feat-ex{font-size:17px;line-height:1.75;margin-top:14px;max-width:600px;opacity:.92}
+.bl-feat-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.bl-feat-tags li{display:inline-flex;align-items:center;min-height:30px;padding-inline:12px;border-radius:var(--r-pill);border:1.5px solid currentColor;font-size:13px;font-weight:600}
+.bl-feat-go{margin-top:24px}
+.bl-feat-art{display:flex;align-items:flex-end;justify-content:center;min-height:240px;padding-inline:8px}
+/* min-width:0 lets three cutouts shrink into the column instead of spilling past the card's edge. */
+.bl-feat-art img{min-width:0;width:clamp(130px,15vw,200px);height:auto;object-fit:contain;margin-inline-start:-36px}
+.bl-feat-art img:first-child{margin-inline-start:0;transform:rotate(-8deg)}
+.bl-feat-art img:nth-child(2){transform:translateY(-18px) rotate(6deg)}
+.bl-feat-art img:nth-child(3){transform:rotate(12deg)}
+
+/* ---- Cards: F's guide card with a taller band in the topic's tint ---- */
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.bl-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:32px;background:var(--card);color:var(--ink);border:2px solid var(--line);transition:border-color .2s,transform .25s var(--ease)}
+.bl-card:hover{border-color:var(--ink2);transform:translateY(-3px)}
+.bl-band{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:10px 22px;border-radius:30px 30px 0 0;background:var(--bl-tint);color:var(--bl-on)}
+.bl-topic{display:inline-flex;align-items:center;gap:8px;min-width:0;font-size:14px;font-weight:700}
+.bl-mins{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:13px;font-weight:700;white-space:nowrap}
+.bl-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:22px 24px 24px}
+.bl-ct{font-family:var(--f-disp);font-weight:700;font-size:19px;line-height:1.6}
+.bl-en .bl-ct{line-height:1.3}
+.bl-ct a{outline:none}
+.bl-ct a::after{content:"";position:absolute;inset:0;border-radius:30px}
+.bl-ct a:focus-visible::after{outline:3px solid var(--focus);outline-offset:3px}
+.bl-card:hover .bl-ct a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.bl-ex{font-size:15px;line-height:1.7;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bl-tags{display:flex;flex-wrap:wrap;gap:6px}
+.bl-tag{display:inline-flex;align-items:center;min-height:28px;padding-inline:12px;border-radius:var(--r-pill);background:var(--milk);color:var(--ink2);font-size:13px;font-weight:600}
+.bl-meta{margin-top:auto;padding-top:2px;font-size:13px;font-weight:600;color:var(--ink2)}
+.bl-more{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:36px}
+.bl-shown{font-size:14px;font-weight:600;color:var(--ink2)}
+
+/* ---- A post: the article at a comfortable measure, the products and the WhatsApp prompt beside it ---- */
+.bl-phd .phd-slot{margin-top:18px}
+.bl-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:15px;font-weight:700}
+.bl-meta-row > span{display:inline-flex;align-items:center;gap:8px}
+.bl-post{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start;padding-top:56px}
+.bl-article{min-width:0}
+.bl-prose{max-width:68ch;font-size:18px;line-height:1.95}
+.bl-en .bl-prose,.bl-article[lang="en"] .bl-prose{line-height:1.75}
+.bl-prose h2{font-size:clamp(22px,2.4vw,27px)}
+.bl-prose h3{font-size:19px}
+.bl-prose li::marker{font-weight:700}
+.bl-ptags{display:flex;flex-wrap:wrap;gap:8px;max-width:68ch;margin-top:36px;padding-top:24px;border-top:2px solid var(--line)}
+.bl-aside{position:sticky;top:calc(var(--nav-clear) + 8px);display:grid;gap:16px;min-width:0}
+.bl-prods{border-radius:var(--r-lg);background:var(--card);color:var(--ink);border:2px solid var(--line);padding:20px}
+.bl-prods-h{font-size:18px;line-height:1.5}
+.bl-en .bl-prods-h{line-height:1.3}
+.bl-prod-list{display:grid;gap:12px;margin-top:14px}
+.bl-prod{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center}
+.bl-prod-plate{display:block;width:72px}
+.bl-prod-plate .plate{border-radius:18px}
+.bl-prod-txt{display:flex;flex-direction:column;min-width:0}
+.bl-prod-brand{font-family:var(--f-latin);font-size:12px;font-weight:700;color:var(--ink2)}
+.bl-prod-name{font-size:14px;font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bl-prod-name:hover{text-decoration:underline;text-underline-offset:4px}
+.bl-prod-price{font-size:14px;margin-top:2px}
+.bl-ask{border-radius:var(--r-lg);background:var(--bubble);color:var(--on-bubble);padding:22px}
+.bl-ask-t{font-size:18px;line-height:1.5}
+.bl-en .bl-ask-t{line-height:1.3}
+.bl-ask-l{font-size:15px;line-height:1.65;margin-top:6px;margin-bottom:14px}
+.bl-related{padding-top:72px}
+.bl-related .bl-grid{margin-top:0}
+
+@media (max-width:980px){
+  .bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bl-post{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:40px}
+  .bl-aside{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  .bl-feat{grid-template-columns:minmax(0,1fr)}
+  .bl-feat-art{min-height:0;justify-content:flex-start;order:-1}
+  .bl-feat-art img{width:120px}
+}
+@media (max-width:720px){
+  .bl-list{padding-top:28px}
+  .bl-search{max-width:none}
+  .bl-topics{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);padding-block:6px;scrollbar-width:none}
+  .bl-topics::-webkit-scrollbar{display:none}
+  .bl-topics > *{flex:none}
+  .bl-feat{padding:28px 22px;border-radius:var(--r-xl);margin-top:22px}
+  .bl-feat-art img{width:96px;margin-inline-start:-22px}
+  .bl-feat-go{width:100%}
+  .bl-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .bl-card{border-radius:26px}
+  .bl-ct a::after{border-radius:24px}
+  .bl-band{padding-inline:18px;border-radius:24px 24px 0 0}
+  .bl-body{padding:18px 18px 20px}
+  .bl-prose{font-size:17px}
+  .bl-related{padding-top:48px}
+}
