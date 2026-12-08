@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server"
 export const SITE_URL = "https://glowreajo.com"
 export const LOCALES = ["ar", "en"] as const
 
-const DEFAULT_IMAGE = { url: "/og-image.png?v=2", width: 1200, height: 630 }
+const DEFAULT_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630 }
 
 /** Absolute URL of a page in one locale: localeUrl("ar", "/shop") is https://glowreajo.com/ar/shop */
 export function localeUrl(locale: string, path = ""): string {

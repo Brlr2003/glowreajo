@@ -45,13 +45,13 @@ export async function generateMetadata({
       type: "website",
       locale: ogLocale(locale),
       siteName: t("siteName"),
-      images: [{ url: "/og-image.png?v=2", width: 1200, height: 630, alt: "Glowrea" }],
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Glowrea" }],
     },
     twitter: {
       card: "summary_large_image",
       title: t("title"),
       description: t("description"),
-      images: ["/og-image.png?v=2"],
+      images: ["/og-image.jpg"],
     },
     // Raster icons drawn for each size (the emblem's ring dropped and its lines thickened so the face reads in a tab).
     // ?v= makes browsers, which keep favicons for a long time, fetch a new set; raise it when the icons change.

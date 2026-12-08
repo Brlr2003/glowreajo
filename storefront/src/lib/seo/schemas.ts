@@ -76,7 +76,7 @@ export function buildStoreJsonLd(locale: string, settings?: SiteSettings | null)
     alternateName: ALTERNATE_NAMES,
     url: SITE_ROOT,
     logo: LOGO,
-    image: `${SITE_URL}/og-image.png?v=2`,
+    image: `${SITE_URL}/og-image.jpg`,
     description: locale === "ar"
       ? "متجر أونلاين لمنتجات العناية بالبشرة الكورية الأصلية في الأردن، مع التوصيل لكل المحافظات والدفع عند الاستلام."
       : "Online store for authentic Korean skincare in Jordan, with delivery across the country and cash on delivery.",
@@ -136,7 +136,7 @@ export function buildBlogPostJsonLd(post: any, locale: string) {
     "@type": "BlogPosting",
     headline: post.title,
     description: metaDescription(post.seo_description || post.excerpt, 300),
-    image: post.cover_image || `${SITE_URL}/og-image.png?v=2`,
+    image: post.cover_image || `${SITE_URL}/og-image.jpg`,
     url,
     mainEntityOfPage: url,
     inLanguage: inLanguage(locale),
